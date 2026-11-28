@@ -58,3 +58,5 @@ add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RemoteAcceptanceAc
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceTransportGate::class, 'boot'], 16);
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RemoteAcceptanceEvidenceNotice::class, 'boot'], 17);
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceCenterPage::class, 'boot'], 18);
+
+add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
