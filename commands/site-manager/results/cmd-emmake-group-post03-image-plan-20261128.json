@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-group-post03-image-plan-20261128",
+  "command_sha256": "f82d87560a98049af1fdf34384e01a0343555927899b1e4244f3bd1441608a5d",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-28T17:54:21+00:00",
+    "manifest": {
+      "bytes": 131474,
+      "filename": "emmake-ia-empleado-54419.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "2299965432d40517cbb9d56befd7d3d5794dcce23ecae3e09869ea34f3d32749",
+      "width": 1536
+    },
+    "parent_id": 54419,
+    "plan_id": "sm-plan-f8abbeae2ba1d5b08bef6c4a",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
