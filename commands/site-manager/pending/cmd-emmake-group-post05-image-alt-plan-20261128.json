@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post05-image-alt-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54426,
+    "parent_id": 54421,
+    "alt": "Profesional analizando gráficos de crecimiento y una red de conexiones entre sitios web desde su ordenador.",
+    "reason": "Descriptive accessible ALT for the approved SEO and GEO editorial image; preserve draft status."
+  }
+}
