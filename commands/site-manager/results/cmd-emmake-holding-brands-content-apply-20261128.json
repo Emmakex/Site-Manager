@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-holding-brands-content-apply-20261128",
+  "command_sha256": "71962b7c3cfb21e36f27c4eca32a9f0b74dce7b3f213e22b177e64afd69badff",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-28T18:51:05+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T18:39:38+00:00",
+      "expires_at": "2026-11-28T18:54:38+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-7db4ab687d6cb6eb8aa0c75b",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T18:39:38+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 50089,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
