@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post05-image-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54421,
+    "manifest": {
+      "filename": "emmake-seo-geo-54421.webp",
+      "mime": "image/webp",
+      "sha256": "3c07763bcb07cfde361e700687351e9bfbb13a92d60f96346645e8c462dfec22",
+      "bytes": 110244,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
