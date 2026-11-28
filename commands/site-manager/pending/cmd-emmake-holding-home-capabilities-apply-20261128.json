@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-capabilities-apply-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-45d8823ca13f84797605efbf",
+    "confirmed": true
+  }
+}
