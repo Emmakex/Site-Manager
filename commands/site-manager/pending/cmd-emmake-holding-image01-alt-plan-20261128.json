@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-image01-alt-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54422,
+    "parent_id": 54417,
+    "alt": "Equipo de profesionales reunido alrededor de una mesa con un diagrama de estrategia empresarial y conexiones entre proyectos.",
+    "reason": "Plan only: descriptive accessible ALT for the approved Emmake Holding editorial image."
+  }
+}
