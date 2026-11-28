@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-navigation-read-20261128",
+  "site": "emmake-produccion",
+  "action": "site.read",
+  "requested_by": "chatgpt",
+  "payload": {}
+}
