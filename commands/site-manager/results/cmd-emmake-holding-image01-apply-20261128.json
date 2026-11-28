@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-holding-image01-apply-20261128",
+  "command_sha256": "06003932479df7a732581c1bdbdd27a3f59d2fa9c7e364dd9fa8f77942b3ad60",
+  "data": {
+    "attachment_id": 54422,
+    "height": 1024,
+    "mime": "image/webp",
+    "parent_id": 54417,
+    "plan_id": "sm-plan-3af6321888125499112b1af9",
+    "rollback_available": false,
+    "source_sha256": "14a51ed0e0fdc3c30f340ff92d22a27c5e76c2cb28d5638fec1b3c21c620b9ef",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 133622,
+    "stored_sha256": "f3aa920dce8cc9e194e4c52dc451f79a6b3ea21ce7ac48e42ac462cbbc21bb46",
+    "verified": true,
+    "width": 1536
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
