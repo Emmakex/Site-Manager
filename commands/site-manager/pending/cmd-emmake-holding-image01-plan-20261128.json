@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-image01-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54417,
+    "manifest": {
+      "filename": "emmake-holding-estrategia-54417.webp",
+      "mime": "image/webp",
+      "sha256": "14a51ed0e0fdc3c30f340ff92d22a27c5e76c2cb28d5638fec1b3c21c620b9ef",
+      "bytes": 139164,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
