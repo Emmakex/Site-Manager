@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-methodology-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "process-heading": "De la oportunidad al desarrollo empresarial",
+      "process-intro": "Nuestra metodología conecta visión estratégica, capacidades especializadas y aprendizaje continuo para transformar ideas en proyectos sostenibles.",
+      "process-1-title": "Identificar oportunidades",
+      "process-1-body": "Analizamos necesidades del mercado, tendencias y capacidades para identificar iniciativas con una propuesta de valor clara.",
+      "capability-3-title": "Conocimiento, innovación y tendencias"
+    }
+  }
+}
