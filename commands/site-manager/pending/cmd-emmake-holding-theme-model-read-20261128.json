@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-theme-model-read-20261128",
+  "site": "emmake-produccion",
+  "action": "site.theme_model",
+  "requested_by": "chatgpt",
+  "payload": {}
+}
