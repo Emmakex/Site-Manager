@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-capabilities-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "capability-1-title": "Estrategia y desarrollo empresarial",
+      "capability-1-body": "Identificamos oportunidades, conectamos capacidades y definimos prioridades para impulsar nuevos proyectos con una visión de negocio compartida.",
+      "capability-2-title": "Nuestras marcas y proyectos",
+      "capability-2-body": "Descubre las iniciativas especializadas de nuestro ecosistema: Kairoseth, IA Empleado, GSLHub, Fliparas y la investigación vinculada a Eduardo Yauri Luna.",
+      "final-cta-body": "¿Tienes una oportunidad de negocio, una propuesta de colaboración o un nuevo proyecto? Conversemos sobre cómo conectar nuestras capacidades con tus objetivos."
+    }
+  }
+}
