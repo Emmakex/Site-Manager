@@ -44,7 +44,7 @@ if ($mode==='reserve') {
 }
 if ($mode==='inspect') {
     $table=$wpdb->prefix.'sm_editorial_reservations';
-    $rows=$wpdb->get_results("SELECT id,run_key,local_day FROM \`{$table}\`",'ARRAY_A');
+    $rows=$wpdb->get_results("SELECT id,run_key,local_day FROM `{$table}`",'ARRAY_A');
     check(is_array($rows)&&count($rows)===1,'exactly one durable reservation');
     check($rows[0]['local_day']==='2026-01-01','expected fixture day');
     $winner=(int)$rows[0]['id'];
@@ -54,12 +54,12 @@ if ($mode==='inspect') {
     check(!$j->begin($winner,'create_draft'),'second begin denied');
     check(count($j->read($winner))===1,'exactly one journal start');
     // Prove a damaged uniqueness constraint cannot be treated as ready.
-    check($wpdb->query("ALTER TABLE \`{$table}\` DROP INDEX site_day")!==false,'fixture-only schema damage');
+    check($wpdb->query("ALTER TABLE `{$table}` DROP INDEX site_day")!==false,'fixture-only schema damage');
     check($storage->readiness()['reservations']==='incompatible'&&!$storage->ready(),'missing unique constraint blocks readiness');
     $admin=get_user_by('login','testadmin');
     wp_set_current_user($admin->ID);
     check($storage->install(wp_create_nonce(RecurringEditorialStorage::INSTALL_NONCE),true)==='incompatible_or_unavailable','installer does not silently repair existing table');
-    check((int)$wpdb->get_var("SELECT COUNT(*) FROM \`{$table}\`")===1,'existing reservation retained');
+    check((int)$wpdb->get_var("SELECT COUNT(*) FROM `{$table}`")===1,'existing reservation retained');
     echo "DISPOSABLE_WP_EDITORIAL_CONCURRENT_RESERVATION=PASSED\n";
     exit;
 }
