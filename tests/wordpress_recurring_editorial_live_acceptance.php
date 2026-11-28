@@ -45,6 +45,15 @@ $manifest=['run_id'=>'native-fixture-001','language'=>'es','title'=>'Editorial f
         'bytes'=>strlen($bytes),'width'=>320,'height'=>200]];
 $make=static fn()=>new RecurringEditorialCoordinator(new RecurringEditorialNativeRuntime(
     new RecurringEditorialNativePreflight($g),$r,$j,base64_encode($bytes)));
+// Check the precise native metadata transition allowlist, including negative cases.
+$runtime=new RecurringEditorialNativeRuntime(new RecurringEditorialNativePreflight($g),$r,$j,base64_encode($bytes));
+$compare=new ReflectionMethod($runtime,'publicationMetadataMatches');
+$meta=['_site_manager_creation_plan'=>['sm-plan-fixture']];
+check($compare->invoke($runtime,$meta,$meta+['_pingme'=>['1'],'_encloseme'=>['1']]),'only native queue additions accepted');
+check(!$compare->invoke($runtime,$meta,$meta+['_pingme'=>['2']]),'unexpected native marker value rejected');
+check(!$compare->invoke($runtime,$meta,$meta+['_arbitrary'=>['1']]),'arbitrary metadata rejected');
+check(!$compare->invoke($runtime,$meta,['_pingme'=>['1']]),'existing metadata removal rejected');
+check(!$compare->invoke($runtime,$meta+['_pingme'=>['2']],$meta+['_pingme'=>['1']]),'existing marker modification rejected');
 $count=static fn()=>count(get_posts(['post_type'=>'post','post_status'=>['draft','publish','pending','private','trash'],'numberposts'=>-1,'fields'=>'ids']));
 $initial=$count();
 check($make()->run($manifest)['status']==='preflight_denied' && $count()===$initial,'no grant no native writes');
