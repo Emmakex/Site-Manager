@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post05-publish-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54421,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Plan only: prepare reviewed SEO and GEO article with verified featured image and ALT for separately confirmed publication."
+  }
+}
