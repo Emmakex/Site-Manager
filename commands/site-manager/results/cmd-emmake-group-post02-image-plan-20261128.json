@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-group-post02-image-plan-20261128",
+  "command_sha256": "21e3ee48345c67c4aef6dac864c5646eb1a2f9d37a1b574e632d5f1146293fce",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-28T17:22:57+00:00",
+    "manifest": {
+      "bytes": 126340,
+      "filename": "emmake-kairoseth-54418.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "96904f574a4db8e0a01b286d6b5612cc1eef4af744fa23af2f13a34bbde9f8da",
+      "width": 1536
+    },
+    "parent_id": 54418,
+    "plan_id": "sm-plan-d978da82eda0697033bc231c",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
