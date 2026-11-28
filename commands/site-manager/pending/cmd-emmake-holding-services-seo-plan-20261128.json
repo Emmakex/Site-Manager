@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-services-seo-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54267,
+    "fields": {
+      "description": "Descubre las capacidades de Emmake: estrategia empresarial, tecnología, inteligencia artificial, investigación y experiencias a través de nuestras marcas."
+    },
+    "reason": "Public audit 46187910892 confirmed the previous digital-services description remains in production. Align only description with the approved corporate Services body; preserve native title, URL, content and navigation."
+  }
+}
