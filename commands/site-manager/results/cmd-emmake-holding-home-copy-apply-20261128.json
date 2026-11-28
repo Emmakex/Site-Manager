@@ -1,0 +1,45 @@
+{
+  "action": "theme.update",
+  "command_id": "cmd-emmake-holding-home-copy-apply-20261128",
+  "command_sha256": "774511e387e24cc1821dbb355b6dd2b3f81d9c46bb0a28ce9d494a7ea24c87a3",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-28T19:03:29+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T18:53:12+00:00",
+      "expires_at": "2026-11-28T19:08:12+00:00",
+      "fields": [
+        "hero-eyebrow",
+        "hero-lead",
+        "capabilities-heading",
+        "capabilities-intro",
+        "final-cta-heading"
+      ],
+      "operation": "theme.update",
+      "plan_id": "sm-plan-4413af0a993d71e1ef1aef30",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T18:53:12+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "model_id": "corporate-home-v1",
+        "post_id": 7
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
