@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post04-image-alt-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54424,
+    "parent_id": 54420,
+    "alt": "Profesional revisando contenidos en un ordenador junto a una pantalla con un flujo de trabajo editorial.",
+    "reason": "Descriptive accessible ALT for the approved Site Manager editorial image; preserve draft status."
+  }
+}
