@@ -1,0 +1,56 @@
+{
+  "action": "content.create",
+  "command_id": "cmd-emmake-group-post01-create-plan-20261128-v3",
+  "command_sha256": "34312e8bb4bbc94185574256eb018da3cbec581c1a21d0746964e71c250a5027",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T14:16:10+00:00",
+      "expires_at": "2026-11-28T14:31:10+00:00",
+      "fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "operation": "content.create",
+      "plan_id": "sm-plan-8440af9782a04c5ef6baa562",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T14:16:10+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_type": "post",
+        "slug": "emmake-vision-grupo-estrategia-tecnologia-inteligencia-artificial"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "changed_fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
