@@ -1,0 +1,41 @@
+{
+  "action": "seo.update",
+  "command_id": "cmd-emmake-holding-contact-seo-apply-20261128",
+  "command_sha256": "d6fc564892908ee7e1ccf63daa67935dd90f22fcf81f53222008379482d9a06b",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-28T20:37:59+00:00",
+      "capability_id": "seo.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T20:36:30+00:00",
+      "expires_at": "2026-11-28T20:51:30+00:00",
+      "fields": [
+        "description"
+      ],
+      "operation": "seo.update",
+      "plan_id": "sm-plan-cb5521986655193152571ed0",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T20:36:30+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 50085,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "seo.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
