@@ -1,0 +1,42 @@
+{
+  "action": "theme.update",
+  "command_id": "cmd-emmake-holding-home-insights-apply-20261128",
+  "command_sha256": "3e87c4cf066de5e2853f391ae32383f81862f8b42455385fda6f85b56a454e1d",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-28T19:31:57+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T19:28:42+00:00",
+      "expires_at": "2026-11-28T19:43:42+00:00",
+      "fields": [
+        "insights-heading",
+        "insights-intro"
+      ],
+      "operation": "theme.update",
+      "plan_id": "sm-plan-d4f69d72ffb791a585a7ed70",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T19:28:42+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "model_id": "corporate-home-v1",
+        "post_id": 7
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
