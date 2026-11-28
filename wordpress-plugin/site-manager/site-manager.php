@@ -60,3 +60,5 @@ add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RemoteAcceptanceEv
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceCenterPage::class, 'boot'], 18);
 
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
+
+add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialRemoteAcceptance::class, 'boot'], 20);
