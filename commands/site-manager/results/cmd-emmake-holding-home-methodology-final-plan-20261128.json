@@ -1,0 +1,56 @@
+{
+  "action": "theme.update",
+  "command_id": "cmd-emmake-holding-home-methodology-final-plan-20261128",
+  "command_sha256": "857d102e2f4797a27e3a4aa24307324f238fd57e49a4b5113daa80a04e31fbc7",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T19:23:20+00:00",
+      "expires_at": "2026-11-28T19:38:20+00:00",
+      "fields": [
+        "process-2-title",
+        "process-2-body",
+        "process-3-title",
+        "process-3-body",
+        "capability-3-body"
+      ],
+      "operation": "theme.update",
+      "plan_id": "sm-plan-5d9dfd3dde99611aae7f7c6e",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T19:23:20+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "model_id": "corporate-home-v1",
+        "post_id": 7
+      }
+    },
+    "preview": {
+      "before_present": [
+        "process-2-title",
+        "process-2-body",
+        "process-3-title",
+        "process-3-body",
+        "capability-3-body"
+      ],
+      "changed_fields": [
+        "process-2-title",
+        "process-2-body",
+        "process-3-title",
+        "process-3-body",
+        "capability-3-body"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
