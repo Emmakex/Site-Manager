@@ -1,0 +1,45 @@
+{
+  "action": "theme.update",
+  "command_id": "cmd-emmake-holding-home-methodology-apply-20261128",
+  "command_sha256": "3c62d71c7237735dae7cf8071dd14bc5ea7910ad62f31a191c9ae7a4e798d5d7",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-28T19:21:28+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T19:11:39+00:00",
+      "expires_at": "2026-11-28T19:26:39+00:00",
+      "fields": [
+        "process-heading",
+        "process-intro",
+        "process-1-title",
+        "process-1-body",
+        "capability-3-title"
+      ],
+      "operation": "theme.update",
+      "plan_id": "sm-plan-6c484b5f3d65b782a9a33bc1",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T19:11:39+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "model_id": "corporate-home-v1",
+        "post_id": 7
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
