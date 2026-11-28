@@ -1,0 +1,44 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-holding-brands-content-plan-renew-20261128",
+  "command_sha256": "891e0c8007ff72be5a5ab209e8de393ff3d001142ef8ee00f33c832254c49457",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T18:39:38+00:00",
+      "expires_at": "2026-11-28T18:54:38+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-7db4ab687d6cb6eb8aa0c75b",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T18:39:38+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 50089,
+        "post_type": "page"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_content"
+      ],
+      "changed_fields": [
+        "post_content"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
