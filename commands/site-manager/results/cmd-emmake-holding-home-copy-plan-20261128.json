@@ -1,0 +1,56 @@
+{
+  "action": "theme.update",
+  "command_id": "cmd-emmake-holding-home-copy-plan-20261128",
+  "command_sha256": "d90cb05fedd3f23a822335e1eaeec44bf793418328afc8a184da8241d8260e5b",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T18:53:12+00:00",
+      "expires_at": "2026-11-28T19:08:12+00:00",
+      "fields": [
+        "hero-eyebrow",
+        "hero-lead",
+        "capabilities-heading",
+        "capabilities-intro",
+        "final-cta-heading"
+      ],
+      "operation": "theme.update",
+      "plan_id": "sm-plan-4413af0a993d71e1ef1aef30",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T18:53:12+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "model_id": "corporate-home-v1",
+        "post_id": 7
+      }
+    },
+    "preview": {
+      "before_present": [
+        "hero-eyebrow",
+        "hero-lead",
+        "capabilities-heading",
+        "capabilities-intro",
+        "final-cta-heading"
+      ],
+      "changed_fields": [
+        "hero-eyebrow",
+        "hero-lead",
+        "capabilities-heading",
+        "capabilities-intro",
+        "final-cta-heading"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
