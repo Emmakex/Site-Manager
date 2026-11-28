@@ -5,6 +5,8 @@ on:
       - 'src/Adapters/WordPress/RecurringEditorial*.php'
       - 'tests/wordpress_recurring_editorial_live_acceptance.php'
       - 'tests/wordpress_recurring_editorial_storage_live_acceptance.php'
+      - 'tests/wordpress_recurring_editorial_remote_live_acceptance.php'
+      - 'wordpress-plugin/site-manager/site-manager.php'
       - '.github/workflows/recurring-editorial-disposable-wordpress.yml'
 permissions:
   contents: read
@@ -58,6 +60,9 @@ jobs:
           container="$(docker compose -p sm-editorial-fixture -f tests/fixtures/theme-package-wordpress.compose.yml ps -q wordpress)"
           docker cp tests/wordpress_recurring_editorial_storage_live_acceptance.php "$container":/tmp/recurring-editorial-storage.php
           docker exec --user www-data "$container" php /tmp/recurring-editorial-storage.php install
+          docker cp tests/wordpress_recurring_editorial_remote_live_acceptance.php "$container":/tmp/recurring-editorial-remote.php
+          docker exec --user www-data "$container" php /tmp/recurring-editorial-remote.php disabled
+          docker exec --user www-data "$container" php /tmp/recurring-editorial-remote.php enabled
           start="$(python3 -c 'import time; print(time.time()+4)')"
           docker exec --user www-data "$container" php /tmp/recurring-editorial-storage.php reserve a "$start" > /tmp/ed-race-a.json &
           a=$!
