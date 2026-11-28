@@ -1,3 +1,4 @@
+import { editorialAcceptanceSchema, EDITORIAL_SCOPE } from './editorial-acceptance.js';
 import { McpServer, fromJsonSchema } from '@modelcontextprotocol/server';
 import { SiteManagerClientError, type SiteManagerClient } from './site-manager-client.js';
 
@@ -237,6 +238,7 @@ export function createSiteManagerMcpServer(
   client: SiteManagerClient,
   connectionId: string,
   grantedScopes: readonly string[] = ['site.read', 'site.diagnostics'],
+  editorialAcceptanceEnabled = false,
 ): McpServer {
   const scopes = new Set(grantedScopes);
   const server = new McpServer(
@@ -247,6 +249,18 @@ export function createSiteManagerMcpServer(
       maxToolInputElements: 64,
     },
   );
+
+  if (editorialAcceptanceEnabled && scopes.has(EDITORIAL_SCOPE)) {
+    server.registerTool('editorial_acceptance_daily', {
+      title: 'Run isolated recurring editorial acceptance',
+      description: 'Disposable WordPress fixture only. Requires a local recurring grant and dedicated editorial scope. Never use on a customer site. No retry after an uncertain result.',
+      inputSchema: editorialAcceptanceSchema,
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
+    }, async (input) => {
+      try { return toolResult(await client.editorialAcceptance(input)); }
+      catch { return toolError('Editorial acceptance denied or uncertain. Do not retry; reconcile native state.'); }
+    });
+  }
 
   if (scopes.has('site.read')) {
     server.registerTool(

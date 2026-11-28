@@ -1,3 +1,4 @@
+import { acceptanceSite, validateEditorialAcceptance, editorialReceipt, EDITORIAL_SCOPE, type EditorialAcceptanceInput } from './editorial-acceptance.js';
 import type { BridgeConfig } from './config.js';
 
 export type SiteManagerReadResource =
@@ -48,7 +49,8 @@ export type SiteManagerWriteResource =
   | 'acceptance/remote/fixture/content'
   | 'acceptance/remote/fixture/navigation'
   | 'acceptance/remote/report'
-  | 'acceptance/remote/cleanup';
+  | 'acceptance/remote/cleanup'
+  | 'acceptance/editorial/daily';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -67,10 +69,30 @@ export class SiteManagerClient {
   private readonly fetchImpl: typeof fetch;
 
   public constructor(
-    private readonly config: Pick<BridgeConfig, 'restBase' | 'token' | 'connectionId' | 'timeoutMs'>,
+    private readonly config: Pick<BridgeConfig, 'restBase' | 'token' | 'connectionId' | 'timeoutMs' | 'editorialAcceptanceEnabled'>,
     fetchImpl: typeof fetch = fetch,
   ) {
     this.fetchImpl = fetchImpl;
+  }
+
+  public async editorialAcceptance(input: EditorialAcceptanceInput): Promise<JsonRecord> {
+    const site=acceptanceSite(this.config.restBase);
+    if (this.config.editorialAcceptanceEnabled!==true || site===null || !validateEditorialAcceptance(input)) {
+      throw new SiteManagerClientError('Editorial acceptance disabled or invalid input.');
+    }
+    const identity=await this.connectionState();
+    const generation=identity.generation;
+    if (identity.enabled!==true || identity.connection_id!==this.config.connectionId
+        || typeof generation!=='number' || !Number.isSafeInteger(generation) || generation<1
+        || !Array.isArray(identity.scopes) || !identity.scopes.includes(EDITORIAL_SCOPE)) {
+      throw new SiteManagerClientError('Editorial acceptance identity or scope denied.');
+    }
+    const data=await this.request('acceptance/editorial/daily','POST',{
+      site_url:site,connection_id:this.config.connectionId,generation,manifest:input.manifest,image_base64:input.image_base64,
+    });
+    const receipt=editorialReceipt(data,site,this.config.connectionId,generation);
+    if (receipt===null) throw new SiteManagerClientError('Editorial acceptance receipt uncertain; do not retry.');
+    return receipt;
   }
 
   public async connectionState(): Promise<JsonRecord> {
@@ -359,7 +381,7 @@ export class SiteManagerClient {
       'user-agent': 'site-manager-mcp/0.5.0',
     };
     // Native image decoding, re-encoding and thumbnail creation may outlive ordinary reads.
-    const timeout = resource === 'write/content/image-upload/apply' ? 60000 : this.config.timeoutMs;
+    const timeout = (resource === 'write/content/image-upload/apply' || resource === 'acceptance/editorial/daily') ? 60000 : this.config.timeoutMs;
     const init: RequestInit = {
       method,
       headers,

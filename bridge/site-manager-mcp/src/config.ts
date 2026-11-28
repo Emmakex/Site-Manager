@@ -5,6 +5,7 @@ export interface BridgeConfig {
   host: string;
   port: number;
   timeoutMs: number;
+  editorialAcceptanceEnabled?: boolean;
 }
 
 function required(name: string, env: NodeJS.ProcessEnv): string {
@@ -50,7 +51,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): BridgeConfig {
     throw new Error('SITE_MANAGER_TIMEOUT_MS must be an integer between 1000 and 60000.');
   }
 
+  const editorialAcceptanceEnabled = env.SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED === 'true';
+  if (editorialAcceptanceEnabled && (restBase.protocol !== 'http:' || !['localhost','127.0.0.1'].includes(restBase.hostname) || restBase.pathname !== '/wp-json/site-manager/v1/')) {
+    throw new Error('Editorial acceptance requires a loopback disposable WordPress REST base.');
+  }
   return {
+    editorialAcceptanceEnabled,
     restBase,
     token,
     connectionId,

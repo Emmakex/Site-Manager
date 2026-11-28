@@ -31,7 +31,7 @@ export async function startHttpServer(config: BridgeConfig) {
   const client = new SiteManagerClient(config);
   const grantedScopes = await client.grantedScopes();
   const writeEnabled = grantedScopes.some((scope) => scope.endsWith('.write'));
-  const mcp = createMcpHandler(() => createSiteManagerMcpServer(client, config.connectionId, grantedScopes));
+  const mcp = createMcpHandler(() => createSiteManagerMcpServer(client, config.connectionId, grantedScopes, config.editorialAcceptanceEnabled === true));
   const handle = toNodeHandler(mcp, {
     onerror() {
       console.error('[site-manager-mcp] MCP transport error');
