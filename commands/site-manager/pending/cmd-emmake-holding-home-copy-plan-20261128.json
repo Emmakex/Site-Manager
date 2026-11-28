@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-copy-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "hero-eyebrow": "ESTRATEGIA, TECNOLOGÍA E INNOVACIÓN",
+      "hero-lead": "Conectamos empresas, tecnología e investigación para crear nuevas oportunidades.",
+      "capabilities-heading": "Un ecosistema, múltiples capacidades",
+      "capabilities-intro": "Impulsamos proyectos especializados en ingeniería, inteligencia artificial, investigación y experiencias, conectando sus capacidades con una visión empresarial común.",
+      "final-cta-heading": "Construyamos nuevas oportunidades juntos"
+    }
+  }
+}
