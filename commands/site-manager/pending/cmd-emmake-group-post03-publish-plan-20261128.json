@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post03-publish-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54419,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Plan only: publish reviewed IA Empleado article with verified featured image and ALT after explicit confirmation."
+  }
+}
