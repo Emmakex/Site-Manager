@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-methodology-final-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "process-2-title": "Conectar y desarrollar",
+      "process-2-body": "Combinamos las capacidades de nuestras marcas y proyectos para convertir oportunidades en soluciones, productos y nuevas iniciativas empresariales.",
+      "process-3-title": "Aprender y evolucionar",
+      "process-3-body": "Evaluamos los resultados, incorporamos el conocimiento adquirido y mejoramos continuamente nuestras iniciativas para favorecer su evolución.",
+      "capability-3-body": "Compartimos conocimiento sobre estrategia empresarial, tecnología, inteligencia artificial e investigación para comprender las tendencias que impulsan nuevas oportunidades."
+    }
+  }
+}
