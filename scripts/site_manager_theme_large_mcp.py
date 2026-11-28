@@ -130,8 +130,27 @@ class ThemePackageMcpPlanClient:
             raise ThemePackageMcpTransportError("image_mcp_not_verified")
         return data
 
+    def accept_editorial_fixture(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Only for the locally configured disposable acceptance bridge."""
+        p = urlparse(self._url)
+        if p.scheme != "http" or p.hostname not in {"localhost", "127.0.0.1"} or p.path != "/mcp":
+            raise ThemePackageMcpTransportError("editorial_acceptance_loopback_required")
+        if (not isinstance(payload,dict) or set(payload) != {"manifest","image_base64"}
+                or not isinstance(payload["manifest"],dict)
+                or set(payload["manifest"]) != {"run_id","language","title","slug","content","excerpt","alt","image"}
+                or not isinstance(payload["image_base64"],str)
+                or not 1 <= len(payload["image_base64"]) <= 266668
+                or len(json.dumps(payload,ensure_ascii=False).encode("utf-8")) > 400000):
+            raise ThemePackageMcpTransportError("editorial_acceptance_invalid_payload")
+        data = self._call_fixed("editorial_acceptance_daily",payload)
+        if (data.get("acceptance_only") is not True or data.get("native_published") is not True
+                or data.get("public_verified") is not False
+                or data.get("status") != "published_public_verification_incomplete"):
+            raise ThemePackageMcpTransportError("editorial_acceptance_uncertain_do_not_retry")
+        return data
+
     def _call_fixed(self, tool: str, payload: dict[str, Any]) -> dict[str, Any]:
-        if tool not in {"theme_package_plan","image_upload_apply"}:
+        if tool not in {"theme_package_plan","image_upload_apply","editorial_acceptance_daily"}:
             raise ThemePackageMcpTransportError("unsupported_large_mcp_tool")
         base_headers = {
             "authorization": f"Bearer {self._token}",
