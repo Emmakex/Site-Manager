@@ -1,0 +1,56 @@
+{
+  "action": "content.create",
+  "command_id": "cmd-emmake-group-post03-create-plan-20261128-v3",
+  "command_sha256": "ec64b6365bc1e3dbf56b22d7b749217d332a9fcc1f34002ec549c0f70840811d",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T14:36:35+00:00",
+      "expires_at": "2026-11-28T14:51:35+00:00",
+      "fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "operation": "content.create",
+      "plan_id": "sm-plan-a4fd2ff32cb8127180771f61",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T14:36:35+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_type": "post",
+        "slug": "ia-empleado-chatbot-agente-inteligencia-artificial-empresarial"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "changed_fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
