@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-image01-featured-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54417,
+    "attachment_id": 54422,
+    "reason": "Assign approved, uploaded and ALT-verified Emmake Holding editorial image; preserve draft status."
+  }
+}
