@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post03-image-alt-plan-renew-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54430,
+    "parent_id": 54419,
+    "alt": "Profesional utilizando un ordenador portátil que muestra un asistente de inteligencia artificial conectado a varios procesos empresariales.",
+    "reason": "Descriptive accessible ALT for the approved IA Empleado editorial image; preserve draft status."
+  }
+}
