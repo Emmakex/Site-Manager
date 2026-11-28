@@ -1,0 +1,56 @@
+{
+  "action": "content.create",
+  "command_id": "cmd-emmake-group-post05-create-plan-20261128-v3",
+  "command_sha256": "98035fe676c3f2fafed46bcdfa6a497684a26f23d29115dadab38b52b8bcd8c6",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T14:54:42+00:00",
+      "expires_at": "2026-11-28T15:09:42+00:00",
+      "fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "operation": "content.create",
+      "plan_id": "sm-plan-704dc3b65a4f866486b8ea56",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T14:54:42+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_type": "post",
+        "slug": "seo-geo-grupos-empresariales-autoridad-entre-marcas"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "changed_fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
