@@ -1,0 +1,42 @@
+{
+  "action": "content.featured_image",
+  "command_id": "cmd-emmake-group-post02-featured-apply-20261128",
+  "command_sha256": "829bd55d7f432bb2795d5e55bce1adcba72778438aa605a3dd081fb520dc1bf3",
+  "data": {
+    "featured_image_id": 54428,
+    "plan": {
+      "applied_at": "2026-11-28T17:30:52+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T17:22:39+00:00",
+      "expires_at": "2026-11-28T17:37:39+00:00",
+      "fields": [
+        "featured_image_id"
+      ],
+      "operation": "content.featured_image",
+      "plan_id": "sm-plan-61958e19da420b321cf090cf",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T17:22:39+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 54418,
+        "post_type": "post"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
