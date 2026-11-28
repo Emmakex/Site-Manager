@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-group-post05-image-plan-20261128",
+  "command_sha256": "e6ff19b9c48570041a7a81ff7a2adbe1980fb8b45edc7b7a6809d570ee676493",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-28T16:41:39+00:00",
+    "manifest": {
+      "bytes": 110244,
+      "filename": "emmake-seo-geo-54421.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "3c07763bcb07cfde361e700687351e9bfbb13a92d60f96346645e8c462dfec22",
+      "width": 1536
+    },
+    "parent_id": 54421,
+    "plan_id": "sm-plan-1058c64135584fb19e83a0e0",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
