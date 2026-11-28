@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post03-featured-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54419,
+    "attachment_id": 54430,
+    "reason": "Assign approved, uploaded and ALT-verified IA Empleado editorial image; preserve draft status."
+  }
+}
