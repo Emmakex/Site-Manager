@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-holding-image01-plan-20261128",
+  "command_sha256": "0b8a8b2387129b382ed72052fff0b5856655726a7b7f726968b6b32760bc9613",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-28T15:27:07+00:00",
+    "manifest": {
+      "bytes": 139164,
+      "filename": "emmake-holding-estrategia-54417.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "14a51ed0e0fdc3c30f340ff92d22a27c5e76c2cb28d5638fec1b3c21c620b9ef",
+      "width": 1536
+    },
+    "parent_id": 54417,
+    "plan_id": "sm-plan-3af6321888125499112b1af9",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
