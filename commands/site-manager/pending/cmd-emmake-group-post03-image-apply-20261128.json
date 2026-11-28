@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post03-image-apply-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-f8abbeae2ba1d5b08bef6c4a",
+    "plan_command_id": "cmd-emmake-group-post03-image-plan-20261128",
+    "confirmed": true,
+    "parent_id": 54419,
+    "manifest": {
+      "bytes": 131474,
+      "filename": "emmake-ia-empleado-54419.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "2299965432d40517cbb9d56befd7d3d5794dcce23ecae3e09869ea34f3d32749",
+      "width": 1536
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
