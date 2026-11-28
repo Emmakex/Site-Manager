@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post02-image-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54418,
+    "manifest": {
+      "filename": "emmake-kairoseth-54418.webp",
+      "mime": "image/webp",
+      "sha256": "96904f574a4db8e0a01b286d6b5612cc1eef4af744fa23af2f13a34bbde9f8da",
+      "bytes": 126340,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
