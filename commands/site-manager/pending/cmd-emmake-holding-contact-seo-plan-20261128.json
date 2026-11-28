@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-contact-seo-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 50085,
+    "fields": {
+      "description": "Contacta con Emmake para explorar oportunidades empresariales, colaboraciones estratégicas y nuevos proyectos junto a nuestro ecosistema de marcas."
+    },
+    "reason": "Align contact search snippet with corporate positioning; description only, preserve page title, URL, body and contact form."
+  }
+}
