@@ -77,7 +77,7 @@ final class RecurringEditorialStorage
         if ($status===null) { return 'missing'; }
         if (!is_array($status)||strcasecmp((string)($status['Engine']??''),'InnoDB')!==0) { return 'incompatible'; }
 
-        $columns=$this->db->get_results("SHOW FULL COLUMNS FROM \`{$table}\`",'ARRAY_A');
+        $columns=$this->db->get_results("SHOW FULL COLUMNS FROM `{$table}`",'ARRAY_A');
         if (!is_array($columns)||($this->db->last_error??'')!=='') { return 'unavailable'; }
         $expected=match($kind) {
             'grants'=>['site_key'=>'char(64)','revision'=>'bigint unsigned','grant_json'=>'text'],
@@ -97,7 +97,7 @@ final class RecurringEditorialStorage
         }
         if ($actual!==$expected) { return 'incompatible'; }
 
-        $indexes=$this->db->get_results("SHOW INDEX FROM \`{$table}\`",'ARRAY_A');
+        $indexes=$this->db->get_results("SHOW INDEX FROM `{$table}`",'ARRAY_A');
         if (!is_array($indexes)||($this->db->last_error??'')!=='') { return 'unavailable'; }
         $keys=[];
         foreach ($indexes as $idx) {
