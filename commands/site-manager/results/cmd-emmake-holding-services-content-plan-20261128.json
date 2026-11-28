@@ -1,0 +1,44 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-holding-services-content-plan-20261128",
+  "command_sha256": "b0b81d2d2bd4b4ac66a7169c61f1f8bfc5391d72183d07bcfd28b0bf600ec3d6",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T19:47:29+00:00",
+      "expires_at": "2026-11-28T20:02:29+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-d44e5aecef235310fdf6620d",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T19:47:29+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 54267,
+        "post_type": "page"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_content"
+      ],
+      "changed_fields": [
+        "post_content"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
