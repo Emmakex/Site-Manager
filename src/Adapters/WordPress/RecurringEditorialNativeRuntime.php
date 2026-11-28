@@ -272,17 +272,37 @@ final class RecurringEditorialNativeRuntime implements RecurringEditorialRuntime
         $before=$this->postState($postId);
         if ($before===null||$this->hash($before)!==$prior['post_fingerprint']||$before['thumbnail_id']!==$attachmentId
             ||!current_user_can('publish_posts')) { return $this->fail($postId,$attachmentId); }
+        $beforeMeta=get_post_meta($postId);
+        unset($beforeMeta['_thumbnail_id']);
+        if ($this->hash($beforeMeta)!==$before['meta_fingerprint']) { return $this->fail($postId,$attachmentId); }
         $updated=(new NativeContentRuntime())->update($postId,['post_status'=>'publish']);
         if (!$updated['success']||$updated['post_id']!==$postId) { return $this->fail($postId,$attachmentId); }
         $after=$this->postState($postId);
         $r=$this->receipt('publish',$p,$postId,$attachmentId);
         $before['post_status']='publish';
         if ($after===null) { return $this->fail($postId,$attachmentId); }
+        $afterMeta=get_post_meta($postId);
+        unset($afterMeta['_thumbnail_id']);
+        if ($this->hash($afterMeta)!==$after['meta_fingerprint']
+            || !$this->publicationMetadataMatches($beforeMeta,$afterMeta)) { return $this->fail($postId,$attachmentId); }
         $before['post_modified_gmt']=$after['post_modified_gmt'];
+        $before['meta_fingerprint']=$after['meta_fingerprint'];
         $url=get_permalink($postId);
         // No public proof is claimed on a deliberately nonindexable fixture.
         return $after===$before&&is_string($url)&&str_starts_with($url,home_url('/'))
             &&($r['attachment_fingerprint']??null)===$prior['attachment_fingerprint']?$r:$this->fail($postId,$attachmentId);
+    }
+
+    /** WordPress _publish_post_hook may add these exact native queue markers. */
+    private function publicationMetadataMatches(array $before,array $after): bool
+    {
+        foreach (['_pingme','_encloseme'] as $key) {
+            if (!array_key_exists($key,$before) && ($after[$key]??null)===['1']) {
+                unset($after[$key]);
+            }
+        }
+        // Never allow modification/removal of preexisting values, or any other key.
+        return $this->hash($before)===$this->hash($after);
     }
 
     public function publicReadback(array $p,int $postId,int $attachmentId): array
