@@ -53,7 +53,8 @@
       "@php tests/wordpress_plugin_package_recovery_test.php",
       "@php tests/wordpress_recurring_editorial_policy_test.php",
       "@php tests/wordpress_recurring_editorial_grant_test.php",
-      "@php tests/wordpress_recurring_editorial_coordinator_test.php"
+      "@php tests/wordpress_recurring_editorial_coordinator_test.php",
+      "@php tests/wordpress_recurring_editorial_journal_test.php"
     ],
     "lint": [
       "@php scripts/lint.php"
