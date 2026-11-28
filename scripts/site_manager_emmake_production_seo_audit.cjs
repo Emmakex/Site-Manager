@@ -7,7 +7,8 @@ const assert = require('node:assert/strict');
 const ORIGIN = 'https://emmake.com';
 const EDITORIAL = '/blog/automatizacion-ia-pymes-como-empezar-medir-retorno/';
 const EDITORIAL_ALT = 'Tres profesionales revisan gráficos y procesos de trabajo junto a un ordenador portátil.';
-const ROUTES = [EDITORIAL, '/', '/servicios/', '/sobre-nosotros/', '/nuestras-marcas/', '/blog/', '/blog-transformacion-digital/', '/contacto/', '/trabaja-con-nosotros/', '/asistentes-virtuales-de-voz/', '/politica-de-privacidad/'];
+const HOLDING_EDITORIAL = ["/blog/emmake-vision-grupo-estrategia-tecnologia-inteligencia-artificial/","/blog/kairoseth-ingenieria-software-productos-tecnologicos/","/blog/ia-empleado-chatbot-agente-inteligencia-artificial-empresarial/","/blog/gobernar-wordpress-ia-control-editorial-site-manager/","/blog/seo-geo-grupos-empresariales-autoridad-entre-marcas/"];
+const ROUTES = [EDITORIAL, ...HOLDING_EDITORIAL, '/', '/servicios/', '/sobre-nosotros/', '/nuestras-marcas/', '/blog/', '/blog-transformacion-digital/', '/contacto/', '/trabaja-con-nosotros/', '/asistentes-virtuales-de-voz/', '/politica-de-privacidad/'];
 const ROBOTS_PROBES = ['/robots.txt', '/?robots=1', '/index.php?robots=1'];
 const DISCOVERY = [...ROBOTS_PROBES, '/wp-sitemap.xml', '/sitemap_index.xml', '/llms.txt', '/wp-sitemap-posts-post-1.xml', '/post-sitemap.xml'];
 const APPROVED = 'Impulsa tu negocio con Emmake: estrategia y transformación digital, desarrollo de soluciones, automatización, marketing y analítica de datos.';
@@ -51,13 +52,34 @@ function inspectEditorial(html, route) {
   }
   return {};
 }
+function inspectHolding(html, route) {
+  const anchors=[...html.matchAll(/<a\b[^>]*>/gi)].map(x=>attrs(x[0]));
+  const navs=[...html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)].map(x=>[...x[0].matchAll(/<a\b[^>]*>/gi)].map(a=>attrs(a[0]).href).filter(Boolean));
+  const links=anchors.map(a=>a.href).filter(Boolean);
+  const sameOriginPath=h=>{try{const u=new URL(h,ORIGIN);return u.origin===ORIGIN?u.pathname:null;}catch{return null;}};
+  const known=['/','/sobre-nosotros/','/nuestras-marcas/','/servicios/','/blog/','/contacto/'];
+  const brandHosts=['kairoseth.com','iaempleado.com','gslhub.com','fliparas.com','eduardoyauriluna.com'];
+  const hosts=links.map(h=>{try{return new URL(h,ORIGIN).hostname.replace(/^www\./,'');}catch{return ''; }});
+  const imageTags=[...html.matchAll(/<img\b[^>]*>/gi)].map(x=>attrs(x[0]));
+  const hasText=t=>decode(html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')).includes(t);
+  return {staging_link_count:links.filter(h=>sameOriginPath(h)?.startsWith('/nuevaweb/')).length,
+    nav_link_counts:navs.map(n=>n.length),
+    corporate_nav_coverage:known.filter(p=>navs.some(n=>n.some(h=>sameOriginPath(h)===p))),
+    ...(route==='/'?{holding_home_copy_present:hasText('De la oportunidad al desarrollo empresarial')&&hasText('Ideas para construir el futuro empresarial'),
+      strategic_brand_logo_present:html.includes('seo-geo-strategic-brand__logo'),
+      strategic_brand_name_present:html.includes('seo-geo-strategic-brand__name')}:{}),
+    ...(['/nuestras-marcas/','/sobre-nosotros/','/servicios/'].includes(route)?{linked_brand_hosts:brandHosts.filter(h=>hosts.includes(h))}:{}),
+    ...(route==='/contacto/'?{form_count:(html.match(/<form\b/gi)||[]).length,contact_form_fields_present:/<textarea\b/i.test(html)&&/<input\b[^>]*type\s*=\s*['"]?email\b/i.test(html)}:{}),
+    ...(HOLDING_EDITORIAL.includes(route)?{image_count:imageTags.length,images_with_alt_count:imageTags.filter(a=>!!a.alt).length}:{}),
+  };
+}
 function inspectHtml(html, route, header) {
   const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>attrs(x[0]));
   const links=[...html.matchAll(/<link\b[^>]*>/gi)].map(x=>attrs(x[0]));
   const desc=metas.filter(x=>x.name?.toLowerCase()==='description');
   const canonical=links.filter(x=>x.rel?.toLowerCase()==='canonical');
   const robots=metas.filter(x=>['robots','googlebot','bingbot'].includes(x.name?.toLowerCase()));
-  return {...inspectEditorial(html,route),title_present:!!html.match(/<title\b[^>]*>\s*[^<\s]/i),
+  return {...inspectEditorial(html,route),...inspectHolding(html,route),title_present:!!html.match(/<title\b[^>]*>\s*[^<\s]/i),
     description_count:desc.length,description_length:desc[0]?.content?.length??0,
     ...(route==='/servicios/'?{approved_description_exact:desc.length===1&&desc[0].content===APPROVED}:{}),
     canonical_count:canonical.length,canonical_exact:canonical.length===1&&canonical[0].href===ORIGIN+route,
@@ -96,7 +118,10 @@ async function request(route){
   finally{clearTimeout(timer);}
 }
 function selfTest(){
-  assert.equal(ROUTES.length,11);assert.equal(new Set([...ROUTES,...DISCOVERY]).size,19);
+  assert.equal(ROUTES.length,16);assert.equal(new Set([...ROUTES,...DISCOVERY]).size,24);
+  assert.deepEqual(inspectHolding('<nav><a href="/contacto/">Contacto</a></nav><a href="/nuevaweb/blog/">Staging</a>', '/').corporate_nav_coverage,['/contacto/']);
+  assert.equal(inspectHolding('<a href="/nuevaweb/blog/">Staging</a>', '/').staging_link_count,1);
+  assert(inspectHolding('<p>De la oportunidad al desarrollo empresarial</p><p>Ideas para construir el futuro empresarial</p>','/').holding_home_copy_present);
   assert([...ROUTES,...DISCOVERY].every(r=>/^\/[a-z0-9/._-]*$/.test(r)||ROBOTS_PROBES.includes(r)));
   const html='<title>Servicios</title><meta name="description" content="'+APPROVED.replace('ó','&#243;')+'"><link rel="canonical" href="'+ORIGIN+'/servicios/"><h1>Servicios</h1>';
   const good=inspectHtml(html,'/servicios/','');assert(good.approved_description_exact&&good.canonical_exact&&!good.noindex&&good.h1_count===1);
@@ -119,7 +144,7 @@ function selfTest(){
   console.log('PASS production fixed-origin SEO/GEO readback contract');
 }
 async function run(){
-  const results=[];for(const route of [...ROUTES,...DISCOVERY])results.push(await request(route));
+  const results=[];const routes=[...ROUTES,...DISCOVERY];for(let i=0;i<routes.length;i+=3)results.push(...await Promise.all(routes.slice(i,i+3).map(request)));
   const report={site:'emmake-produccion',observed_at:new Date().toISOString(),wordpress_mutations:0,results};
   fs.mkdirSync(path.dirname(OUT),{recursive:true});fs.writeFileSync(OUT,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report));
