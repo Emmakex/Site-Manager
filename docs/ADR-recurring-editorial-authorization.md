@@ -1,6 +1,6 @@
 # ADR proposal — Recurring editorial authorization
 
-Status: PROPOSED — product-owner approval required before changing the governance contract. No production authorization is granted by this document.
+Status: APPROVED FOR DEVELOPMENT — product owner explicitly approved PR #165 on 2026-11-28. No production authorization is granted by this document.
 
 ## Context and decision
 
