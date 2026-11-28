@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-group-post05-create-apply-20261128-v3",
+  "site": "emmake-produccion",
+  "action": "content.create",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-704dc3b65a4f866486b8ea56",
+    "confirmed": true
+  }
+}
