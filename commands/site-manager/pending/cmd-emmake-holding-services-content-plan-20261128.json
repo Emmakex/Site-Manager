@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-services-content-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54267,
+    "fields": {
+      "content": "<!-- wp:paragraph -->\n<p>Emmake conecta capacidades empresariales y tecnológicas a través de un ecosistema de marcas y proyectos especializados. Nuestra labor es identificar oportunidades, orientar las iniciativas y facilitar la colaboración con la especialización adecuada.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Estrategia y desarrollo empresarial</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Identificación de oportunidades de negocio, definición de prioridades estratégicas y desarrollo de iniciativas de innovación. Conectamos la visión empresarial con las capacidades necesarias para llevarla a la práctica.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Ingeniería y soluciones tecnológicas</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A través de <a href=\"https://kairoseth.com/\">Kairoseth</a>, el ecosistema reúne capacidades de desarrollo de software, integración de sistemas y soluciones tecnológicas.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Inteligencia artificial y automatización</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://iaempleado.com/\">IA Empleado</a> se especializa en asistentes y agentes inteligentes para apoyar procesos empresariales, automatizar tareas y facilitar el acceso al conocimiento.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Investigación y conocimiento</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://gslhub.com/\">GSLHub</a> ofrece herramientas orientadas a investigadores. La actividad personal e investigadora de <a href=\"https://eduardoyauriluna.com/\">Eduardo Yauri Luna</a> aporta una perspectiva complementaria al ecosistema.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Eventos y experiencias</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://fliparas.com/\">Fliparas</a> es la iniciativa especializada en el ámbito de los eventos y las experiencias.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Encuentra la especialización adecuada</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Consulta <a href=\"/nuestras-marcas/\">Nuestras Marcas</a> para conocer cada proyecto o <a href=\"/contacto/\">contacta con Emmake</a> para explorar una oportunidad de negocio o colaboración. Puedes conocer nuestra visión en <a href=\"/sobre-nosotros/\">Sobre Nosotros</a>.</p>\n<!-- /wp:paragraph -->"
+    },
+    "reason": "Plan only: align Servicios page with the corporate ecosystem, preserve URL/title/status/theme, direct specialized opportunities to the corresponding initiatives, avoid unverified claims. Review exact proposal before explicit apply."
+  }
+}
