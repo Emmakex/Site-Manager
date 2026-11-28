@@ -19,6 +19,7 @@ if ($mode==='install') {
     check($admin instanceof WP_User,'disposable administrator');
     wp_set_current_user($admin->ID);
     check(!$storage->ready(),'schema initially missing');
+    require_once ABSPATH.'wp-admin/includes/admin.php';
     $_SERVER['REQUEST_METHOD']='GET';
     ob_start();
     \SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::render();
