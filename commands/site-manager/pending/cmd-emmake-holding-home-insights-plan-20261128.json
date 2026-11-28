@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-holding-home-insights-plan-20261128",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "insights-heading": "Ideas para construir el futuro empresarial",
+      "insights-intro": "Explora nuestras publicaciones sobre estrategia, innovación, inteligencia artificial, ingeniería e investigación para comprender las oportunidades que transforman el entorno empresarial."
+    }
+  }
+}
