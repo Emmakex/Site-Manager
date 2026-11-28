@@ -50,7 +50,26 @@ $initial=$count();
 check($make()->run($manifest)['status']==='preflight_denied' && $count()===$initial,'no grant no native writes');
 $nonce=wp_create_nonce(RecurringEditorialGrantManager::ACTIVATE_NONCE);
 check($manager->activate($nonce,0,1,$admin->ID,$category['term_id'],'es',true)==='verified','local administrator grant');
+// Capture the exact native transition in this disposable fixture only.
+$transitionBefore=null;
+$transitionAfter=null;
+$nativeState=static function(int $id): array {
+    wp_cache_delete($id,'posts');
+    wp_cache_delete($id,'post_meta');
+    $state=(new \SiteManager\Adapters\WordPress\NativeDraftCreationRuntime())->read($id);
+    return ['state'=>$state,'meta'=>get_post_meta($id),'permalink'=>get_permalink($id),'thumbnail_id'=>(int)get_post_thumbnail_id($id)];
+};
+add_action('pre_post_update',static function(int $id,array $data)use(&$transitionBefore,$nativeState):void {
+    if (($data['post_status']??null)==='publish' && get_post_field('post_name',$id)==='sm-recurring-fixture-001') {
+        $transitionBefore=$nativeState($id);
+    }
+},10,2);
 $result=$make()->run($manifest);
+if (!$result['native_published'] && is_int($result['post_id'])) {
+    $transitionAfter=$nativeState($result['post_id']);
+    echo 'EDITORIAL_NATIVE_TRANSITION='.wp_json_encode(['before'=>$transitionBefore,'after'=>$transitionAfter])."\n";
+    echo 'EDITORIAL_NATIVE_JOURNAL='.wp_json_encode($j->read($result['reservation_id']))."\n";
+}
 echo 'EDITORIAL_NATIVE_RESULT='.wp_json_encode($result)."\n";
 check($result['native_published']===true && $result['public_verified']===false
     && $result['status']==='published_public_verification_incomplete','native verified, public fixture not indexable');
