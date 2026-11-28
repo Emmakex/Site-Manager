@@ -1,0 +1,48 @@
+{
+  "action": "content.image_alt",
+  "command_id": "cmd-emmake-group-post04-image-alt-plan-20261128",
+  "command_sha256": "cd262fa148d535892599af8dc4020f6a259e7e83ebef9973aa3d49c4274ff181",
+  "data": {
+    "attachment_id": 54424,
+    "parent_id": 54420,
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-28T16:05:05+00:00",
+      "expires_at": "2026-11-28T16:20:05+00:00",
+      "fields": [
+        "alt"
+      ],
+      "operation": "content.image_alt",
+      "plan_id": "sm-plan-c6e8ecce24efb1d960660884",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-29T16:05:05+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "attachment_id": 54424,
+        "parent_id": 54420,
+        "post_type": "attachment"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "alt"
+      ],
+      "changed_fields": [
+        "alt"
+      ],
+      "values_retained_in_github": false
+    },
+    "shared_attachment_property": true,
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
