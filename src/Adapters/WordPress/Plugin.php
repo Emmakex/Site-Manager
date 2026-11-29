@@ -20,6 +20,7 @@ final class Plugin
     {
         $plugin = new self();
         add_action('admin_menu', [$plugin, 'adminMenu']);
+        add_action('admin_enqueue_scripts', [AdminPresentation::class, 'enqueue']);
         add_action('admin_init', [$plugin, 'ensureCurrent'], 5);
         add_action('rest_api_init', [$plugin, 'registerRest']);
         add_action('admin_post_site_manager_refresh', [$plugin, 'handleRefresh']);
@@ -146,16 +147,44 @@ final class Plugin
         $seoMetadata = is_array($seoCapability['metadata'] ?? null) ? $seoCapability['metadata'] : [];
         $summary = is_array($state['summary'] ?? null) ? $state['summary'] : [];
         $gaps = is_array($state['gaps'] ?? null) ? $state['gaps'] : [];
+        $client = (new RemoteClientTracker())->publicState();
+        $connection = (new RemoteConnectionStore())->publicState();
+        $metrics = [
+            'detected'=>__('Detected','site-manager'),
+            'understood'=>__('Understood','site-manager'),
+            'governable'=>__('Governable','site-manager'),
+            'blocked'=>__('Blocked','site-manager'),
+        ];
         ?>
-        <div class="wrap" style="max-width:1100px">
-          <h1><?php echo esc_html__('Site Manager Dashboard', 'site-manager'); ?></h1>
-          <p><?php echo esc_html__('This installation was discovered automatically. Detection describes the site; it does not grant write access.', 'site-manager'); ?></p>
-          <p><strong><?php echo esc_html__('Last discovery:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generated_at'] ?? '')); ?> · <strong><?php echo esc_html__('Generation:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generation'] ?? 0)); ?></p>
-          <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-            <input type="hidden" name="action" value="site_manager_refresh"><?php wp_nonce_field('site_manager_refresh'); ?>
-            <?php submit_button(__('Re-detect site', 'site-manager'), 'secondary', 'submit', false); ?>
-          </form>
-
+        <div class="wrap sm-workspace">
+          <?php AdminPresentation::navigation('site-manager'); ?>
+          <header class="sm-hero">
+            <div>
+              <span class="sm-eyebrow">Site Manager · <?php echo esc_html(SITE_MANAGER_VERSION); ?></span>
+              <h1><?php echo esc_html__('Site Manager Dashboard', 'site-manager'); ?></h1>
+              <p><?php echo esc_html__('This installation was discovered automatically. Detection describes the site; it does not grant write access.', 'site-manager'); ?></p>
+              <div class="sm-actions">
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                  <input type="hidden" name="action" value="site_manager_refresh"><?php wp_nonce_field('site_manager_refresh'); ?>
+                  <?php submit_button(__('Re-detect site', 'site-manager'), 'secondary', 'submit', false); ?>
+                </form>
+                <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-tests')); ?>"><?php echo esc_html__('Tests','site-manager'); ?></a>
+              </div>
+            </div>
+            <div class="sm-hero-side">
+              <span class="sm-eyebrow"><?php echo esc_html__('Connection status','site-manager'); ?></span>
+              <strong class="sm-connection-state"><?php echo esc_html(AdminPresentation::connectionLabel($client)); ?></strong>
+              <p><?php echo esc_html__('Granted scopes','site-manager'); ?>: <?php echo esc_html((string)(!empty($connection['enabled'])?count((array)($connection['scopes']??[])):0)); ?></p>
+              <div class="sm-actions"><a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-connection')); ?>"><?php echo esc_html__('Connection','site-manager'); ?></a></div>
+            </div>
+          </header>
+          <dl class="sm-metrics" aria-label="<?php echo esc_attr__('Capability map','site-manager'); ?>">
+            <?php foreach ($metrics as $kind=>$label) : ?>
+              <div class="sm-metric" data-kind="<?php echo esc_attr($kind); ?>"><dt><?php echo esc_html($label); ?></dt><dd><?php echo esc_html((string)($summary[$kind]??0)); ?></dd></div>
+            <?php endforeach; ?>
+          </dl>
+          <p class="description"><strong><?php echo esc_html__('Last discovery:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generated_at'] ?? '')); ?> · <strong><?php echo esc_html__('Generation:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generation'] ?? 0)); ?></p>
+          <div class="sm-panel">
           <h2><?php echo esc_html__('Discovered', 'site-manager'); ?></h2>
           <table class="widefat striped"><tbody>
             <tr><th><?php echo esc_html__('Platform', 'site-manager'); ?></th><td><?php echo esc_html((string) ($platform['platform'] ?? '')); ?> <?php echo esc_html((string) ($platform['version'] ?? '')); ?></td></tr>
@@ -168,13 +197,16 @@ final class Plugin
             <tr><th><?php echo esc_html__('SEO ownership', 'site-manager'); ?></th><td><?php echo esc_html($this->seoSummary($seo, $seoCapability)); ?></td></tr>
             <tr><th><?php echo esc_html__('Fingerprint', 'site-manager'); ?></th><td><code style="word-break:break-all"><?php echo esc_html((string) ($snapshot['fingerprint'] ?? '')); ?></code></td></tr>
           </tbody></table>
-
+          </div>
+          <div class="sm-panel-grid">
+          <section class="sm-panel">
           <h2><?php echo esc_html__('Known providers detected', 'site-manager'); ?></h2>
           <?php if (! $providers) : ?><p><?php echo esc_html__('No known provider plugin detected.', 'site-manager'); ?></p><?php else : ?>
           <table class="widefat striped"><thead><tr><th><?php echo esc_html__('Provider', 'site-manager'); ?></th><th><?php echo esc_html__('Version', 'site-manager'); ?></th><th><?php echo esc_html__('State', 'site-manager'); ?></th></tr></thead><tbody>
           <?php foreach ($providers as $provider) : ?><tr><td><?php echo esc_html((string) ($provider['label'] ?? $provider['id'] ?? '')); ?></td><td><?php echo esc_html(implode(', ', (array) ($provider['versions'] ?? []))); ?></td><td><?php echo esc_html__('DETECTED', 'site-manager'); ?></td></tr><?php endforeach; ?>
           </tbody></table><?php endif; ?>
-
+          </section>
+          <section class="sm-panel">
           <h2><?php echo esc_html__('SEO ownership evidence', 'site-manager'); ?></h2>
           <p><?php echo esc_html($this->seoEvidenceSummary($seo)); ?></p>
           <?php $seoOutputs = array_keys((array) ($seo['outputs'] ?? [])); ?>
@@ -186,7 +218,11 @@ final class Plugin
           <?php endif; ?>
           <p class="description"><?php echo esc_html__('Ownership detection is read-only. A detected owner or declared provider contract never grants SEO write access by itself.', 'site-manager'); ?></p>
 
-          <h2><?php echo esc_html__('Capability map', 'site-manager'); ?></h2>
+          </section>
+          </div>
+          <details>
+          <summary><?php echo esc_html__('Capability map', 'site-manager'); ?></summary>
+          <p class="description"><?php echo esc_html__('Discovery summary (without remote grants).','site-manager'); ?></p>
           <p><?php echo esc_html(sprintf(
               /* translators: 1: detected count, 2: understood count, 3: governable count, 4: authorized count, 5: blocked count. */
               __('Detected %1$d · Understood %2$d · Governable %3$d · Authorized %4$d · Blocked %5$d', 'site-manager'),
@@ -197,8 +233,11 @@ final class Plugin
               (int) ($summary['blocked'] ?? 0)
           )); ?></p>
 
+          </details>
+          <section class="sm-panel">
           <h2><?php echo esc_html__('Missing to govern', 'site-manager'); ?></h2>
-          <?php if (! $gaps) : ?><p><?php echo esc_html__('No governance gaps detected.', 'site-manager'); ?></p><?php else : ?><ul><?php foreach ($gaps as $gap) : ?><li><code><?php echo esc_html((string) ($gap['id'] ?? '')); ?></code> — <?php echo esc_html($this->localizedBlockers((array) ($gap['blockers'] ?? []))); ?></li><?php endforeach; ?></ul><?php endif; ?>
+          <?php if (! $gaps) : ?><p><?php echo esc_html__('No governance gaps detected.', 'site-manager'); ?></p><?php else : ?><ul class="sm-gap-list"><?php foreach ($gaps as $gap) : ?><li><code><?php echo esc_html((string) ($gap['id'] ?? '')); ?></code> — <?php echo esc_html($this->localizedBlockers((array) ($gap['blockers'] ?? []))); ?></li><?php endforeach; ?></ul><?php endif; ?>
+          </section>
         </div>
         <?php
     }
