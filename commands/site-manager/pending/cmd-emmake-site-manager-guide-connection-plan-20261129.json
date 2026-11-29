@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-connection-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54443,
+    "manifest": {
+      "filename": "emmake-site-manager-connection-54443.webp",
+      "mime": "image/webp",
+      "sha256": "e612bed2bb44ad7828ccc9dcb2bd57f625898db4e18c9c907e390ecfb3708fdc",
+      "bytes": 56542,
+      "width": 1440,
+      "height": 1000
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
