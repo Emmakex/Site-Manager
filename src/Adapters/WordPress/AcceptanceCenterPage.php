@@ -261,10 +261,11 @@ final class AcceptanceCenterPage
         wp_send_json_success($state);
     }
 
-    private static function statusLabels(): array
+    public static function statusLabels(): array
     {
         return [
             'not-started'=>__('Not checked yet','site-manager'),
+            'idle'=>__('Not checked yet','site-manager'),
             'queued'=>__('Waiting to start','site-manager'),
             'running'=>__('Checking your website','site-manager'),
             'cleaning'=>__('Finishing checks','site-manager'),
