@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-tests-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54443,
+    "manifest": {
+      "filename": "emmake-site-manager-tests-54443.webp",
+      "mime": "image/webp",
+      "sha256": "92d9c268f5551a7a577dd68d47ad4979a09904179108bb5c136be969b17ab6da",
+      "bytes": 55266,
+      "width": 1440,
+      "height": 1000
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
