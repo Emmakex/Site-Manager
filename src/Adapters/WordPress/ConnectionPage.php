@@ -32,12 +32,13 @@ final class ConnectionPage
         $message = '';
         $error = '';
 
-        if ('POST' === strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? ''))) {
+        if ('POST' === strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')))) {
             $action = sanitize_key((string) wp_unslash($_POST['site_manager_connection_action'] ?? ''));
             if ('replace_cloned_identity' === $action) {
                 check_admin_referer('site_manager_replace_cloned_identity');
                 $oldId = sanitize_text_field((string) wp_unslash($_POST['expected_connection_id'] ?? ''));
-                $confirmed = '1' === (string) ($_POST['confirm_cloned_identity_reset'] ?? '');
+                $confirmed = isset($_POST['confirm_cloned_identity_reset']) && is_string($_POST['confirm_cloned_identity_reset'])
+                    && '1' === sanitize_text_field(wp_unslash($_POST['confirm_cloned_identity_reset']));
                 if (! $confirmed) {
                     $error = __('Confirm that this WordPress is a separate cloned installation before replacing its connection identity.', 'site-manager');
                 } else {
@@ -53,7 +54,7 @@ final class ConnectionPage
             } else {
                 check_admin_referer('site_manager_connection');
                 $rawScopes = isset($_POST['scopes']) && is_array($_POST['scopes'])
-                    ? array_map(static fn($value): string => sanitize_text_field((string) wp_unslash($value)), $_POST['scopes'])
+                    ? array_map(static fn($value): string => is_string($value) ? sanitize_text_field($value) : '', wp_unslash($_POST['scopes']))
                     : [];
                 $scopes = ScopePolicy::filter($rawScopes, $grantable);
                 if (count($rawScopes) !== count($scopes)) {
@@ -65,14 +66,14 @@ final class ConnectionPage
                     $issued = $store->issue($scopes, $principalUserId);
                     $oneTimeToken = (string) ($issued['token'] ?? '');
                     $message = 'rotate' === $action
-                        ? __('Connection token rotated. The previous token is invalid immediately.', 'site-manager')
-                        : __('Connection token generated.', 'site-manager');
+                        ? __('Connection key replaced. The previous key no longer works.', 'site-manager')
+                        : __('Connection key created.', 'site-manager');
                 } elseif ('save_scopes' === $action) {
                     $store->saveScopes($scopes, $principalUserId);
-                    $message = __('Connection scopes saved.', 'site-manager');
+                    $message = __('Permissions saved.', 'site-manager');
                 } elseif ('revoke' === $action) {
                     $store->revoke();
-                    $message = __('Connection revoked. Its token can no longer authenticate.', 'site-manager');
+                    $message = __('Assistant disconnected. The previous key no longer works.', 'site-manager');
                 }
 
                 (new Plugin())->refresh('connection-changed');
