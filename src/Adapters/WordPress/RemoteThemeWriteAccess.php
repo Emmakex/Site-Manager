@@ -6,6 +6,11 @@ namespace SiteManager\Adapters\WordPress;
 use SiteManager\Core\Model\Plan;
 use Throwable;
 
+// WordPress loads this class through its plugin autoloader; CLI contract tests may also load it.
+if (! defined('ABSPATH') && PHP_SAPI !== 'cli') {
+    exit;
+}
+
 /**
  * Separate, strictly scoped Theme semantic write lifecycle.
  * Site Manager remains the only WordPress governance plugin.
