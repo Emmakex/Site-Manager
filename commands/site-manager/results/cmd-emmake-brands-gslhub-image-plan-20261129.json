@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-gslhub-image-plan-20261129",
+  "command_sha256": "c1fbff50a1e033f018100938b80f401128d78a29cf0ff84e4b115977fbe62dc1",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-29T14:40:09+00:00",
+    "manifest": {
+      "bytes": 144320,
+      "filename": "emmake-gslhub-marca.webp",
+      "height": 810,
+      "mime": "image/webp",
+      "sha256": "93880474adf5667efc7f23f78cf3cc0b0631566f9e2c0abc6e17cc33f2ace668",
+      "width": 1440
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-087e191553ba3e7072bf151b",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
