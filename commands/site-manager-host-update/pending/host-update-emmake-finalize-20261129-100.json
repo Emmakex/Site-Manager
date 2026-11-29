@@ -1,0 +1,9 @@
+{
+  "site": "emmake-produccion",
+  "stage": "finalize",
+  "request_id": "host-update-emmake-finalize-20261129-100",
+  "payload": {
+    "operation_id": "30b44b9f5161990cb80f3dc69d6cb422",
+    "confirmed": true
+  }
+}
