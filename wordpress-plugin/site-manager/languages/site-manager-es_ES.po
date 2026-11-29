@@ -630,3 +630,18 @@ msgstr "Una comprobación requiere atención"
 
 msgid "Technical details are available for support."
 msgstr "Los detalles técnicos están disponibles para soporte."
+
+msgid "The installation is incomplete. Reinstall Site Manager using the official download."
+msgstr "La instalación está incompleta. Reinstala Site Manager usando la descarga oficial."
+
+msgid "Connection key replaced. The previous key no longer works."
+msgstr "Clave de conexión cambiada. La clave anterior ya no funciona."
+
+msgid "Connection key created."
+msgstr "Clave de conexión creada."
+
+msgid "Permissions saved."
+msgstr "Permisos guardados."
+
+msgid "Assistant disconnected. The previous key no longer works."
+msgstr "Asistente desconectado. La clave anterior ya no funciona."
