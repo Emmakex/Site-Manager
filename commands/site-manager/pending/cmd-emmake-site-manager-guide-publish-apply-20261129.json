@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-publish-apply-20261129",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-36cbcacbf4d0e0507b7b6b47",
+    "confirmed": true
+  }
+}
