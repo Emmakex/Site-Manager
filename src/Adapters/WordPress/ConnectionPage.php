@@ -91,7 +91,8 @@ final class ConnectionPage
             ? __('MCP connected', 'site-manager')
             : ($connectionPrepared ? __('Connection prepared · MCP not currently connected', 'site-manager') : __('Not connected', 'site-manager'));
         ?>
-        <div class="wrap" style="max-width:1100px">
+        <div class="wrap sm-workspace">
+          <?php AdminPresentation::navigation('site-manager-connection'); ?>
           <h1><?php echo esc_html__('Site Manager Connection', 'site-manager'); ?></h1>
           <p><?php echo esc_html__('Create a revocable scoped connection for an external Site Manager client such as an MCP service. Detection never grants scopes automatically.', 'site-manager'); ?></p>
 
@@ -105,6 +106,7 @@ final class ConnectionPage
             </div>
           <?php endif; ?>
 
+          <section class="sm-panel">
           <h2><?php echo esc_html__('Connection status', 'site-manager'); ?></h2>
           <div class="notice <?php echo $mcpConnected ? 'notice-success' : ($connectionPrepared ? 'notice-warning' : 'notice-info'); ?> inline" style="padding:10px 14px">
             <p style="margin:0"><strong><?php echo esc_html($connectionLabel); ?></strong></p>
@@ -122,6 +124,8 @@ final class ConnectionPage
           </tbody></table>
           <p class="description"><?php echo esc_html__('A generated token means the connection is prepared. Site Manager reports MCP connected only after an authenticated site-manager-mcp client has actually contacted this installation recently.', 'site-manager'); ?></p>
 
+          </section>
+          <section class="sm-panel">
           <h2><?php echo esc_html__('Scopes', 'site-manager'); ?></h2>
           <p class="description"><?php echo esc_html__('Only scopes backed by currently governable capabilities are offered. Write scopes are never selected automatically.', 'site-manager'); ?></p>
           <form method="post">
@@ -146,7 +150,9 @@ final class ConnectionPage
             </p>
           </form>
 
+          </section>
           <?php if ('' !== (string) ($connection['connection_id'] ?? '') && ! empty($connection['enabled'])) : ?>
+          <section class="sm-panel">
           <h2><?php echo esc_html__('New identity for a cloned WordPress', 'site-manager'); ?></h2>
           <p><?php echo esc_html__('Use this only on the new installation when a database migration copied the Site Manager connection ID from another WordPress. Ordinary token rotation does not change the connection ID.', 'site-manager'); ?></p>
           <p><strong><?php echo esc_html__('This replaces the ID and token on this WordPress only, disconnects its old bearer, and grants only site.read and site.diagnostics. It does not change content or another WordPress installation.', 'site-manager'); ?></strong></p>
@@ -158,6 +164,7 @@ final class ConnectionPage
             </label>
             <p><button type="submit" class="button" name="site_manager_connection_action" value="replace_cloned_identity"><?php echo esc_html__('Create new connection identity for this site', 'site-manager'); ?></button></p>
           </form>
+          </section>
           <?php endif; ?>
         </div>
         <?php
