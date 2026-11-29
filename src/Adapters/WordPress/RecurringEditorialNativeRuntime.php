@@ -305,6 +305,38 @@ final class RecurringEditorialNativeRuntime implements RecurringEditorialRuntime
         return $this->hash($before)===$this->hash($after);
     }
 
+    /**
+     * Read-only replay. Does not arm a phase, reserve a day or append events.
+     * Historical evidence is accepted only if the published objects still
+     * match the exact durable publication fingerprints.
+     */
+    public function readPublishedReceipt(array $p,array $record): ?array
+    {
+        try {
+            if (!$this->staging()) { return null; }
+            $r=$p['reservation'];
+            foreach (['site_key','run_key','article_key','plan_digest','grant_key','grant_revision'] as $key) {
+                if (($r[$key]??null)!==($record[$key]??null)) { return null; }
+            }
+            $id=$record['id']??null;
+            if (!is_int($id)||$id<1) { return null; }
+            $events=$this->journal->read($id);
+            if ($events===null||count($events)!==12) { return null; }
+            $published=$events[9]['receipt']??[];
+            if (($published['verified']??null)!==true||($events[11]['receipt']['verified']??null)!==false) { return null; }
+            $postId=$published['post_id'];
+            $imageId=$published['attachment_id'];
+            $post=$this->postState($postId);
+            $image=$this->imageState($imageId,$postId);
+            if ($post===null||$image===null||$post['post_status']!=='publish'
+                ||$this->hash($post)!==$published['post_fingerprint']
+                ||$this->hash($image)!==$published['attachment_fingerprint']) { return null; }
+            return ['status'=>'readback_only','reservation_id'=>$id,'post_id'=>$postId,'attachment_id'=>$imageId,
+                'native_published'=>true,'public_verified'=>false,'phase'=>'public_readback',
+                'completed_phases'=>['create_draft','upload_image','apply_alt','assign_featured','publish']];
+        } catch (Throwable) { return null; }
+    }
+
     public function publicReadback(array $p,int $postId,int $attachmentId): array
     {
         // This isolated integration intentionally cannot certify indexability.

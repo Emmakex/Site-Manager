@@ -17,7 +17,7 @@ final class RecurringEditorialNativePreflight
     public function __construct(private readonly RecurringEditorialGrantStore $grants) {}
 
     /** @return ?array Internal normalized preview, not a public receipt. */
-    public function prepare(array $manifest,string $base64): ?array
+    public function prepare(array $manifest,string $base64,bool $readbackOnly=false): ?array
     {
         try {
             $fields=$this->normalize($manifest);
@@ -33,7 +33,7 @@ final class RecurringEditorialNativePreflight
             if (!$decision['allowed']) { return null; }
 
             $draft=new NativeDraftCreationRuntime();
-            if (!$draft->canCreate('post') || !$draft->slugAvailable($fields['slug'])
+            if (!$draft->canCreate('post') || (!$readbackOnly && !$draft->slugAvailable($fields['slug']))
                 || !post_type_supports('post','thumbnail') || !current_theme_supports('post-thumbnails','post')
                 || !term_exists($grant['category_id'],'category')) { return null; }
             $guard=new ImageIngressGuard();

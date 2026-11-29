@@ -67,10 +67,14 @@ def main():
             except ThemePackageMcpTransportError:
                 return
             raise AssertionError("unexpected editorial mutation authorization")
-        denied(payload)
+        replay=client.accept_editorial_fixture(payload)
+        assert replay=={**result,"status":"readback_only"}, "exact original native receipt expected"
+        denied({**payload,"manifest":{**payload["manifest"],"title":"Changed title"}})
+        print("REAL_EDITORIAL_GATEWAY_READBACK=PASSED")
         denied({**payload,"manifest":{**payload["manifest"],"run_id":"gateway-fixture-002","slug":"sm-gateway-editorial-fixture-002"}})
         verify_fixture(container,"verify",*ids)
         verify_fixture(container,"revoke")
+        denied(payload)
         denied({**payload,"manifest":{**payload["manifest"],"run_id":"gateway-fixture-003","slug":"sm-gateway-editorial-fixture-003"}})
         verify_fixture(container,"verify",*ids)
         print("REAL_EDITORIAL_GATEWAY_MCP_WORDPRESS=PASSED")
