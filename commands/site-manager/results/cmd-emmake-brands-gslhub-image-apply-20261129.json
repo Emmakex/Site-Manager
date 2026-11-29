@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-gslhub-image-apply-20261129",
+  "command_sha256": "98dde711010de5a19d93962dd9027e3e7b6ac6a43a45772b51d539321fbdfd57",
+  "data": {
+    "attachment_id": 54452,
+    "height": 810,
+    "mime": "image/webp",
+    "parent_id": 54450,
+    "plan_id": "sm-plan-087e191553ba3e7072bf151b",
+    "rollback_available": false,
+    "source_sha256": "93880474adf5667efc7f23f78cf3cc0b0631566f9e2c0abc6e17cc33f2ace668",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 140604,
+    "stored_sha256": "826e61711fbb295c87d5a3928015a352dcfe58b2c9e71a122224041fd2703618",
+    "verified": true,
+    "width": 1440
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
