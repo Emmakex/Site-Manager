@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Site Manager
- * Description: Discovers the real WordPress installation and exposes a safe capability/governance map.
+ * Description: Manage your WordPress site with an assistant, reviewed changes and permissions you control.
  * Version: 1.0.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
@@ -42,7 +42,7 @@ foreach ($site_manager_autoloaders as $site_manager_autoload) {
 }
 if (! $site_manager_loaded) {
     add_action('admin_notices', static function (): void {
-        echo '<div class="notice notice-error"><p><strong>Site Manager:</strong> runtime autoload is missing. Install an official Site Manager release ZIP.</p></div>';
+        echo '<div class="notice notice-error"><p><strong>Site Manager:</strong> ' . esc_html__('The installation is incomplete. Reinstall Site Manager using the official download.', 'site-manager') . '</p></div>';
     });
     return;
 }
