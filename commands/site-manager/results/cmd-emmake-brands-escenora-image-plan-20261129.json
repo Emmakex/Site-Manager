@@ -1,0 +1,14 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-escenora-image-plan-20261129",
+  "command_sha256": "77a6a2e4ee565eb487cad27dbe2efc747c50824f33c879094cc507bd31135b21",
+  "error": {
+    "code": "transport_failed",
+    "detail": "MCP inspector failed (5): {\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'image_upload_plan' returned isError:true.\"}}\n",
+    "message": "The production MCP transport did not complete successfully."
+  },
+  "site": "emmake-produccion",
+  "status": "failed",
+  "verified": false,
+  "version": "1"
+}
