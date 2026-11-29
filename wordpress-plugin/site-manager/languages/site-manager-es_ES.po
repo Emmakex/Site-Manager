@@ -414,3 +414,219 @@ msgstr "Conexión preparada · MCP no conectado actualmente"
 
 msgid "Not connected"
 msgstr "Sin conexión"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "Check setup"
+msgstr "Comprobar configuración"
+
+msgid "Check your setup"
+msgstr "Comprueba tu configuración"
+
+msgid "Help and diagnostics"
+msgstr "Ayuda y diagnóstico"
+
+msgid "Technical information for support"
+msgstr "Información técnica para soporte"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Waiting for your assistant"
+msgstr "Esperando a tu asistente"
+
+msgid "Your website, under your control"
+msgstr "Tu web, bajo tu control"
+
+msgid "Connect your assistant and manage your website with reviewed, authorized changes."
+msgstr "Conecta tu asistente y gestiona tu web con cambios revisados y autorizados."
+
+msgid "Manage connection"
+msgstr "Gestionar conexión"
+
+msgid "Connect your website"
+msgstr "Conectar tu web"
+
+msgid "Refresh overview"
+msgstr "Actualizar información"
+
+msgid "You decide which permissions to grant."
+msgstr "Tú decides qué permisos conceder."
+
+msgid "What you can manage"
+msgstr "Qué puedes gestionar"
+
+msgid "Website overview"
+msgstr "Tu sitio web"
+
+msgid "Understand your website and its content."
+msgstr "Consulta la estructura y el contenido de tu web."
+
+msgid "Content and images"
+msgstr "Contenido e imágenes"
+
+msgid "Manage pages, articles and supported image fields."
+msgstr "Gestiona páginas, artículos y campos de imagen compatibles."
+
+msgid "Menus and navigation"
+msgstr "Menús y navegación"
+
+msgid "Manage supported navigation elements."
+msgstr "Gestiona los elementos de navegación compatibles."
+
+msgid "Search visibility"
+msgstr "Visibilidad en buscadores"
+
+msgid "Manage supported SEO settings."
+msgstr "Gestiona los ajustes SEO compatibles."
+
+msgid "Not available on this site"
+msgstr "No disponible en esta web"
+
+msgid "Permission granted"
+msgstr "Permiso concedido"
+
+msgid "Permission needed"
+msgstr "Requiere permiso"
+
+msgid "Need a hand?"
+msgstr "¿Necesitas ayuda?"
+
+msgid "Check the connection or get help if something is not available. Existing content is not changed by opening this dashboard."
+msgstr "Comprueba la conexión o solicita ayuda si algo no está disponible. Abrir este panel no modifica el contenido existente."
+
+msgid "View website and content"
+msgstr "Consultar la web y su contenido"
+
+msgid "Check website health"
+msgstr "Comprobar el estado de la web"
+
+msgid "Manage content and images"
+msgstr "Gestionar contenido e imágenes"
+
+msgid "Manage menus"
+msgstr "Gestionar menús"
+
+msgid "Manage SEO settings"
+msgstr "Gestionar ajustes SEO"
+
+msgid "Install approved theme packages"
+msgstr "Instalar paquetes de tema aprobados"
+
+msgid "Additional permission"
+msgstr "Permiso adicional"
+
+msgid "Connect your website to your assistant. Choose what it can access and disconnect whenever you want."
+msgstr "Conecta tu web a tu asistente. Elige a qué puede acceder y desconéctalo cuando quieras."
+
+msgid "Connection details for your assistant"
+msgstr "Datos de conexión para tu asistente"
+
+msgid "A connection is ready when your assistant contacts this website."
+msgstr "La conexión está lista cuando tu asistente contacta con esta web."
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Permission"
+msgstr "Permiso"
+
+msgid "Choose which actions your assistant may perform. Changes still require your approval."
+msgstr "Elige qué acciones puede realizar tu asistente. Los cambios siguen requiriendo tu aprobación."
+
+msgid "Save permissions"
+msgstr "Guardar permisos"
+
+msgid "Create connection key"
+msgstr "Crear clave de conexión"
+
+msgid "Replace connection key"
+msgstr "Cambiar clave de conexión"
+
+msgid "Disconnect assistant"
+msgstr "Desconectar asistente"
+
+msgid "Advanced settings for a copied website"
+msgstr "Ajustes avanzados para una web copiada"
+
+msgid "If something is not working, check your setup or review technical information with support."
+msgstr "Si algo no funciona, comprueba tu configuración o consulta la información técnica con soporte."
+
+msgid "Review your connection and run the guided checks before changing existing content."
+msgstr "Revisa tu conexión y ejecuta las comprobaciones guiadas antes de modificar contenido existente."
+
+msgid "Check that Site Manager can work with your website. Temporary test content is used instead of your existing pages."
+msgstr "Comprueba que Site Manager puede trabajar con tu web. Se utiliza contenido temporal en lugar de tus páginas existentes."
+
+msgid "Checks run one at a time and temporary test content is cleaned up automatically."
+msgstr "Las comprobaciones se realizan una a una y el contenido temporal se elimina automáticamente."
+
+msgid "Check status"
+msgstr "Estado de la comprobación"
+
+msgid "Completed checks"
+msgstr "Comprobaciones completadas"
+
+msgid "A check needs attention. Review the support details below."
+msgstr "Una comprobación requiere atención. Consulta los detalles de soporte."
+
+msgid "Not checked yet"
+msgstr "Sin comprobar"
+
+msgid "Waiting to start"
+msgstr "Esperando inicio"
+
+msgid "Checking your website"
+msgstr "Comprobando tu web"
+
+msgid "Finishing checks"
+msgstr "Finalizando comprobaciones"
+
+msgid "Checks completed"
+msgstr "Comprobaciones finalizadas"
+
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+msgid "Checks will run through your connected assistant."
+msgstr "Las comprobaciones se realizarán a través de tu asistente conectado."
+
+msgid "You can check the website now or finish connecting your assistant first."
+msgstr "Puedes comprobar la web ahora o terminar de conectar tu asistente."
+
+msgid "You can check the website without connecting an assistant."
+msgstr "Puedes comprobar la web sin conectar un asistente."
+
+msgid "Start checks"
+msgstr "Iniciar comprobaciones"
+
+msgid "Your assistant is connected."
+msgstr "Tu asistente está conectado."
+
+msgid "Could not refresh check status."
+msgstr "No se pudo actualizar el estado de las comprobaciones."
+
+msgid "Preparing checks…"
+msgstr "Preparando comprobaciones…"
+
+msgid "Checks are ready to start."
+msgstr "Las comprobaciones están listas para comenzar."
+
+msgid "More permissions are needed. Review your connection settings."
+msgstr "Se necesitan más permisos. Revisa los ajustes de conexión."
+
+msgid "Could not start the checks."
+msgstr "No se pudieron iniciar las comprobaciones."
+
+msgid "Stop requested. Temporary test content will be cleaned up."
+msgstr "Se ha solicitado detener la comprobación. Se eliminará el contenido temporal."
+
+msgid "Could not stop the checks."
+msgstr "No se pudieron detener las comprobaciones."
+
+msgid "A check needs attention"
+msgstr "Una comprobación requiere atención"
+
+msgid "Technical details are available for support."
+msgstr "Los detalles técnicos están disponibles para soporte."
