@@ -109,7 +109,7 @@ final class ConnectionPage
           <div class="notice <?php echo $mcpConnected ? 'notice-success' : ($connectionPrepared ? 'notice-warning' : 'notice-info'); ?> inline" style="padding:10px 14px">
             <p style="margin:0"><strong><?php echo esc_html($connectionLabel); ?></strong></p>
           </div>
-          <details<?php if (!$mcpConnected) : ?> open<?php endif; ?>><summary><?php echo esc_html__('Connection details for your assistant','site-manager'); ?></summary>
+          <details><summary><?php echo esc_html__('Connection details for your assistant','site-manager'); ?></summary>
           <table class="widefat striped" style="margin-top:12px"><tbody>
             <tr><th><?php echo esc_html__('REST base', 'site-manager'); ?></th><td><code><?php echo esc_html(rest_url('site-manager/v1/')); ?></code></td></tr>
             <tr><th><?php echo esc_html__('Connection ID', 'site-manager'); ?></th><td><code><?php echo esc_html((string) ($connection['connection_id'] ?? '')); ?></code></td></tr>
@@ -141,11 +141,11 @@ final class ConnectionPage
             </tbody></table>
             <p>
             <?php if ('' === (string) ($connection['connection_id'] ?? '') || empty($connection['enabled'])) : ?>
-              <button class="button button-primary" type="submit" name="site_manager_connection_action" value="generate"><?php echo esc_html__('Generate connection token', 'site-manager'); ?></button>
+              <button class="button button-primary" type="submit" name="site_manager_connection_action" value="generate"><?php echo esc_html__('Create connection key', 'site-manager'); ?></button>
             <?php else : ?>
               <button class="button button-primary" type="submit" name="site_manager_connection_action" value="save_scopes"><?php echo esc_html__('Save permissions', 'site-manager'); ?></button>
-              <button class="button" type="submit" name="site_manager_connection_action" value="rotate"><?php echo esc_html__('Rotate connection token', 'site-manager'); ?></button>
-              <button class="button" type="submit" name="site_manager_connection_action" value="revoke" onclick="return confirm('<?php echo esc_js(__('Revoke this connection?', 'site-manager')); ?>')"><?php echo esc_html__('Revoke connection', 'site-manager'); ?></button>
+              <button class="button" type="submit" name="site_manager_connection_action" value="rotate"><?php echo esc_html__('Replace connection key', 'site-manager'); ?></button>
+              <button class="button" type="submit" name="site_manager_connection_action" value="revoke" onclick="return confirm('<?php echo esc_js(__('Revoke this connection?', 'site-manager')); ?>')"><?php echo esc_html__('Disconnect assistant', 'site-manager'); ?></button>
             <?php endif; ?>
             </p>
           </form>
