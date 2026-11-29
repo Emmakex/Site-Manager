@@ -1,0 +1,67 @@
+name: Publish authorized Site Manager 1.0.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-manager-100-publish.yml'
+permissions:
+  contents: read
+concurrency:
+  group: site-manager-100-public-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Emmakex/Site-Manager' && github.actor == 'Emmakex' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: '462295981'
+      RELEASE_COMMIT: f3ec646766d9193d1b80f077ab33b81de8ef3fa7
+      ZIP_SHA: bfebd7641f95289fa7b189cc7c7a60d54a908fe951fe8791337070c26f47348a
+      CHECKSUM_SHA: 66003c8f573601b6d054d72fee85b15fdcbb1cc6f1995a9457929153df2bbdd1
+    steps:
+      - name: Confirm exact authorized draft and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" > "$RUNNER_TEMP/release.json"
+          jq -e --arg commit "$RELEASE_COMMIT" --arg zip "sha256:$ZIP_SHA" --arg sum "sha256:$CHECKSUM_SHA" '
+            .id == 462295981 and .tag_name == "v1.0.0" and .draft == true and .prerelease == false and .target_commitish == $commit
+            and (.assets | length) == 2
+            and any(.assets[]; .id == 808132606 and .name == "site-manager-1.0.0.zip" and .state == "uploaded" and .size == 243450 and .digest == $zip)
+            and any(.assets[]; .id == 808132607 and .name == "site-manager-1.0.0.zip.sha256" and .state == "uploaded" and .size == 89 and .digest == $sum)
+          ' "$RUNNER_TEMP/release.json"
+          mkdir "$RUNNER_TEMP/authorized-release"
+          cd "$RUNNER_TEMP/authorized-release"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/808132606" -H 'Accept: application/octet-stream' > site-manager-1.0.0.zip
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/808132607" -H 'Accept: application/octet-stream' > site-manager-1.0.0.zip.sha256
+          echo "$ZIP_SHA  site-manager-1.0.0.zip" | sha256sum -c -
+          echo "$CHECKSUM_SHA  site-manager-1.0.0.zip.sha256" | sha256sum -c -
+          printf '%s  site-manager-1.0.0.zip\n' "$ZIP_SHA" | cmp - site-manager-1.0.0.zip.sha256
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags" --jq '.[] | select(.name == "v1.0.0") | .name')
+          test -z "$tags"
+      - name: Publish only this draft under the owner's explicit authorization
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" -F draft=false > "$RUNNER_TEMP/published.json"
+          jq -e '.id == 462295981 and .tag_name == "v1.0.0" and .draft == false and .prerelease == false' "$RUNNER_TEMP/published.json"
+      - name: Verify published release and anonymous download
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq '.id == 462295981 and .draft == false' | grep -Fx true
+          gh api "repos/$GITHUB_REPOSITORY/commits/v1.0.0" --jq '.sha' | grep -Fx "$RELEASE_COMMIT"
+          mkdir "$RUNNER_TEMP/public-readback"
+          cd "$RUNNER_TEMP/public-readback"
+          for name in site-manager-1.0.0.zip site-manager-1.0.0.zip.sha256; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 1000000 "https://github.com/Emmakex/Site-Manager/releases/download/v1.0.0/$name" --output "$name"
+          done
+          echo "$ZIP_SHA  site-manager-1.0.0.zip" | sha256sum -c -
+          echo "$CHECKSUM_SHA  site-manager-1.0.0.zip.sha256" | sha256sum -c -
+          cmp site-manager-1.0.0.zip "$RUNNER_TEMP/authorized-release/site-manager-1.0.0.zip"
+          cmp site-manager-1.0.0.zip.sha256 "$RUNNER_TEMP/authorized-release/site-manager-1.0.0.zip.sha256"
+          echo "SITE_MANAGER_100_PUBLIC_RELEASE_VERIFIED"
