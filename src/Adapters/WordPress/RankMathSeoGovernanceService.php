@@ -251,7 +251,7 @@ final class RankMathSeoGovernanceService
         $normalized = [];
         foreach ($requested as $name => $value) {
             if (! is_string($name) || ! isset(self::FIELD_MAP[$name])) {
-                throw new InvalidArgumentException('Unsupported Rank Math SEO field: ' . (string) $name);
+                throw new InvalidArgumentException('Unsupported Rank Math SEO field.');
             }
             $providerField = self::FIELD_MAP[$name];
             $value = is_scalar($value) ? (string) $value : '';
