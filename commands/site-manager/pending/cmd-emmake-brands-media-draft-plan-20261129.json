@@ -1,0 +1,18 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-media-draft-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.create",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_type": "page",
+    "fields": {
+      "title": "Recursos gráficos internos — Nuestras marcas",
+      "slug": "recursos-graficos-nuestras-marcas-interno",
+      "excerpt": "Borrador interno para gestionar los recursos multimedia de Nuestras marcas.",
+      "content": "<p>Contenedor editorial interno de recursos multimedia destinados a la página Nuestras marcas de Emmake. Mantener como borrador; no publicar ni incluir en navegación.</p>"
+    },
+    "reason": "Dedicated unpublished media staging parent required by Site Manager image ingress guard. Preserve live page status; no publication."
+  }
+}
