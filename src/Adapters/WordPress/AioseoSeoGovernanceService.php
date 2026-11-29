@@ -239,7 +239,7 @@ final class AioseoSeoGovernanceService
         $normalized = [];
         foreach ($requested as $name=>$value) {
             if (! is_string($name) || ! isset(self::FIELD_MAP[$name])) {
-                throw new InvalidArgumentException('Unsupported AIOSEO field: ' . (string) $name);
+                throw new InvalidArgumentException('Unsupported AIOSEO field.');
             }
             $providerField = self::FIELD_MAP[$name];
             $value = is_scalar($value) ? (string) $value : '';
