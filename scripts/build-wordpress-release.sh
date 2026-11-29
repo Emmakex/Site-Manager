@@ -24,6 +24,10 @@ composer install \
 cp "$PLUGIN" "$PACKAGE/site-manager.php"
 cp "$ROOT/wordpress-plugin/site-manager/readme.txt" "$PACKAGE/readme.txt"
 cp -R "$ROOT/src" "$PACKAGE/src"
+# Keep license within the existing src allowlist for 0.12.4 update compatibility.
+if [[ -f "$ROOT/LICENSE" ]]; then
+  cp "$ROOT/LICENSE" "$PACKAGE/src/LICENSE.txt"
+fi
 cp -R "$ROOT/vendor" "$PACKAGE/vendor"
 
 if [[ -d "$LANGUAGES" ]]; then
