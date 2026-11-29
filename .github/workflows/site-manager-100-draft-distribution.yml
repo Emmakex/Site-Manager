@@ -1,0 +1,99 @@
+name: Site Manager 1.0.0 draft distribution
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type PREPARE_SITE_MANAGER_100_DRAFT (no public publication)'
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: site-manager-100-draft-distribution
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      CONFIRMATION: ${{ inputs.confirmation }}
+      RELEASE_COMMIT: f3ec646766d9193d1b80f077ab33b81de8ef3fa7
+      PACKAGE_SHA256: bfebd7641f95289fa7b189cc7c7a60d54a908fe951fe8791337070c26f47348a
+      SOURCE_RUN: '46253812478'
+      SOURCE_ARTIFACT: '15307196831'
+    steps:
+      - name: Require explicit owner approval on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = Emmakex/Site-Manager
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_ACTOR" = Emmakex
+          test "$CONFIRMATION" = PREPARE_SITE_MANAGER_100_DRAFT
+      - uses: actions/checkout@v4
+        with:
+          ref: f3ec646766d9193d1b80f077ab33b81de8ef3fa7
+          persist-credentials: false
+      - name: Retrieve only the exact verified production package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/site-manager-release"
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from site_manager_plugin_release_download import fetch_official_plugin_release
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "site-manager-release"
+          package = fetch_official_plugin_release(
+              version="1.0.0",
+              commit_sha=os.environ["RELEASE_COMMIT"],
+              run_id=int(os.environ["SOURCE_RUN"]),
+              artifact_id=int(os.environ["SOURCE_ARTIFACT"]),
+              package_sha256=os.environ["PACKAGE_SHA256"],
+              github_token=os.environ["GITHUB_TOKEN"],
+          )
+          name = "site-manager-1.0.0.zip"
+          (directory / name).write_bytes(package)
+          (directory / (name + ".sha256")).write_text(
+              os.environ["PACKAGE_SHA256"] + "  " + name + "\n", encoding="ascii"
+          )
+          PY
+          cd "$RUNNER_TEMP/site-manager-release"
+          sha256sum -c site-manager-1.0.0.zip.sha256
+      - name: Refuse existing release or tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.0.0") | .id')
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags" --jq '.[] | select(.name == "v1.0.0") | .name')
+          test -z "$releases"
+          test -z "$tags"
+      - name: Create draft only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/site-manager-release"
+          gh release create v1.0.0 site-manager-1.0.0.zip site-manager-1.0.0.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$RELEASE_COMMIT" \
+            --draft --title "Site Manager 1.0.0" \
+            --notes "Exact package verified in Emmake.com production. GPL-2.0-or-later. WordPress.org directory review is pending. Optional MCP connection requires separate configuration. This draft must be reviewed before public distribution."
+      - name: Independently read back draft and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" --json isDraft,tagName,targetCommitish,assets,url > "$RUNNER_TEMP/draft.json"
+          jq -e --arg sha "$RELEASE_COMMIT" '.isDraft == true and .tagName == "v1.0.0" and .targetCommitish == $sha and ([.assets[].name] | sort) == ["site-manager-1.0.0.zip","site-manager-1.0.0.zip.sha256"]' "$RUNNER_TEMP/draft.json"
+          mkdir -p "$RUNNER_TEMP/readback"
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern 'site-manager-1.0.0.zip*' --dir "$RUNNER_TEMP/readback"
+          cd "$RUNNER_TEMP/readback"
+          echo "$PACKAGE_SHA256  site-manager-1.0.0.zip" | sha256sum -c -
+          cmp site-manager-1.0.0.zip.sha256 "$RUNNER_TEMP/site-manager-release/site-manager-1.0.0.zip.sha256"
+          echo "SITE_MANAGER_100_DRAFT_VERIFIED"
