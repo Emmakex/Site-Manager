@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-site-manager-guide-image-plan-20261129",
+  "command_sha256": "cb4e0c0e6f751ed5ba7316980df8fa16c859ad0899937b6c5d03c7142279fa9d",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-29T12:22:24+00:00",
+    "manifest": {
+      "bytes": 156604,
+      "filename": "emmake-site-manager-guia-54443.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "1d6a57ab47bf5bd3d8c27b733e56037de82df1a4bfde570c9a0a55b369bd6900",
+      "width": 1536
+    },
+    "parent_id": 54443,
+    "plan_id": "sm-plan-969e960cad4872f353337110",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
