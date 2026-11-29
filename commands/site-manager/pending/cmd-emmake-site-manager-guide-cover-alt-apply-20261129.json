@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-cover-alt-apply-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-b1cd48bd1e0cfc4df2e6beda",
+    "confirmed": true
+  }
+}
