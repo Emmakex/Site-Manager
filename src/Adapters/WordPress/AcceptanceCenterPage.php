@@ -41,7 +41,8 @@ final class AcceptanceCenterPage
         $history = $service->history();
         $nonce = wp_create_nonce(self::NONCE_ACTION);
         ?>
-        <div class="wrap sm-acceptance" style="max-width:1100px">
+        <div class="wrap sm-workspace sm-acceptance">
+          <?php AdminPresentation::navigation('site-manager-tests'); ?>
           <h1><?php echo esc_html__('Site Manager Acceptance Center', 'site-manager'); ?></h1>
           <p><?php echo esc_html__('Validate Site Manager from WordPress without terminal commands. The default low-resource profile executes exactly one bounded phase per request and never runs tests in parallel.', 'site-manager'); ?></p>
 
@@ -58,7 +59,7 @@ final class AcceptanceCenterPage
             <?php $this->renderState($state); ?>
           </div>
 
-          <p style="display:flex;gap:8px;align-items:center">
+          <p class="sm-acceptance-actions">
             <button type="button" class="button button-primary" id="sm-acceptance-start">
               <?php echo esc_html(empty($state) || in_array((string) ($state['status'] ?? ''), ['completed','failed'], true)
                   ? __('Start safe test sequence', 'site-manager')
