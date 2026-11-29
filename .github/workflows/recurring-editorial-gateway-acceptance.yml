@@ -1,0 +1,90 @@
+name: Recurring Editorial Real Gateway Acceptance
+on:
+  pull_request:
+    paths:
+      - 'bridge/site-manager-mcp/**'
+      - 'src/Adapters/WordPress/RecurringEditorial*.php'
+      - 'wordpress-plugin/site-manager/site-manager.php'
+      - 'scripts/site_manager_theme_large_mcp.py'
+      - 'tests/site_manager_editorial_gateway_e2e_test.py'
+      - 'tests/wordpress_recurring_editorial_gateway_fixture.php'
+      - 'tests/fixtures/editorial-gateway-loopback.compose.yml'
+      - '.github/workflows/recurring-editorial-gateway-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  real-editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          extensions: zip, gd
+          coverage: none
+      - name: Build plugin and MCP
+        id: package
+        run: |
+          set -euo pipefail
+          composer install --no-interaction --prefer-dist
+          bash scripts/build-wordpress-release.sh
+          VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php | tr -d '\r')"
+          test -s "dist/site-manager-$VERSION.zip"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          cd bridge/site-manager-mcp
+          npm install --ignore-scripts
+          npm run typecheck
+          npm run build
+      - name: Start private loopback WordPress
+        run: docker compose -p sm-ed-gateway -f tests/fixtures/theme-package-wordpress.compose.yml -f tests/fixtures/editorial-gateway-loopback.compose.yml up -d --wait --wait-timeout 180 database wordpress
+      - name: Prepare disposable WordPress
+        run: |
+          set -euo pipefail
+          compose=(docker compose -p sm-ed-gateway -f tests/fixtures/theme-package-wordpress.compose.yml -f tests/fixtures/editorial-gateway-loopback.compose.yml)
+          installed=0
+          for attempt in $(seq 1 8); do
+            if "${compose[@]}" run --rm -T cli wp core install --url=http://127.0.0.1:8088 --title="Disposable Gateway Editorial" --admin_user=testadmin --admin_password=ci-fixture-admin-password --admin_email=acceptance@example.invalid --skip-email; then
+              installed=1
+              break
+            fi
+            sleep 3
+          done
+          test "$installed" -eq 1
+          "${compose[@]}" run --rm -T cli wp plugin install /artifacts/site-manager-${{ steps.package.outputs.version }}.zip --activate
+          "${compose[@]}" run --rm -T cli wp option update blog_public 0
+          "${compose[@]}" run --rm -T cli wp option update permalink_structure '/%postname%/'
+          "${compose[@]}" run --rm -T cli wp rewrite flush
+          container="$("${compose[@]}" ps -q wordpress)"
+          docker exec --user www-data "$container" mkdir -p /var/www/html/wp-content/mu-plugins
+          docker exec -i --user www-data "$container" tee /var/www/html/wp-content/mu-plugins/editorial-fixture.php >/dev/null <<'PHP'
+          <?php
+          define('SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED',true);
+          add_action('after_setup_theme',static function(){add_theme_support('post-thumbnails');},99);
+          PHP
+          docker exec -i --user www-data "$container" tee /var/www/html/.htaccess >/dev/null <<'HTACCESS'
+          RewriteEngine On
+          RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+          RewriteBase /
+          RewriteRule ^index\.php$ - [L]
+          RewriteCond %{REQUEST_FILENAME} !-f
+          RewriteCond %{REQUEST_FILENAME} !-d
+          RewriteRule . /index.php [L]
+          HTACCESS
+          docker cp tests/wordpress_recurring_editorial_gateway_fixture.php "$container":/tmp/editorial-gateway-fixture.php
+          umask 077
+          docker exec --user www-data "$container" php /tmp/editorial-gateway-fixture.php prepare > "$RUNNER_TEMP/editorial-fixture.json"
+      - name: Execute actual Gateway MCP WordPress HTTP
+        run: |
+          set -euo pipefail
+          container="$(docker compose -p sm-ed-gateway -f tests/fixtures/theme-package-wordpress.compose.yml -f tests/fixtures/editorial-gateway-loopback.compose.yml ps -q wordpress)"
+          python3 tests/site_manager_editorial_gateway_e2e_test.py "$RUNNER_TEMP/editorial-fixture.json" "$container"
+      - name: Destroy ephemeral fixture
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/editorial-fixture.json"
+          docker compose -p sm-ed-gateway -f tests/fixtures/theme-package-wordpress.compose.yml -f tests/fixtures/editorial-gateway-loopback.compose.yml down --volumes --remove-orphans
