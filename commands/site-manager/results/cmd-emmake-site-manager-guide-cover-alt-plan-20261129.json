@@ -1,0 +1,48 @@
+{
+  "action": "content.image_alt",
+  "command_id": "cmd-emmake-site-manager-guide-cover-alt-plan-20261129",
+  "command_sha256": "f36712964d616b58242f2a6c6fa33daf19b742f06bcea197428a142ede0552b0",
+  "data": {
+    "attachment_id": 54444,
+    "parent_id": 54443,
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-29T12:14:29+00:00",
+      "expires_at": "2026-11-29T12:29:29+00:00",
+      "fields": [
+        "alt"
+      ],
+      "operation": "content.image_alt",
+      "plan_id": "sm-plan-b1cd48bd1e0cfc4df2e6beda",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-30T12:14:29+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "attachment_id": 54444,
+        "parent_id": 54443,
+        "post_type": "attachment"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "alt"
+      ],
+      "changed_fields": [
+        "alt"
+      ],
+      "values_retained_in_github": false
+    },
+    "shared_attachment_property": true,
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
