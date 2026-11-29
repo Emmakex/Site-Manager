@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-escenora-image-draft-plan-20261129",
+  "command_sha256": "4c5492f35f39c3a5b034a140056231b2df49bf229364743295b05143297effce",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-29T14:37:23+00:00",
+    "manifest": {
+      "bytes": 33080,
+      "filename": "emmake-escenora-marca.webp",
+      "height": 810,
+      "mime": "image/webp",
+      "sha256": "27bbdcd856b194e7f41d0fd2d4948f5c9396d4f99fda233a0fb14ca1b4c4073a",
+      "width": 1440
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-e7592b1bf14fb61779424de5",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
