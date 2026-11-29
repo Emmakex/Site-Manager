@@ -1,0 +1,51 @@
+name: Emmake brand visuals source review
+on:
+  push:
+    branches: ['audit/emmake-brand-visuals-20261129']
+permissions:
+  contents: read
+jobs:
+  public-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.0
+          npx playwright install chromium
+      - name: Review only public brand pages
+        run: |
+          mkdir -p evidence
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const pages=[['emmake','https://emmake.com/nuestras-marcas/'],['gslhub','https://gslhub.com/'],['fliparas','https://fliparas.com/'],['eduardo','https://eduardoyauriluna.com/']];
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const report=[];
+            try{
+              for(const [name,url] of pages){
+                const ctx=await browser.newContext({viewport:{width:1440,height:960},deviceScaleFactor:1,locale:'es-ES',serviceWorkers:'block'});
+                const p=await ctx.newPage();
+                try{
+                  const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+                  await p.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.race([Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4500))]);});
+                  await p.screenshot({path:'evidence/'+name+'.png',animations:'disabled'});
+                  const info=await p.evaluate(()=>({title:document.title,h1:[...document.querySelectorAll('h1')].map(e=>e.innerText.trim()),headings:[...document.querySelectorAll('main h2,article h2')].map(e=>e.innerText.trim()),ogImage:document.querySelector('meta[property="og:image"]')?.content||'',images:[...document.images].filter(i=>i.complete&&i.naturalWidth>0).map(i=>({url:i.currentSrc||i.src,alt:i.alt,w:i.naturalWidth,h:i.naturalHeight,renderedWidth:Math.round(i.getBoundingClientRect().width)})).slice(0,35)}));
+                  report.push({name,status:res?.status()||0,finalUrl:p.url(),...info});
+                }catch(e){report.push({name,error:String(e).slice(0,180)});}
+                await ctx.close();
+              }
+              fs.writeFileSync('evidence/report.json',JSON.stringify(report,null,2));
+              console.log('BRAND_VISUAL_REVIEW '+JSON.stringify(report));
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emmake-brand-visual-source-review
+          path: evidence/
+          retention-days: 7
