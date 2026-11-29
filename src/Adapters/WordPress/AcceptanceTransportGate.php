@@ -30,22 +30,20 @@ final class AcceptanceTransportGate
         $prepared = ! empty($client['connection_enabled']);
 
         if ($mcpConnected) {
-            $version = (string) ($client['client_version'] ?? '');
             $state = (new RemoteAcceptanceService())->bridgeState();
             echo '<div class="notice notice-success inline" style="padding:12px 16px"><p><strong>'
-                . esc_html__('Connected mode: MCP', 'site-manager')
+                . esc_html__('Connected', 'site-manager')
                 . '</strong> — '
-                /* translators: %s: connected MCP client version. */
-                . esc_html(sprintf(__('MCP %s is active. Acceptance will run once through MCP; the duplicate local sequence is disabled.', 'site-manager'), $version))
+                . esc_html__('Checks will run through your connected assistant.', 'site-manager')
                 . '</p><div id="sm-mcp-acceptance-state" data-state="' . esc_attr(wp_json_encode($state)) . '"></div></div>';
             return;
         }
 
         if ($prepared) {
             echo '<div class="notice notice-warning inline"><p><strong>'
-                . esc_html__('Connection prepared · MCP not connected', 'site-manager')
+                . esc_html__('Waiting for your assistant', 'site-manager')
                 . '</strong> — '
-                . esc_html__('Credentials exist, but no MCP client has authenticated recently. Local low-resource self-test mode is available.', 'site-manager')
+                . esc_html__('You can check the website now or finish connecting your assistant first.', 'site-manager')
                 . '</p></div>';
             return;
         }
@@ -53,7 +51,7 @@ final class AcceptanceTransportGate
         echo '<div class="notice notice-info inline"><p><strong>'
             . esc_html__('Not connected', 'site-manager')
             . '</strong> — '
-            . esc_html__('Local low-resource self-test mode is available. Connect MCP first when you want the end-to-end MCP acceptance path.', 'site-manager')
+            . esc_html__('You can check the website without connecting an assistant.', 'site-manager')
             . '</p></div>';
     }
 
@@ -85,8 +83,8 @@ final class AcceptanceTransportGate
           let terminalRefreshScheduled = false;
 
           if (localSummary) localSummary.style.display = 'none';
-          if (start) start.textContent = <?php echo wp_json_encode(__('Start MCP test sequence', 'site-manager')); ?>;
-          if (message) message.textContent = <?php echo wp_json_encode(__('MCP connected. The local duplicate sequence is disabled.', 'site-manager')); ?>;
+          if (start) start.textContent = <?php echo wp_json_encode(__('Start checks', 'site-manager')); ?>;
+          if (message) message.textContent = <?php echo wp_json_encode(__('Your assistant is connected.', 'site-manager')); ?>;
 
           const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c]));
           const request = async (action) => {
@@ -114,14 +112,9 @@ final class AcceptanceTransportGate
             const results = state?.results || {};
             const active = activeStatuses.includes(status);
             if (active) sawActiveStatus = true;
-            const cards = steps.map((step) => {
-              const result = results[step];
-              const isCurrent = step === state?.next_step && active;
-              const stepStatus = result?.status || (isCurrent ? 'next' : 'pending');
-              const marker = stepStatus === 'passed' ? '✓' : stepStatus === 'failed' ? '✕' : isCurrent ? '…' : '○';
-              return `<span style="display:inline-block;margin:4px 8px 4px 0;padding:5px 8px;background:#fff;border:1px solid #dcdcde;border-radius:3px">${escapeHtml(marker)} ${escapeHtml(step)} · ${escapeHtml(stepStatus)}</span>`;
-            }).join('');
-            stateNode.innerHTML = `<p style="margin:8px 0 4px"><strong><?php echo esc_js(__('MCP run status:', 'site-manager')); ?></strong> <code>${escapeHtml(status)}</code>${state?.run_id ? ` · <code>${escapeHtml(state.run_id)}</code>` : ''}</p><div>${cards}</div>${state?.last_error ? `<p><strong><?php echo esc_js(__('Last error:', 'site-manager')); ?></strong> <code>${escapeHtml(state.last_error)}</code></p>` : ''}`;
+            const labels = <?php echo wp_json_encode(AcceptanceCenterPage::statusLabels()); ?>;
+            const done = steps.filter(step => results[step]?.status === 'passed').length;
+            stateNode.innerHTML = `<p><strong>${escapeHtml(labels[status] || labels.idle)}</strong></p><progress aria-label="<?php echo esc_js(__('Completed checks','site-manager')); ?>" value="${done}" max="${Math.max(1,steps.length)}"></progress><p>${done} / ${steps.length} <?php echo esc_js(__('Completed checks','site-manager')); ?></p>${state?.last_error ? `<p><?php echo esc_js(__('A check needs attention. Review the support details below.','site-manager')); ?></p>` : ''}<details><summary><?php echo esc_js(__('Technical information for support','site-manager')); ?></summary><pre style="max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(JSON.stringify({run_id:state?.run_id,last_error:state?.last_error,results},null,2))}</pre></details>`;
             if (cancel) cancel.disabled = !active;
             if (start) start.disabled = active;
             if (active) {
@@ -140,7 +133,7 @@ final class AcceptanceTransportGate
                 const state = await request('site_manager_remote_acceptance_status');
                 render(state);
               } catch (_) {
-                if (message) message.textContent = <?php echo wp_json_encode(__('Could not refresh MCP acceptance status.', 'site-manager')); ?>;
+                if (message) message.textContent = <?php echo wp_json_encode(__('Could not refresh check status.', 'site-manager')); ?>;
               }
             }, 2000);
           };
@@ -156,16 +149,16 @@ final class AcceptanceTransportGate
             if (busy) return;
             busy = true;
             start.disabled = true;
-            if (message) message.textContent = <?php echo wp_json_encode(__('Queueing one sequential MCP acceptance run…', 'site-manager')); ?>;
+            if (message) message.textContent = <?php echo wp_json_encode(__('Preparing checks…', 'site-manager')); ?>;
             try {
               const state = await request('site_manager_remote_acceptance_start');
               render(state);
-              if (message) message.textContent = <?php echo wp_json_encode(__('MCP acceptance queued. One bounded phase will run at a time.', 'site-manager')); ?>;
+              if (message) message.textContent = <?php echo wp_json_encode(__('Checks are ready to start.', 'site-manager')); ?>;
             } catch (error) {
               const missing = Array.isArray(error?.data?.missing_scopes) ? error.data.missing_scopes.join(', ') : '';
               if (message) message.textContent = missing
-                ? <?php echo wp_json_encode(__('MCP is connected but required scopes are missing: ', 'site-manager')); ?> + missing
-                : <?php echo wp_json_encode(__('Could not start the MCP acceptance sequence.', 'site-manager')); ?>;
+                ? <?php echo wp_json_encode(__('More permissions are needed. Review your connection settings.', 'site-manager')); ?>
+                : <?php echo wp_json_encode(__('Could not start the checks.', 'site-manager')); ?>;
               start.disabled = false;
             } finally {
               busy = false;
@@ -180,9 +173,9 @@ final class AcceptanceTransportGate
             try {
               const state = await request('site_manager_remote_acceptance_cancel');
               render(state);
-              if (message) message.textContent = <?php echo wp_json_encode(__('Cancellation requested. MCP will execute cleanup as the next phase.', 'site-manager')); ?>;
+              if (message) message.textContent = <?php echo wp_json_encode(__('Stop requested. Temporary test content will be cleaned up.', 'site-manager')); ?>;
             } catch (_) {
-              if (message) message.textContent = <?php echo wp_json_encode(__('Could not request MCP cleanup.', 'site-manager')); ?>;
+              if (message) message.textContent = <?php echo wp_json_encode(__('Could not stop the checks.', 'site-manager')); ?>;
             } finally {
               busy = false;
             }
