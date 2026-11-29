@@ -41,9 +41,11 @@ const { chromium } = require('playwright');
         }
         if(name==='connection'){
           assert.equal(await workspace.locator('button[value="generate"]').count(),1);
+          assert.equal(await workspace.locator('code:visible').count(),0,'connection identifiers collapsed by default');
           assert.ok(await workspace.locator('input[name="scopes[]"]').count()>0);
         }
         if(name==='tests') assert.equal(await workspace.locator('#sm-acceptance-start').count(),1);
+        if(name==='diagnostics') assert.equal(await workspace.locator('code:visible').count(),0,'support information collapsed by default');
         await page.screenshot({path:output+'/'+name+'-'+mode+'.png',fullPage:true});
         console.log('ADMIN_UI_VERIFIED',name,mode,JSON.stringify(result));
       }
