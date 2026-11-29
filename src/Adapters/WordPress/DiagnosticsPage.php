@@ -46,7 +46,8 @@ final class DiagnosticsPage
         $filterPipeline = array_slice((array) ($trace['filter_pipeline'] ?? []), 0, 100);
         $classification = is_array($trace['classification'] ?? null) ? $trace['classification'] : [];
         ?>
-        <div class="wrap" style="max-width:1200px">
+        <div class="wrap sm-workspace">
+          <?php AdminPresentation::navigation('site-manager-diagnostics'); ?>
           <h1><?php echo esc_html__('Site Manager Diagnostics', 'site-manager'); ?></h1>
           <p><?php echo esc_html__('Diagnostics are read-only evidence used to decide which adapters can be enabled safely.', 'site-manager'); ?></p>
 
