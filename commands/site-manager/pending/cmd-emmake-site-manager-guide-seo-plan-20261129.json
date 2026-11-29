@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-seo-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54443,
+    "fields": {
+      "description": "Descubre Site Manager, el plugin gratuito para gestionar WordPress con IA y MCP. Aprende a instalarlo y controlar contenidos, imágenes y SEO."
+    },
+    "reason": "Prepare commercial guide meta description through detected SEO provider. Preserve native title, slug, post_content and draft status; plan only, separate approval."
+  }
+}
