@@ -23,8 +23,8 @@ final class AdminPresentation
         $items=[
             'site-manager'=>__('Dashboard','site-manager'),
             'site-manager-connection'=>__('Connection','site-manager'),
-            'site-manager-diagnostics'=>__('Diagnostics','site-manager'),
-            'site-manager-tests'=>__('Tests','site-manager'),
+            'site-manager-diagnostics'=>__('Help','site-manager'),
+            'site-manager-tests'=>__('Check setup','site-manager'),
         ];
         ?>
         <nav class="sm-workspace-nav" aria-label="<?php echo esc_attr__('Site Manager navigation','site-manager'); ?>">
@@ -35,12 +35,25 @@ final class AdminPresentation
         <?php
     }
 
+    public static function permissionLabel(string $scope): string
+    {
+        return match ($scope) {
+            'site.read'=>__('View website and content','site-manager'),
+            'site.diagnostics'=>__('Check website health','site-manager'),
+            'content.write'=>__('Manage content and images','site-manager'),
+            'navigation.write'=>__('Manage menus','site-manager'),
+            'seo.write'=>__('Manage SEO settings','site-manager'),
+            'theme.package.write'=>__('Install approved theme packages','site-manager'),
+            default=>__('Additional permission','site-manager'),
+        };
+    }
+
     public static function connectionLabel(array $client): string
     {
         return !empty($client['mcp_connected'])
-            ? __('MCP connected','site-manager')
+            ? __('Connected','site-manager')
             : (!empty($client['connection_enabled'])
-                ? __('Connection prepared · MCP not currently connected','site-manager')
+                ? __('Waiting for your assistant','site-manager')
                 : __('Not connected','site-manager'));
     }
 }
