@@ -28,19 +28,19 @@ if (! defined('SITE_MANAGER_PLUGIN_FILE')) {
     define('SITE_MANAGER_PLUGIN_FILE', __FILE__);
 }
 
-$autoloaders = [
+$site_manager_autoloaders = [
     __DIR__ . '/vendor/autoload.php',
     dirname(__DIR__, 2) . '/vendor/autoload.php', // repository checkout only
 ];
-$loaded = false;
-foreach ($autoloaders as $autoload) {
-    if (is_file($autoload)) {
-        require_once $autoload;
-        $loaded = true;
+$site_manager_loaded = false;
+foreach ($site_manager_autoloaders as $site_manager_autoload) {
+    if (is_file($site_manager_autoload)) {
+        require_once $site_manager_autoload;
+        $site_manager_loaded = true;
         break;
     }
 }
-if (! $loaded) {
+if (! $site_manager_loaded) {
     add_action('admin_notices', static function (): void {
         echo '<div class="notice notice-error"><p><strong>Site Manager:</strong> runtime autoload is missing. Install an official Site Manager release ZIP.</p></div>';
     });
