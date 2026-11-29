@@ -4,11 +4,14 @@ Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
 Requires PHP: 8.1
 Stable tag: 1.0.0
-License: Proprietary
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Discover and govern WordPress through scoped connections, reviewed changes and verified results.
 
 == Description ==
+
+Copyright (C) 2026 Eduardo Yauri. Site Manager is distributed under GPL version 2 or later; the complete license accompanies the plugin in `src/LICENSE.txt`. Third-party notices remain applicable.
 
 Site Manager provides local discovery, diagnostics and capability classification for WordPress. It is independent of the active theme and reports unsupported integrations rather than guessing how to write their data.
 
@@ -48,6 +51,8 @@ Supported changes offer guarded rollback when the target is still safe to restor
 = Where is the source code? =
 
 https://github.com/Emmakex/Site-Manager
+
+Build instructions: see `scripts/build-wordpress-release.sh` in the source repository.
 
 == Changelog ==
 
