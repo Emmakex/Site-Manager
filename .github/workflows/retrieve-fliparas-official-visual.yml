@@ -1,0 +1,49 @@
+name: Retrieve official Fliparas editorial image
+on:
+  push:
+    branches: ['audit/emmake-brand-visuals-20261129']
+permissions:
+  contents: read
+jobs:
+  public-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.0
+          npx playwright install chromium
+      - name: Retrieve bounded official public brand assets
+        run: |
+          mkdir -p evidence
+          node <<'JS'
+          const {chromium,request}=require('playwright');
+          const fs=require('node:fs');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const api=await request.newContext({timeout:15000});
+            try{
+              const p=await browser.newPage({viewport:{width:1440,height:960},locale:'en-GB'});
+              await p.goto('https://fliparas.com/',{waitUntil:'domcontentloaded',timeout:30000});
+              const close=p.getByText('Close and do not switch language',{exact:true});if(await close.count())await close.first().click({timeout:3000}).catch(()=>{});
+              const candidates=await p.evaluate(()=>[...document.querySelectorAll('body *')].flatMap(e=>{
+                const rect=e.getBoundingClientRect();if(rect.width<400||rect.height<180)return [];
+                const bg=getComputedStyle(e).backgroundImage;return [...bg.matchAll(/url\(["']?(.*?)["']?\)/g)].map(m=>({url:m[1],w:Math.round(rect.width),h:Math.round(rect.height),y:Math.round(rect.y)}));
+              }).filter(x=>{try{let u=new URL(x.url);return u.origin==='https://fliparas.com'&&u.pathname.startsWith('/wp-content/uploads/')&&/\.(jpe?g|png|webp)$/i.test(u.pathname)}catch{return false}}));
+              const unique=[...new Map(candidates.map(x=>[x.url,x])).values()].sort((a,b)=>a.y-b.y).slice(0,5);
+              const result=[];
+              for(const [i,x] of unique.entries()){
+                try{const r=await api.get(x.url,{maxRedirects:0});let b=await r.body();if(r.ok()&&b.length<5000000&&/^image\//i.test(r.headers()['content-type']||'')){let ext=new URL(x.url).pathname.split('.').at(-1);let f='brand-'+i+'.'+ext;fs.writeFileSync('evidence/'+f,b);result.push({...x,file:f,bytes:b.length});}}catch{}
+              }
+              fs.writeFileSync('evidence/report.json',JSON.stringify(result,null,2));console.log('FLIPARAS_BRAND_ASSETS '+JSON.stringify(result));
+            }finally{await api.dispose();await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fliparas-official-visual-assets
+          path: evidence/
+          retention-days: 7
