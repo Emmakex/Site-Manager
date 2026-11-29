@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-gslhub-image-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-gslhub-marca.webp",
+      "mime": "image/webp",
+      "sha256": "93880474adf5667efc7f23f78cf3cc0b0631566f9e2c0abc6e17cc33f2ace668",
+      "bytes": 144320,
+      "width": 1440,
+      "height": 810
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
