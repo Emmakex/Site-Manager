@@ -1,0 +1,47 @@
+{
+  "action": "content.create",
+  "command_id": "cmd-emmake-idea-negocio-create-apply-20261129",
+  "command_sha256": "7199ed5d3085cd2dd625579df70d11dad55d251bfb217968865236ee0300d2ea",
+  "data": {
+    "created_post_id": 54442,
+    "plan": {
+      "applied_at": "2026-11-29T11:00:05+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-29T10:57:43+00:00",
+      "expires_at": "2026-11-29T11:12:43+00:00",
+      "fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "operation": "content.create",
+      "plan_id": "sm-plan-4c683924220bdea63cd64054",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-30T10:57:43+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_type": "post",
+        "slug": "como-validar-idea-negocio-antes-invertir"
+      }
+    },
+    "post_status": "draft",
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
