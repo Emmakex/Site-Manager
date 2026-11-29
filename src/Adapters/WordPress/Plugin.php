@@ -188,6 +188,7 @@ final class Plugin
 
           <h2><?php echo esc_html__('Capability map', 'site-manager'); ?></h2>
           <p><?php echo esc_html(sprintf(
+              /* translators: 1: detected count, 2: understood count, 3: governable count, 4: authorized count, 5: blocked count. */
               __('Detected %1$d · Understood %2$d · Governable %3$d · Authorized %4$d · Blocked %5$d', 'site-manager'),
               (int) ($summary['detected'] ?? 0),
               (int) ($summary['understood'] ?? 0),
@@ -224,8 +225,11 @@ final class Plugin
         foreach ($blockers as $blocker) {
             $text = (string) $blocker;
             foreach ([
+                /* translators: %s: SEO provider name. */
                 ', but no registered provider adapter is available.' => __('SEO ownership is resolved to %s, but no registered provider adapter is available.', 'site-manager'),
+                /* translators: %s: SEO provider name. */
                 ', but its provider adapter is not ready for safe writes.' => __('SEO ownership is resolved to %s, but its provider adapter is not ready for safe writes.', 'site-manager'),
+                /* translators: %s: SEO provider name. */
                 ', but its write adapter is not ready.' => __('SEO ownership is resolved to %s, but its write adapter is not ready.', 'site-manager'),
             ] as $suffix => $format) {
                 $prefix = 'SEO ownership is resolved to ';
@@ -266,6 +270,7 @@ final class Plugin
                 default => (string) ($provider['label'] ?? $id),
             };
             $labels[] = sprintf(
+                /* translators: 1: navigation provider name, 2: target count. */
                 __('%1$s (%2$d targets)', 'site-manager'),
                 $label,
                 (int) ($provider['target_count'] ?? 0)
@@ -279,6 +284,7 @@ final class Plugin
     {
         if (! empty($seo['conflict'])) {
             return sprintf(
+                /* translators: %d: number of conflicting SEO ownership candidates. */
                 __('Conflict: %d SEO ownership candidates', 'site-manager'),
                 count((array) ($seo['candidates'] ?? []))
             );
@@ -287,8 +293,10 @@ final class Plugin
         if (! empty($seo['authority_resolved'])) {
             $label = (string) ($authority['label'] ?? $authority['id'] ?? '');
             if (! empty($capability['governable'])) {
+                /* translators: %s: SEO provider name. */
                 return sprintf(__('%s · ownership resolved · provider writer ready', 'site-manager'), $label);
             }
+            /* translators: %s: SEO provider name. */
             return sprintf(__('%s · ownership resolved · provider adapter pending', 'site-manager'), $label);
         }
         return __('SEO owner not resolved', 'site-manager');
@@ -299,6 +307,7 @@ final class Plugin
     {
         $evidence = is_array($seo['evidence'] ?? null) ? $seo['evidence'] : [];
         return sprintf(
+            /* translators: 1: SEO meta candidate count, 2: SEO hook count, 3: matching provider contract count. */
             __('Registered SEO meta candidates: %1$d · SEO-related hooks: %2$d · matched provider contracts: %3$d', 'site-manager'),
             count((array) ($evidence['registered_meta_candidates'] ?? [])),
             count((array) ($evidence['hook_name_candidates'] ?? [])),
