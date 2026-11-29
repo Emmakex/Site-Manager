@@ -48,6 +48,7 @@ final class AcceptanceCenterPage
           <div class="notice notice-info inline" style="padding:12px 16px">
             <strong><?php echo esc_html__('Low-resource mode', 'site-manager'); ?></strong>
             <p style="margin:6px 0 0"><?php echo esc_html(sprintf(
+                /* translators: %d: minimum seconds between acceptance phases. */
                 __('Concurrency: 1 · pause between phases: %d seconds · resumable after page reload · temporary fixtures are cleaned automatically.', 'site-manager'),
                 (int) (AcceptanceCenterService::pauseMs() / 1000)
             )); ?></p>
