@@ -132,28 +132,16 @@ final class Plugin
         }
 
         $state = $this->ensureCurrent();
-        $snapshot = is_array($state['snapshot'] ?? null) ? $state['snapshot'] : [];
-        $platformRaw = $snapshot['platform'] ?? [];
-        $platform = is_array($platformRaw)
-            ? $platformRaw
-            : ($platformRaw instanceof PlatformIdentity ? $platformRaw->jsonSerialize() : []);
-        $inventory = is_array($snapshot['inventory'] ?? null) ? $snapshot['inventory'] : [];
-        $theme = is_array($inventory['theme'] ?? null) ? $inventory['theme'] : [];
-        $providers = is_array($inventory['providers'] ?? null) ? $inventory['providers'] : [];
-        $navigationProviders = is_array($inventory['navigation']['providers'] ?? null) ? $inventory['navigation']['providers'] : [];
-        $seo = is_array($inventory['seo_authority'] ?? null) ? $inventory['seo_authority'] : [];
         $capabilities = is_array($state['capabilities'] ?? null) ? $state['capabilities'] : [];
-        $seoCapability = $this->capabilityById($capabilities, 'seo.write');
-        $seoMetadata = is_array($seoCapability['metadata'] ?? null) ? $seoCapability['metadata'] : [];
-        $summary = is_array($state['summary'] ?? null) ? $state['summary'] : [];
-        $gaps = is_array($state['gaps'] ?? null) ? $state['gaps'] : [];
         $client = (new RemoteClientTracker())->publicState();
         $connection = (new RemoteConnectionStore())->publicState();
-        $metrics = [
-            'detected'=>__('Detected','site-manager'),
-            'understood'=>__('Understood','site-manager'),
-            'governable'=>__('Governable','site-manager'),
-            'blocked'=>__('Blocked','site-manager'),
+        $enabled = !empty($connection['enabled']);
+        $granted = $enabled ? (array)($connection['scopes']??[]) : [];
+        $areas = [
+            'site.read'=>[__('Website overview','site-manager'),__('Understand your website and its content.','site-manager'),'visibility'],
+            'content.write'=>[__('Content and images','site-manager'),__('Manage pages, articles and supported image fields.','site-manager'),'admin-post'],
+            'navigation.write'=>[__('Menus and navigation','site-manager'),__('Manage supported navigation elements.','site-manager'),'menu'],
+            'seo.write'=>[__('Search visibility','site-manager'),__('Manage supported SEO settings.','site-manager'),'chart-line'],
         ];
         ?>
         <div class="wrap sm-workspace">
@@ -161,82 +149,45 @@ final class Plugin
           <header class="sm-hero">
             <div>
               <span class="sm-eyebrow">Site Manager · <?php echo esc_html(SITE_MANAGER_VERSION); ?></span>
-              <h1><?php echo esc_html__('Site Manager Dashboard', 'site-manager'); ?></h1>
-              <p><?php echo esc_html__('This installation was discovered automatically. Detection describes the site; it does not grant write access.', 'site-manager'); ?></p>
+              <h1><?php echo esc_html__('Your website, under your control','site-manager'); ?></h1>
+              <p><?php echo esc_html__('Connect your assistant and manage your website with reviewed, authorized changes.','site-manager'); ?></p>
               <div class="sm-actions">
+                <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-connection')); ?>"><?php echo esc_html($enabled?__('Manage connection','site-manager'):__('Connect your website','site-manager')); ?></a>
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                   <input type="hidden" name="action" value="site_manager_refresh"><?php wp_nonce_field('site_manager_refresh'); ?>
-                  <?php submit_button(__('Re-detect site', 'site-manager'), 'secondary', 'submit', false); ?>
+                  <?php submit_button(__('Refresh overview','site-manager'), 'secondary', 'submit', false); ?>
                 </form>
-                <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-tests')); ?>"><?php echo esc_html__('Tests','site-manager'); ?></a>
               </div>
             </div>
             <div class="sm-hero-side">
               <span class="sm-eyebrow"><?php echo esc_html__('Connection status','site-manager'); ?></span>
               <strong class="sm-connection-state"><?php echo esc_html(AdminPresentation::connectionLabel($client)); ?></strong>
-              <p><?php echo esc_html__('Granted scopes','site-manager'); ?>: <?php echo esc_html((string)(!empty($connection['enabled'])?count((array)($connection['scopes']??[])):0)); ?></p>
-              <div class="sm-actions"><a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-connection')); ?>"><?php echo esc_html__('Connection','site-manager'); ?></a></div>
+              <p><?php echo esc_html(__('You decide which permissions to grant.','site-manager')); ?></p>
             </div>
           </header>
-          <dl class="sm-metrics" aria-label="<?php echo esc_attr__('Capability map','site-manager'); ?>">
-            <?php foreach ($metrics as $kind=>$label) : ?>
-              <div class="sm-metric" data-kind="<?php echo esc_attr($kind); ?>"><dt><?php echo esc_html($label); ?></dt><dd><?php echo esc_html((string)($summary[$kind]??0)); ?></dd></div>
+          <h2><?php echo esc_html__('What you can manage','site-manager'); ?></h2>
+          <div class="sm-metrics sm-service-grid">
+            <?php foreach ($areas as $id=>$area) :
+                $capability=$this->capabilityById($capabilities,$id);
+                $available=!empty($capability['governable']);
+                $authorized=$available && in_array($id,$granted,true);
+                $label=!$available?__('Not available on this site','site-manager'):($authorized?__('Permission granted','site-manager'):__('Permission needed','site-manager'));
+            ?>
+              <article class="sm-metric sm-service" data-kind="<?php echo esc_attr($available?'governable':'blocked'); ?>">
+                <span class="dashicons dashicons-<?php echo esc_attr($area[2]); ?>" aria-hidden="true"></span>
+                <h3><?php echo esc_html($area[0]); ?></h3>
+                <p><?php echo esc_html($area[1]); ?></p>
+                <span class="sm-service-status"><?php echo esc_html($label); ?></span>
+              </article>
             <?php endforeach; ?>
-          </dl>
-          <p class="description"><strong><?php echo esc_html__('Last discovery:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generated_at'] ?? '')); ?> · <strong><?php echo esc_html__('Generation:', 'site-manager'); ?></strong> <?php echo esc_html((string) ($state['generation'] ?? 0)); ?></p>
-          <div class="sm-panel">
-          <h2><?php echo esc_html__('Discovered', 'site-manager'); ?></h2>
-          <table class="widefat striped"><tbody>
-            <tr><th><?php echo esc_html__('Platform', 'site-manager'); ?></th><td><?php echo esc_html((string) ($platform['platform'] ?? '')); ?> <?php echo esc_html((string) ($platform['version'] ?? '')); ?></td></tr>
-            <tr><th><?php echo esc_html__('PHP', 'site-manager'); ?></th><td><?php echo esc_html((string) ($inventory['runtime']['php'] ?? '')); ?></td></tr>
-            <tr><th><?php echo esc_html__('Theme', 'site-manager'); ?></th><td><?php echo esc_html((string) ($theme['name'] ?? '')); ?> <?php echo esc_html((string) ($theme['version'] ?? '')); ?> <code><?php echo esc_html((string) ($theme['stylesheet'] ?? '')); ?></code></td></tr>
-            <tr><th><?php echo esc_html__('Content types', 'site-manager'); ?></th><td><?php echo esc_html((string) count((array) ($inventory['content_types'] ?? []))); ?></td></tr>
-            <tr><th><?php echo esc_html__('Taxonomies', 'site-manager'); ?></th><td><?php echo esc_html((string) count((array) ($inventory['taxonomies'] ?? []))); ?></td></tr>
-            <tr><th><?php echo esc_html__('Active plugins', 'site-manager'); ?></th><td><?php echo esc_html((string) ($inventory['plugins']['active_count'] ?? 0)); ?></td></tr>
-            <tr><th><?php echo esc_html__('Navigation', 'site-manager'); ?></th><td><?php echo esc_html($this->navigationSummary($navigationProviders)); ?></td></tr>
-            <tr><th><?php echo esc_html__('SEO ownership', 'site-manager'); ?></th><td><?php echo esc_html($this->seoSummary($seo, $seoCapability)); ?></td></tr>
-            <tr><th><?php echo esc_html__('Fingerprint', 'site-manager'); ?></th><td><code style="word-break:break-all"><?php echo esc_html((string) ($snapshot['fingerprint'] ?? '')); ?></code></td></tr>
-          </tbody></table>
           </div>
-          <div class="sm-panel-grid">
           <section class="sm-panel">
-          <h2><?php echo esc_html__('Known providers detected', 'site-manager'); ?></h2>
-          <?php if (! $providers) : ?><p><?php echo esc_html__('No known provider plugin detected.', 'site-manager'); ?></p><?php else : ?>
-          <table class="widefat striped"><thead><tr><th><?php echo esc_html__('Provider', 'site-manager'); ?></th><th><?php echo esc_html__('Version', 'site-manager'); ?></th><th><?php echo esc_html__('State', 'site-manager'); ?></th></tr></thead><tbody>
-          <?php foreach ($providers as $provider) : ?><tr><td><?php echo esc_html((string) ($provider['label'] ?? $provider['id'] ?? '')); ?></td><td><?php echo esc_html(implode(', ', (array) ($provider['versions'] ?? []))); ?></td><td><?php echo esc_html__('DETECTED', 'site-manager'); ?></td></tr><?php endforeach; ?>
-          </tbody></table><?php endif; ?>
-          </section>
-          <section class="sm-panel">
-          <h2><?php echo esc_html__('SEO ownership evidence', 'site-manager'); ?></h2>
-          <p><?php echo esc_html($this->seoEvidenceSummary($seo)); ?></p>
-          <?php $seoOutputs = array_keys((array) ($seo['outputs'] ?? [])); ?>
-          <?php if ($seoOutputs) : ?><p><strong><?php echo esc_html__('Owned SEO outputs:', 'site-manager'); ?></strong> <code><?php echo esc_html(implode(', ', $seoOutputs)); ?></code></p><?php endif; ?>
-          <?php if (! empty($seoCapability['governable'])) : ?>
-            <p><strong><?php echo esc_html__('SEO provider adapter:', 'site-manager'); ?></strong> <code><?php echo esc_html((string) ($seoMetadata['provider_adapter'] ?? '')); ?></code></p>
-            <p><strong><?php echo esc_html__('SEO write mode:', 'site-manager'); ?></strong> <code><?php echo esc_html((string) ($seoMetadata['write_mode'] ?? '')); ?></code></p>
-            <p><strong><?php echo esc_html__('Governable SEO inputs:', 'site-manager'); ?></strong> <code><?php echo esc_html(implode(', ', array_keys((array) ($seoMetadata['writable_inputs'] ?? [])))); ?></code></p>
-          <?php endif; ?>
-          <p class="description"><?php echo esc_html__('Ownership detection is read-only. A detected owner or declared provider contract never grants SEO write access by itself.', 'site-manager'); ?></p>
-
-          </section>
-          </div>
-          <details>
-          <summary><?php echo esc_html__('Capability map', 'site-manager'); ?></summary>
-          <p class="description"><?php echo esc_html__('Discovery summary (without remote grants).','site-manager'); ?></p>
-          <p><?php echo esc_html(sprintf(
-              /* translators: 1: detected count, 2: understood count, 3: governable count, 4: authorized count, 5: blocked count. */
-              __('Detected %1$d · Understood %2$d · Governable %3$d · Authorized %4$d · Blocked %5$d', 'site-manager'),
-              (int) ($summary['detected'] ?? 0),
-              (int) ($summary['understood'] ?? 0),
-              (int) ($summary['governable'] ?? 0),
-              (int) ($summary['authorized'] ?? 0),
-              (int) ($summary['blocked'] ?? 0)
-          )); ?></p>
-
-          </details>
-          <section class="sm-panel">
-          <h2><?php echo esc_html__('Missing to govern', 'site-manager'); ?></h2>
-          <?php if (! $gaps) : ?><p><?php echo esc_html__('No governance gaps detected.', 'site-manager'); ?></p><?php else : ?><ul class="sm-gap-list"><?php foreach ($gaps as $gap) : ?><li><code><?php echo esc_html((string) ($gap['id'] ?? '')); ?></code> — <?php echo esc_html($this->localizedBlockers((array) ($gap['blockers'] ?? []))); ?></li><?php endforeach; ?></ul><?php endif; ?>
+            <h2><?php echo esc_html__('Need a hand?','site-manager'); ?></h2>
+            <p><?php echo esc_html__('Check the connection or get help if something is not available. Existing content is not changed by opening this dashboard.','site-manager'); ?></p>
+            <div class="sm-actions">
+              <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-tests')); ?>"><?php echo esc_html__('Check your setup','site-manager'); ?></a>
+              <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-diagnostics')); ?>"><?php echo esc_html__('Help and diagnostics','site-manager'); ?></a>
+            </div>
           </section>
         </div>
         <?php
