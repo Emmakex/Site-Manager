@@ -33,7 +33,8 @@ const { chromium } = require('playwright');
         assert.equal(result.navDisplay,'flex',name+' applied local style');
         assert.ok(result.right<=width+2&&result.scrollWidth<=result.width+2,JSON.stringify({name,mode,...result}));
         if(name==='dashboard'){
-          assert.equal(await workspace.locator('.sm-metric').count(),4);
+          assert.equal(await workspace.locator('.sm-service').count(),4);
+          assert.equal(await workspace.locator('code').count(),0,'no technical data in normal dashboard');
           assert.equal(await workspace.locator('.sm-connection-state').count(),1);
           assert.equal(await workspace.locator('form input[name="action"][value="site_manager_refresh"]').count(),1);
           assert.equal(await workspace.locator('form input[name="_wpnonce"]').count(),1);
