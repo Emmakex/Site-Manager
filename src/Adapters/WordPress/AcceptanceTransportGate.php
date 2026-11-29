@@ -35,6 +35,7 @@ final class AcceptanceTransportGate
             echo '<div class="notice notice-success inline" style="padding:12px 16px"><p><strong>'
                 . esc_html__('Connected mode: MCP', 'site-manager')
                 . '</strong> — '
+                /* translators: %s: connected MCP client version. */
                 . esc_html(sprintf(__('MCP %s is active. Acceptance will run once through MCP; the duplicate local sequence is disabled.', 'site-manager'), $version))
                 . '</p><div id="sm-mcp-acceptance-state" data-state="' . esc_attr(wp_json_encode($state)) . '"></div></div>';
             return;
