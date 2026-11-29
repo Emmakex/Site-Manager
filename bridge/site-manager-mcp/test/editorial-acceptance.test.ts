@@ -75,3 +75,10 @@ test('fresh scope and receipt identity are mandatory; failed writes are not retr
   await assert.rejects(()=>new SiteManagerClient(config,fetcher).editorialAcceptance(input),/HTTP 409/);
   assert.equal(calls.length,2);
 });
+
+ test('exact replay receipt preserves native identity without claiming new publication',async()=>{
+  const replay={...receipt,status:'readback_only'};
+  const {calls,fetcher}=fixture(identity,replay);
+  assert.deepEqual(await new SiteManagerClient(config,fetcher).editorialAcceptance(input),replay);
+  assert.equal(calls.length,2);
+});
