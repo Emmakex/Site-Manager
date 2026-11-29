@@ -1,0 +1,21 @@
+name: Retrieve verified Fliparas brand hero
+on:
+  push:
+    branches: ['audit/emmake-brand-visuals-20261129']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch exact verified public image from official domain
+        run: |
+          mkdir -p evidence
+          curl --fail --silent --show-error --max-time 30 --max-filesize 5000000 'https://fliparas.com/wp-content/uploads/2024/03/Top-destinations-for-stag-o-hen-parties-1400x800.jpg' -o evidence/fliparas-official-hero.jpg
+          file evidence/fliparas-official-hero.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fliparas-verified-hero
+          path: evidence/
+          retention-days: 7
