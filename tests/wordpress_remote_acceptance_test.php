@@ -238,4 +238,28 @@ foreach ([
     }
 }
 
+// The dashboard AJAX response must never echo arbitrary internal exception text
+// or report unrecognized scopes as legitimate permissions.
+$publicError = new ReflectionMethod(\SiteManager\Adapters\WordPress\AcceptanceTransportGate::class, 'startErrorPayload');
+foreach ([
+    'mcp_not_connected',
+    'mcp_acceptance_profile_already_active',
+    'mcp_isolated_acceptance_already_active',
+] as $code) {
+    $assert(
+        ['code'=>$code, 'missing_scopes'=>[]] === $publicError->invoke(null, new RuntimeException($code)),
+        'known acceptance errors must keep their machine-readable code'
+    );
+}
+$assert(
+    ['code'=>'mcp_acceptance_missing_scopes', 'missing_scopes'=>['site.read','seo.write']] ===
+        $publicError->invoke(null, new RuntimeException('mcp_acceptance_missing_scopes:seo.write,unexpected.private,site.read,seo.write')),
+    'missing scopes must be canonical, deduplicated and limited to the required scope allowlist'
+);
+$assert(
+    ['code'=>'mcp_acceptance_start_failed', 'missing_scopes'=>[]] ===
+        $publicError->invoke(null, new RuntimeException('unexpected internal exception /private/example')),
+    'unknown exception text must not leave the server'
+);
+
 echo "PASS: WordPress MCP remote acceptance low-resource state contract\n";
