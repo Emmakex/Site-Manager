@@ -1,0 +1,14 @@
+{
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "request_id": "host-update-emmake-plan-20261129-100",
+  "payload": {
+    "version": "1.0.0",
+    "package_sha256": "bfebd7641f95289fa7b189cc7c7a60d54a908fe951fe8791337070c26f47348a",
+    "source": {
+      "commit_sha": "f3ec646766d9193d1b80f077ab33b81de8ef3fa7",
+      "run_id": 46253812478,
+      "artifact_id": 15307196831
+    }
+  }
+}
