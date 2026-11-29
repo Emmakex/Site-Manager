@@ -2,12 +2,13 @@
 Contributors: emmake
 Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 8.1
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Discover and govern WordPress through scoped connections, reviewed changes and verified results.
+Manage your WordPress site with an assistant while keeping control of permissions and changes.
 
 == Description ==
 
@@ -23,16 +24,16 @@ Remote management is optional. The administrator explicitly enables a scoped con
 
 The management transport and its deployment are separate from this WordPress ZIP. When an administrator connects a client, authenticated requests can exchange site structure, public content metadata, requested editorial content and operation evidence with the configured external client. The chosen operator or service is responsible for that external infrastructure and its data handling. Do not share bearer credentials in chat or source control. Refer to the source documentation before enabling remote management.
 
-This candidate preserves existing manually authorized operations. Recurring autonomous publication is not offered as an enabled production feature. It must not be advertised as available until separately accepted on a live site.
+Site Manager supports reviewed, explicitly authorized changes. Automatic recurring publication is not available in this version.
 
 == Installation ==
 
 1. Upload the official Site Manager ZIP in Plugins > Add New > Upload Plugin and activate it.
-2. Open Site Manager > Dashboard and Diagnostics.
+2. Open Site Manager > Dashboard.
 3. Review discovered capabilities before granting any remote access.
 4. If required, use Site Manager > Connection to configure a scoped read-only connection first, then grant only supported write permissions.
 5. Connect a compatible Site Manager MCP client using a protected credential store.
-6. Use Site Manager > Tests to verify supported operations on disposable fixtures before managing existing content.
+6. Use Site Manager > Check setup to check your connection and supported operations before managing existing content.
 
 == Frequently Asked Questions ==
 
@@ -42,7 +43,7 @@ No. Discovery and supported native WordPress capabilities are independent of the
 
 = Does it publish automatically after installation? =
 
-No. Installing the plugin grants no remote authority. Existing material writes require explicit approval. The recurring editorial pilot is not enabled in this candidate.
+No. Installing the plugin grants no remote authority. Existing material writes require explicit approval. Automatic recurring publication is not available in this version.
 
 = Can I reverse changes? =
 
@@ -57,9 +58,10 @@ Build instructions: see `scripts/build-wordpress-release.sh` in the source repos
 == Changelog ==
 
 = 1.0.0 =
-* Release candidate for the existing verified WordPress management capabilities.
-* Clarifies installation, optional remote services, provider boundaries and media rollback limits.
-* Experimental recurring editorial controls remain hidden on ordinary installations; no new production authorization is granted.
+* Redesigned dashboard with plain-language permissions and connection status.
+* Guided setup checks and separate support information.
+* Reviewed and verified WordPress management through an optional remote connection.
+* GPL-2.0-or-later distribution, with copyright attribution to Eduardo Yauri.
 
 = 0.12.4 =
 * Reports exact stored image byte count for verified native image uploads, after WordPress re-encoding. Existing image upload safeguards remain unchanged.
