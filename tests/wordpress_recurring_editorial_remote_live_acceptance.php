@@ -91,7 +91,16 @@ check($count()===$initial+1 && get_post_status($post)==='publish' && (int)get_po
 check(get_post_meta($attachment,'_wp_attachment_image_alt',true)===$manifest['alt'],'exact ALT');
 check(!str_contains(wp_json_encode($data),$token)&&!str_contains(wp_json_encode($data),$envelope['image_base64']),
     'credentials and media bytes excluded from receipt');
-check($send($envelope,$token)->get_status()===409&&$count()===$initial+1,'replay never duplicates');
+$replay=$send($envelope,$token);
+$readback=$replay->get_data()['data']??[];
+check($replay->get_status()===200&&($readback['status']??null)==='readback_only'
+    &&($readback['post_id']??null)===$post&&($readback['attachment_id']??null)===$attachment
+    &&($readback['reservation_id']??null)===$data['reservation_id']&&$count()===$initial+1,'same run returns exact receipt without mutation');
+$changed=$envelope;
+$changed['manifest']['title']='Different article title';
+check($send($changed,$token)->get_status()===409&&$count()===$initial+1,'same run changed manifest denied');
+wp_update_post(['ID'=>$post,'post_title'=>'Human changed title']);
+check($send($envelope,$token)->get_status()===409&&$count()===$initial+1,'stale native publication receipt denied');
 $second=$envelope;
 $second['manifest']['run_id']='remote-fixture-002';
 $second['manifest']['slug']='sm-remote-editorial-fixture-002';
