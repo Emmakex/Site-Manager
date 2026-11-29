@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-cover-featured-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54443,
+    "attachment_id": 54444,
+    "reason": "Assign verified editorial cover to commercial guide draft 54443 after authorized ALT update; do not publish."
+  }
+}
