@@ -23,8 +23,8 @@ final class AcceptanceCenterPage
     {
         add_submenu_page(
             'site-manager',
-            __('Site Manager Acceptance Center', 'site-manager'),
-            __('Tests', 'site-manager'),
+            __('Check your setup', 'site-manager'),
+            __('Check setup', 'site-manager'),
             'manage_options',
             'site-manager-tests',
             [$this, 'render']
@@ -43,17 +43,10 @@ final class AcceptanceCenterPage
         ?>
         <div class="wrap sm-workspace sm-acceptance">
           <?php AdminPresentation::navigation('site-manager-tests'); ?>
-          <h1><?php echo esc_html__('Site Manager Acceptance Center', 'site-manager'); ?></h1>
-          <p><?php echo esc_html__('Validate Site Manager from WordPress without terminal commands. The default low-resource profile executes exactly one bounded phase per request and never runs tests in parallel.', 'site-manager'); ?></p>
+          <h1><?php echo esc_html__('Check your setup', 'site-manager'); ?></h1>
+          <p><?php echo esc_html__('Check that Site Manager can work with your website. Temporary test content is used instead of your existing pages.', 'site-manager'); ?></p>
 
-          <div class="notice notice-info inline" style="padding:12px 16px">
-            <strong><?php echo esc_html__('Low-resource mode', 'site-manager'); ?></strong>
-            <p style="margin:6px 0 0"><?php echo esc_html(sprintf(
-                /* translators: %d: minimum seconds between acceptance phases. */
-                __('Concurrency: 1 · pause between phases: %d seconds · resumable after page reload · temporary fixtures are cleaned automatically.', 'site-manager'),
-                (int) (AcceptanceCenterService::pauseMs() / 1000)
-            )); ?></p>
-          </div>
+          <div class="notice notice-info inline"><p><?php echo esc_html__('Checks run one at a time and temporary test content is cleaned up automatically.','site-manager'); ?></p></div>
 
           <div id="sm-acceptance-summary" style="margin-top:18px">
             <?php $this->renderState($state); ?>
@@ -72,6 +65,7 @@ final class AcceptanceCenterPage
             <span id="sm-acceptance-message" aria-live="polite"></span>
           </p>
 
+          <details><summary><?php echo esc_html__('Technical information for support','site-manager'); ?></summary>
           <h2><?php echo esc_html__('What the safe sequence does', 'site-manager'); ?></h2>
           <table class="widefat striped">
             <thead><tr><th><?php echo esc_html__('Phase', 'site-manager'); ?></th><th><?php echo esc_html__('Isolation / safety', 'site-manager'); ?></th></tr></thead>
@@ -86,6 +80,7 @@ final class AcceptanceCenterPage
 
           <h2><?php echo esc_html__('Recent runs', 'site-manager'); ?></h2>
           <?php $this->renderHistory($history); ?>
+          </details>
         </div>
 
         <style>
