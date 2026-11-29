@@ -1,0 +1,84 @@
+name: Audit published Site Manager guide 54443
+on:
+  push:
+    branches: ['audit/emmake-site-manager-guide-54443']
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser tooling
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.0
+          npx playwright install chromium
+      - name: Read-only public article acceptance
+        run: |
+          mkdir -p evidence
+          node <<'JS'
+          const {chromium,request}=require('playwright');
+          const fs=require('node:fs');
+          const url='https://emmake.com/blog/site-manager-wordpress-ia-mcp-guia-uso/';
+          const expectedTitle='Site Manager: cómo gestionar WordPress con inteligencia artificial y MCP';
+          const expectedDescription='Descubre Site Manager, el plugin gratuito para gestionar WordPress con IA y MCP. Aprende a instalarlo y controlar contenidos, imágenes y SEO.';
+          const links=['https://github.com/Emmakex/Site-Manager/releases/download/v1.0.0/site-manager-1.0.0.zip','https://kairoseth.com/products/site-manager','https://github.com/Emmakex/Site-Manager/releases/download/v1.0.0/site-manager-1.0.0.zip.sha256','https://emmake.com/blog/gobernar-wordpress-ia-control-editorial-site-manager/','https://emmake.com/contacto/'];
+          const expectedFiles=['emmake-site-manager-guia-54443','emmake-site-manager-dashboard-54443','emmake-site-manager-connection-54443','emmake-site-manager-tests-54443'];
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const api=await request.newContext({timeout:20000,userAgent:'SiteManager-PublicEditorialAudit/1.0'});
+            const report={url,devices:[],links:[],sitemaps:[]};
+            try {
+              for (const [device,w,h,mobile] of [['desktop',1440,900,false],['mobile',390,844,true]]) {
+                const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,locale:'es-ES',serviceWorkers:'block'});
+                const pg=await ctx.newPage();let jsErrors=0;pg.on('pageerror',()=>jsErrors++);
+                try{
+                  const res=await pg.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+                  await pg.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.race([Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,7000))]);});
+                  await pg.screenshot({path:'evidence/'+device+'-top.png',animations:'disabled'});
+                  const info=await pg.evaluate(({expectedFiles,links})=>{
+                    const meta=n=>document.querySelector('meta[name="'+n+'"]')?.content||'';
+                    const prop=n=>document.querySelector('meta[property="'+n+'"]')?.content||'';
+                    const images=[...document.images].map(i=>({url:i.currentSrc||i.src,alt:i.alt,loaded:i.complete&&i.naturalWidth>0,width:Math.round(i.getBoundingClientRect().width),height:Math.round(i.getBoundingClientRect().height),naturalWidth:i.naturalWidth}));
+                    let schema=[];function visit(v){if(Array.isArray(v))v.forEach(visit);else if(v&&typeof v==='object'){if(v['@type'])schema.push(...[v['@type']].flat());if(v['@graph'])visit(v['@graph']);}}
+                    for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{visit(JSON.parse(s.textContent))}catch{}
+                    const anchors=new Set([...document.querySelectorAll('a[href]')].map(a=>a.href));
+                    return {title:document.title,canonical:document.querySelector('link[rel="canonical"]')?.href||'',description:meta('description'),robots:meta('robots'),h1:[...document.querySelectorAll('h1')].map(e=>e.innerText.trim()),h2Count:document.querySelectorAll('main h2,article h2').length,lang:document.documentElement.lang,ogTitle:prop('og:title'),ogDescription:prop('og:description'),ogImage:prop('og:image'),schemaTypes:[...new Set(schema)],viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:expectedFiles.map(name=>({name,matches:images.filter(i=>i.url.includes(name))})),links:links.map(link=>({link,present:anchors.has(link)})),unrenderedGallery:document.body.innerText.includes('[gallery ids=')};
+                  },{expectedFiles,links});
+                  for(const file of expectedFiles.slice(1)){
+                    const image=pg.locator('img').filter({hasNot:pg.locator('none')});
+                    const item=pg.locator('img[src*="'+file+'"],img[srcset*="'+file+'"]').first();
+                    if(await item.count()){await item.scrollIntoViewIfNeeded();await pg.screenshot({path:'evidence/'+device+'-'+file+'.png',animations:'disabled'});}
+                  }
+                  report.devices.push({device,status:res?.status()||0,finalUrl:pg.url(),xRobots:res?.headers()['x-robots-tag']||'',jsErrors,...info});
+                }catch(e){report.devices.push({device,error:String(e).slice(0,250)});}
+                await ctx.close();
+              }
+              for(const link of links){
+                try{const r=await api.get(link,{maxRedirects:5});report.links.push({link,status:r.status(),finalUrl:r.url()});}
+                catch(e){report.links.push({link,error:String(e).slice(0,180)});}
+              }
+              const seen=new Set(),queue=['https://emmake.com/sitemap.xml','https://emmake.com/sitemap_index.xml','https://emmake.com/wp-sitemap.xml'];
+              while(queue.length&&seen.size<24){
+                const address=queue.shift();if(seen.has(address))continue;seen.add(address);
+                try{const r=await api.get(address,{maxRedirects:3});const body=await r.text();const locs=[...body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(m=>m[1].trim().replace(/&amp;/g,'&'));report.sitemaps.push({address,status:r.status(),containsArticle:locs.includes(url),locations:locs.length});
+                  if(body.includes('<sitemapindex'))for(const item of locs){try{const u=new URL(item);if(u.origin==='https://emmake.com'&&/post|sitemap/i.test(u.pathname)&&/\.xml$/.test(u.pathname)&&!seen.has(item))queue.push(item);}catch{}}
+                  if(locs.includes(url))break;
+                }catch(e){report.sitemaps.push({address,error:String(e).slice(0,160)});}
+              }
+              report.checks=report.devices.map(d=>({device:d.device,http200:d.status===200&&d.finalUrl===url,oneCorrectH1:d.h1?.length===1&&d.h1[0]===expectedTitle,canonical:d.canonical===url,description:d.description===expectedDescription,indexable:!(/noindex/i.test((d.robots||'')+' '+(d.xRobots||''))),articleSchema:d.schemaTypes?.some(t=>['Article','BlogPosting','NewsArticle'].includes(t)),allImages:d.images?.every(i=>i.matches.some(m=>m.loaded&&m.width>0&&m.alt.trim())),noHorizontalOverflow:d.scrollWidth<=d.viewport+1,allLinksPresent:d.links?.every(l=>l.present),galleryRendered:d.unrenderedGallery===false}));
+              fs.writeFileSync('evidence/report.json',JSON.stringify(report,null,2));console.log('ARTICLE_PUBLIC_AUDIT '+JSON.stringify(report));
+            }finally{await api.dispose();await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Preserve screenshots and bounded technical evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmake-guide-54443-public-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
