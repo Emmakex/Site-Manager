@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-inline-images-apply-20261129",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-a5336c9c57c191d042b4830c",
+    "confirmed": true
+  }
+}
