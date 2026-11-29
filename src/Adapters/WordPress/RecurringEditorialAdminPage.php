@@ -35,7 +35,7 @@ final class RecurringEditorialAdminPage
         try {
             $storage=new RecurringEditorialStorage($wpdb);
             $result='';
-            if (($_SERVER['REQUEST_METHOD']??'')==='POST') {
+            if (sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']??''))==='POST') {
                 $action=self::posted('editorial_action');
                 $confirmed=self::posted('editorial_confirm')==='1';
                 $nonce=self::posted('_wpnonce');
