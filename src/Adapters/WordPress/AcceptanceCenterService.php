@@ -383,7 +383,12 @@ final class AcceptanceCenterService
         $this->save($state);
 
         if (! $execution->success || ! $verification->verified) {
-            throw new RuntimeException($kind . '_verification_failed');
+            throw new RuntimeException(match ($kind) {
+                'content'=>'content_verification_failed',
+                'navigation'=>'navigation_verification_failed',
+                'seo'=>'seo_verification_failed',
+                default=>'acceptance_verification_failed',
+            });
         }
         return [
             'plan_id'=>$plan->id,
@@ -400,13 +405,23 @@ final class AcceptanceCenterService
         $executionRaw = $state['artifacts'][$kind . '_execution'] ?? null;
         $execution = is_array($executionRaw) ? $this->hydrateExecution($executionRaw) : null;
         if (null === $execution) {
-            throw new RuntimeException($kind . '_execution_missing');
+            throw new RuntimeException(match ($kind) {
+                'content'=>'content_execution_missing',
+                'navigation'=>'navigation_execution_missing',
+                'seo'=>'seo_execution_missing',
+                default=>'acceptance_execution_missing',
+            });
         }
         $rollback = $this->adapter()->rollback($plan, $execution, true);
         $state['artifacts'][$kind . '_rollback'] = $rollback->jsonSerialize();
         $this->save($state);
         if (! $rollback->success) {
-            throw new RuntimeException($kind . '_rollback_failed');
+            throw new RuntimeException(match ($kind) {
+                'content'=>'content_rollback_failed',
+                'navigation'=>'navigation_rollback_failed',
+                'seo'=>'seo_rollback_failed',
+                default=>'acceptance_rollback_failed',
+            });
         }
         return [
             'plan_id'=>$plan->id,
@@ -481,11 +496,21 @@ final class AcceptanceCenterService
     {
         $raw = $state['artifacts'][$kind . '_plan'] ?? null;
         if (! is_array($raw)) {
-            throw new RuntimeException($kind . '_plan_missing');
+            throw new RuntimeException(match ($kind) {
+                'content'=>'content_plan_missing',
+                'navigation'=>'navigation_plan_missing',
+                'seo'=>'seo_plan_missing',
+                default=>'acceptance_plan_missing',
+            });
         }
         $plan = $this->hydratePlan($raw);
         if (null === $plan) {
-            throw new RuntimeException($kind . '_plan_invalid');
+            throw new RuntimeException(match ($kind) {
+                'content'=>'content_plan_invalid',
+                'navigation'=>'navigation_plan_invalid',
+                'seo'=>'seo_plan_invalid',
+                default=>'acceptance_plan_invalid',
+            });
         }
         return $plan;
     }
