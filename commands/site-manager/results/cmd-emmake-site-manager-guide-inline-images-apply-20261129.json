@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-site-manager-guide-inline-images-apply-20261129",
+  "command_sha256": "c195c33a7d79a357b56c2b2ccd1b9abebfbd6ae5146617f68fb8dd7bd786fdb9",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-29T13:20:51+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-29T13:18:16+00:00",
+      "expires_at": "2026-11-29T13:33:16+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-a5336c9c57c191d042b4830c",
+      "reversible": true,
+      "rollback_retained_until": "2026-11-30T13:18:16+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 54443,
+        "post_type": "post"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
