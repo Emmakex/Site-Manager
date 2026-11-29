@@ -145,7 +145,7 @@ class ThemePackageMcpPlanClient:
         data = self._call_fixed("editorial_acceptance_daily",payload)
         if (data.get("acceptance_only") is not True or data.get("native_published") is not True
                 or data.get("public_verified") is not False
-                or data.get("status") != "published_public_verification_incomplete"):
+                or data.get("status") not in {"published_public_verification_incomplete","readback_only"}):
             raise ThemePackageMcpTransportError("editorial_acceptance_uncertain_do_not_retry")
         return data
 
