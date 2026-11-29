@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-cover-alt-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54444,
+    "parent_id": 54443,
+    "alt": "Ilustración de un asistente de inteligencia artificial conectado a WordPress mediante un flujo de aprobación humana y cambios verificados.",
+    "reason": "Accessible descriptive ALT for the verified commercial article cover; preserve draft status."
+  }
+}
