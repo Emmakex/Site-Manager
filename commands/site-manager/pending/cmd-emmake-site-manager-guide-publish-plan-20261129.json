@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-publish-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54443,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Plan only: prepare verified commercial Site Manager guide for separately authorized publication. Preserve content, slug, featured image and SEO; do not apply without publication approval."
+  }
+}
