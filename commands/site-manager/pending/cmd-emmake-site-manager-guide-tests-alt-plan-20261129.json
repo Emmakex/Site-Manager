@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-tests-alt-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54447,
+    "parent_id": 54443,
+    "alt": "Captura de Check your setup de Site Manager, con las comprobaciones de configuración del plugin WordPress.",
+    "reason": "Authorized accessibility text for the genuine setup-check screenshot, without publishing."
+  }
+}
