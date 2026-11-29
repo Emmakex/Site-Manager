@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-escenora-image-draft-apply-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-e7592b1bf14fb61779424de5",
+    "plan_command_id": "cmd-emmake-brands-escenora-image-draft-plan-20261129",
+    "confirmed": true,
+    "parent_id": 54450,
+    "manifest": {
+      "bytes": 33080,
+      "filename": "emmake-escenora-marca.webp",
+      "height": 810,
+      "mime": "image/webp",
+      "sha256": "27bbdcd856b194e7f41d0fd2d4948f5c9396d4f99fda233a0fb14ca1b4c4073a",
+      "width": 1440
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
