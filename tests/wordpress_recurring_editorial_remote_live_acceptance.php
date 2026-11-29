@@ -99,7 +99,10 @@ check($replay->get_status()===200&&($readback['status']??null)==='readback_only'
 $changed=$envelope;
 $changed['manifest']['title']='Different article title';
 check($send($changed,$token)->get_status()===409&&$count()===$initial+1,'same run changed manifest denied');
-wp_update_post(['ID'=>$post,'post_title'=>'Human changed title']);
+wp_set_current_user($admin->ID);
+check(wp_update_post(['ID'=>$post,'post_title'=>'Human changed title'],true)===$post
+    && get_post_field('post_title',$post)==='Human changed title','fixture native human change verified');
+wp_set_current_user(0);
 check($send($envelope,$token)->get_status()===409&&$count()===$initial+1,'stale native publication receipt denied');
 $second=$envelope;
 $second['manifest']['run_id']='remote-fixture-002';
