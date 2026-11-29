@@ -5,8 +5,15 @@
  * Version: 1.0.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
- * Author: Emmake
- * License: Proprietary
+ * Author: Eduardo Yauri
+ * Author URI: https://www.eduardoyauriluna.com/
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * Copyright (C) 2026 Eduardo Yauri.
+ * This program is free software: you can redistribute it and/or modify
+ * it under the GNU General Public License, version 2 or any later version.
+ * Distributed WITHOUT ANY WARRANTY; see src/LICENSE.txt for details.
  * Text Domain: site-manager
  * Domain Path: /languages
  */
