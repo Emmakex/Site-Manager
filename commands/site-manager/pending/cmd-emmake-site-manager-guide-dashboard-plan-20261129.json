@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-site-manager-guide-dashboard-plan-20261129",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54443,
+    "manifest": {
+      "filename": "emmake-site-manager-dashboard-54443.webp",
+      "mime": "image/webp",
+      "sha256": "a7a9fe4c71e9c9d67477dfe60b7ad4c2e834b62feeb9504754805833d6a68fe9",
+      "bytes": 80944,
+      "width": 1440,
+      "height": 1000
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
