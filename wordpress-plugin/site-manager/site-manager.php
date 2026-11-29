@@ -2,10 +2,11 @@
 /**
  * Plugin Name: Site Manager
  * Description: Discovers the real WordPress installation and exposes a safe capability/governance map.
- * Version: 0.12.4
+ * Version: 1.0.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Emmake
+ * License: Proprietary
  * Text Domain: site-manager
  * Domain Path: /languages
  */
@@ -14,7 +15,7 @@ declare(strict_types=1);
 if (! defined('ABSPATH')) { exit; }
 
 if (! defined('SITE_MANAGER_VERSION')) {
-    define('SITE_MANAGER_VERSION', '0.12.4');
+    define('SITE_MANAGER_VERSION', '1.0.0');
 }
 if (! defined('SITE_MANAGER_PLUGIN_FILE')) {
     define('SITE_MANAGER_PLUGIN_FILE', __FILE__);
@@ -59,6 +60,10 @@ add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceTranspor
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RemoteAcceptanceEvidenceNotice::class, 'boot'], 17);
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceCenterPage::class, 'boot'], 18);
 
-add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
+// The recurring pilot remains an acceptance-only capability in this release
+// candidate. Do not expose unfinished controls on ordinary customer sites.
+if (defined('SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED') && SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED === true) {
+    add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
+}
 
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialRemoteAcceptance::class, 'boot'], 20);
