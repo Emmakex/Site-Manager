@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'src/Adapters/WordPress/RecurringEditorial*.php'
+      - 'src/Adapters/WordPress/AdminPresentation.php'
+      - 'src/Adapters/WordPress/admin.css'
+      - 'src/Adapters/WordPress/Plugin.php'
+      - 'tests/site_manager_admin_browser_test.cjs'
       - 'tests/wordpress_recurring_editorial_live_acceptance.php'
       - 'tests/wordpress_recurring_editorial_storage_live_acceptance.php'
       - 'tests/wordpress_recurring_editorial_remote_live_acceptance.php'
@@ -13,7 +17,7 @@ permissions:
 jobs:
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -47,6 +51,23 @@ jobs:
           test "$installed" -eq 1
           docker compose -p sm-editorial-fixture -f tests/fixtures/theme-package-wordpress.compose.yml run --rm -T cli wp plugin install /artifacts/site-manager-${{ steps.package.outputs.version }}.zip --activate
           docker compose -p sm-editorial-fixture -f tests/fixtures/theme-package-wordpress.compose.yml run --rm -T cli wp option update blog_public 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual WordPress admin UX
+        run: |
+          docker compose -p sm-editorial-fixture -f tests/fixtures/theme-package-wordpress.compose.yml run --rm -T cli wp core version
+          npm install --prefix .qa-deps --ignore-scripts --no-save --no-audit --no-fund playwright@1.65.0
+          .qa-deps/node_modules/.bin/playwright install chromium
+          NODE_PATH="$GITHUB_WORKSPACE/.qa-deps/node_modules" node tests/site_manager_admin_browser_test.cjs
+      - name: Preserve synthetic admin screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-manager-admin-ux
+          path: artifacts/site-manager-admin/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify native editorial publication in isolated fixture
         run: |
           set -euo pipefail
