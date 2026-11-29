@@ -38,6 +38,8 @@ grep -q "add_menu_page" "$TMP/site-manager/src/Adapters/WordPress/Plugin.php" ||
 if grep -q 'License: GPL-2.0-or-later' "$PLUGIN"; then
   test -s "$TMP/site-manager/src/LICENSE.txt"
   cmp "$ROOT/LICENSE" "$TMP/site-manager/src/LICENSE.txt"
+  test -s "$TMP/site-manager/src/Adapters/WordPress/admin.css"
+  test -s "$TMP/site-manager/src/Adapters/WordPress/AdminPresentation.php"
   grep -q 'License: GPL-2.0-or-later' "$TMP/site-manager/readme.txt"
   grep -q 'Copyright (C) 2026 Eduardo Yauri' "$PLUGIN"
 fi
