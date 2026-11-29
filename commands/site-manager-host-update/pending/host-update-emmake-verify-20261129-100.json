@@ -1,0 +1,8 @@
+{
+  "site": "emmake-produccion",
+  "stage": "verify",
+  "request_id": "host-update-emmake-verify-20261129-100",
+  "payload": {
+    "operation_id": "30b44b9f5161990cb80f3dc69d6cb422"
+  }
+}
