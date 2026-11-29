@@ -256,7 +256,7 @@ final class YoastSeoGovernanceService
         $normalized = [];
         foreach ($requested as $name => $value) {
             if (! is_string($name) || ! isset(self::FIELD_MAP[$name])) {
-                throw new InvalidArgumentException('Unsupported Yoast SEO field: ' . (string) $name);
+                throw new InvalidArgumentException('Unsupported Yoast SEO field.');
             }
             $internal = self::FIELD_MAP[$name];
             $value = is_scalar($value) ? (string) $value : '';

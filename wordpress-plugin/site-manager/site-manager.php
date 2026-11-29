@@ -1,11 +1,19 @@
 <?php
 /**
  * Plugin Name: Site Manager
- * Description: Discovers the real WordPress installation and exposes a safe capability/governance map.
- * Version: 0.12.4
+ * Description: Manage your WordPress site with an assistant, reviewed changes and permissions you control.
+ * Version: 1.0.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
- * Author: Emmake
+ * Author: Eduardo Yauri
+ * Author URI: https://www.eduardoyauriluna.com/
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * Copyright (C) 2026 Eduardo Yauri.
+ * This program is free software: you can redistribute it and/or modify
+ * it under the GNU General Public License, version 2 or any later version.
+ * Distributed WITHOUT ANY WARRANTY; see src/LICENSE.txt for details.
  * Text Domain: site-manager
  * Domain Path: /languages
  */
@@ -14,27 +22,27 @@ declare(strict_types=1);
 if (! defined('ABSPATH')) { exit; }
 
 if (! defined('SITE_MANAGER_VERSION')) {
-    define('SITE_MANAGER_VERSION', '0.12.4');
+    define('SITE_MANAGER_VERSION', '1.0.0');
 }
 if (! defined('SITE_MANAGER_PLUGIN_FILE')) {
     define('SITE_MANAGER_PLUGIN_FILE', __FILE__);
 }
 
-$autoloaders = [
+$site_manager_autoloaders = [
     __DIR__ . '/vendor/autoload.php',
     dirname(__DIR__, 2) . '/vendor/autoload.php', // repository checkout only
 ];
-$loaded = false;
-foreach ($autoloaders as $autoload) {
-    if (is_file($autoload)) {
-        require_once $autoload;
-        $loaded = true;
+$site_manager_loaded = false;
+foreach ($site_manager_autoloaders as $site_manager_autoload) {
+    if (is_file($site_manager_autoload)) {
+        require_once $site_manager_autoload;
+        $site_manager_loaded = true;
         break;
     }
 }
-if (! $loaded) {
+if (! $site_manager_loaded) {
     add_action('admin_notices', static function (): void {
-        echo '<div class="notice notice-error"><p><strong>Site Manager:</strong> runtime autoload is missing. Install an official Site Manager release ZIP.</p></div>';
+        echo '<div class="notice notice-error"><p><strong>Site Manager:</strong> ' . esc_html__('The installation is incomplete. Reinstall Site Manager using the official download.', 'site-manager') . '</p></div>';
     });
     return;
 }
@@ -59,6 +67,10 @@ add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceTranspor
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RemoteAcceptanceEvidenceNotice::class, 'boot'], 17);
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\AcceptanceCenterPage::class, 'boot'], 18);
 
-add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
+// The recurring pilot remains an acceptance-only capability in this release
+// candidate. Do not expose unfinished controls on ordinary customer sites.
+if (defined('SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED') && SITE_MANAGER_EDITORIAL_ACCEPTANCE_ENABLED === true) {
+    add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialAdminPage::class, 'boot'], 19);
+}
 
 add_action('plugins_loaded', [\SiteManager\Adapters\WordPress\RecurringEditorialRemoteAcceptance::class, 'boot'], 20);

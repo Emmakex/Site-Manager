@@ -259,7 +259,7 @@ final class ContentGovernanceService
         $normalized = [];
         foreach ($requested as $name => $value) {
             if (! is_string($name) || ! isset(self::FIELD_MAP[$name])) {
-                throw new InvalidArgumentException('Unsupported content field: ' . (string) $name);
+                throw new InvalidArgumentException('Unsupported content field.');
             }
             $field = self::FIELD_MAP[$name];
             $sanitized = $runtime->sanitize($field, $value);
@@ -267,7 +267,11 @@ final class ContentGovernanceService
                 throw new InvalidArgumentException('Unsupported publication state.');
             }
             if (in_array($field, ['post_title','post_name'], true) && '' === trim($sanitized)) {
-                throw new InvalidArgumentException($name . ' cannot be empty.');
+                throw new InvalidArgumentException(match ($name) {
+                    'title'=>'title cannot be empty.',
+                    'slug'=>'slug cannot be empty.',
+                    default=>'Required content field cannot be empty.',
+                });
             }
             $normalized[$field] = $sanitized;
         }

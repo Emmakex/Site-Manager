@@ -35,6 +35,15 @@ grep -q "load_plugin_textdomain" "$PLUGIN" || { echo "WordPress text domain load
 grep -q "add_menu_page" "$TMP/site-manager/src/Adapters/WordPress/Plugin.php" || { echo "Top-level Site Manager menu is missing" >&2; exit 1; }
 ! grep -q "add_management_page" "$TMP/site-manager/src/Adapters/WordPress/Plugin.php" || { echo "Legacy Tools menu registration leaked into package" >&2; exit 1; }
 
+if grep -q 'License: GPL-2.0-or-later' "$PLUGIN"; then
+  test -s "$TMP/site-manager/src/LICENSE.txt"
+  cmp "$ROOT/LICENSE" "$TMP/site-manager/src/LICENSE.txt"
+  test -s "$TMP/site-manager/src/Adapters/WordPress/admin.css"
+  test -s "$TMP/site-manager/src/Adapters/WordPress/AdminPresentation.php"
+  grep -q 'License: GPL-2.0-or-later' "$TMP/site-manager/readme.txt"
+  grep -q 'Copyright (C) 2026 Eduardo Yauri' "$PLUGIN"
+fi
+
 for forbidden in tests docs .github composer.json composer.lock; do
   [[ ! -e "$TMP/site-manager/$forbidden" ]] || { echo "Development-only path leaked into package: $forbidden" >&2; exit 1; }
 done

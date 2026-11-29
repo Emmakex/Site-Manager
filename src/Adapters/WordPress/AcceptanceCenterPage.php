@@ -23,8 +23,8 @@ final class AcceptanceCenterPage
     {
         add_submenu_page(
             'site-manager',
-            __('Site Manager Acceptance Center', 'site-manager'),
-            __('Tests', 'site-manager'),
+            __('Check your setup', 'site-manager'),
+            __('Check setup', 'site-manager'),
             'manage_options',
             'site-manager-tests',
             [$this, 'render']
@@ -41,23 +41,18 @@ final class AcceptanceCenterPage
         $history = $service->history();
         $nonce = wp_create_nonce(self::NONCE_ACTION);
         ?>
-        <div class="wrap sm-acceptance" style="max-width:1100px">
-          <h1><?php echo esc_html__('Site Manager Acceptance Center', 'site-manager'); ?></h1>
-          <p><?php echo esc_html__('Validate Site Manager from WordPress without terminal commands. The default low-resource profile executes exactly one bounded phase per request and never runs tests in parallel.', 'site-manager'); ?></p>
+        <div class="wrap sm-workspace sm-acceptance">
+          <?php AdminPresentation::navigation('site-manager-tests'); ?>
+          <h1><?php echo esc_html__('Check your setup', 'site-manager'); ?></h1>
+          <p><?php echo esc_html__('Check that Site Manager can work with your website. Temporary test content is used instead of your existing pages.', 'site-manager'); ?></p>
 
-          <div class="notice notice-info inline" style="padding:12px 16px">
-            <strong><?php echo esc_html__('Low-resource mode', 'site-manager'); ?></strong>
-            <p style="margin:6px 0 0"><?php echo esc_html(sprintf(
-                __('Concurrency: 1 · pause between phases: %d seconds · resumable after page reload · temporary fixtures are cleaned automatically.', 'site-manager'),
-                (int) (AcceptanceCenterService::pauseMs() / 1000)
-            )); ?></p>
-          </div>
+          <div class="notice notice-info inline"><p><?php echo esc_html__('Checks run one at a time and temporary test content is cleaned up automatically.','site-manager'); ?></p></div>
 
           <div id="sm-acceptance-summary" style="margin-top:18px">
             <?php $this->renderState($state); ?>
           </div>
 
-          <p style="display:flex;gap:8px;align-items:center">
+          <p class="sm-acceptance-actions">
             <button type="button" class="button button-primary" id="sm-acceptance-start">
               <?php echo esc_html(empty($state) || in_array((string) ($state['status'] ?? ''), ['completed','failed'], true)
                   ? __('Start safe test sequence', 'site-manager')
@@ -70,6 +65,7 @@ final class AcceptanceCenterPage
             <span id="sm-acceptance-message" aria-live="polite"></span>
           </p>
 
+          <details><summary><?php echo esc_html__('Technical information for support','site-manager'); ?></summary>
           <h2><?php echo esc_html__('What the safe sequence does', 'site-manager'); ?></h2>
           <table class="widefat striped">
             <thead><tr><th><?php echo esc_html__('Phase', 'site-manager'); ?></th><th><?php echo esc_html__('Isolation / safety', 'site-manager'); ?></th></tr></thead>
@@ -84,6 +80,7 @@ final class AcceptanceCenterPage
 
           <h2><?php echo esc_html__('Recent runs', 'site-manager'); ?></h2>
           <?php $this->renderHistory($history); ?>
+          </details>
         </div>
 
         <style>
@@ -130,19 +127,18 @@ final class AcceptanceCenterPage
             const status = state?.status || 'not-started';
             const steps = state?.steps || [];
             const results = state?.results || {};
-            const cards = steps.map((step, index) => {
-              const result = results[step];
-              const active = step === state?.next_step;
-              const css = result?.status === 'passed' ? 'sm-step-passed' : result?.status === 'failed' ? 'sm-step-failed' : 'sm-step-pending';
-              const marker = result?.status === 'passed' ? '✓' : result?.status === 'failed' ? '✕' : active ? '…' : '○';
-              return `<div class="sm-acceptance-card ${css}"><strong>${marker} ${escapeHtml(step)}</strong><span>${escapeHtml(result?.status || (active ? 'next' : 'pending'))}</span></div>`;
-            }).join('');
+            const labels = <?php echo wp_json_encode(self::statusLabels()); ?>;
+            const label = labels[status] || labels['not-started'];
+            const done = steps.filter(step => results[step]?.status === 'passed').length;
             root.innerHTML = `
-              <p><strong><?php echo esc_js(__('Run status:', 'site-manager')); ?></strong> <span class="sm-status-${escapeHtml(status)}">${escapeHtml(status)}</span>
-              ${state?.run_id ? ` · <code>${escapeHtml(state.run_id)}</code>` : ''}</p>
-              <div class="sm-acceptance-grid">${cards}</div>
-              ${state?.last_error ? `<p><strong><?php echo esc_js(__('Last error:', 'site-manager')); ?></strong> <code>${escapeHtml(state.last_error)}</code></p>` : ''}
-              <details><summary><?php echo esc_js(__('View bounded evidence', 'site-manager')); ?></summary><pre id="sm-acceptance-evidence">${escapeHtml(JSON.stringify(results, null, 2))}</pre></details>`;
+              <section class="sm-panel">
+                <h2><?php echo esc_js(__('Check status','site-manager')); ?></h2>
+                <p><strong class="sm-status-${escapeHtml(status)}">${escapeHtml(label)}</strong></p>
+                <progress aria-label="<?php echo esc_js(__('Completed checks','site-manager')); ?>" value="${done}" max="${Math.max(1,steps.length)}"></progress>
+                <p>${done} / ${steps.length} <?php echo esc_js(__('Completed checks','site-manager')); ?></p>
+                ${state?.last_error ? `<p><?php echo esc_js(__('A check needs attention. Review the support details below.','site-manager')); ?></p>` : ''}
+                <details><summary><?php echo esc_js(__('Technical information for support','site-manager')); ?></summary><pre id="sm-acceptance-evidence">${escapeHtml(JSON.stringify({run_id:state?.run_id,last_error:state?.last_error,results},null,2))}</pre></details>
+              </section>`;
             cancelButton.disabled = !['running','cleaning'].includes(status);
             startButton.textContent = ['running','cleaning'].includes(status)
               ? <?php echo wp_json_encode(__('Resume test sequence', 'site-manager')); ?>
@@ -265,24 +261,44 @@ final class AcceptanceCenterPage
         wp_send_json_success($state);
     }
 
+    public static function statusLabels(): array
+    {
+        return [
+            'not-started'=>__('Not checked yet','site-manager'),
+            'idle'=>__('Not checked yet','site-manager'),
+            'queued'=>__('Waiting to start','site-manager'),
+            'running'=>__('Checking your website','site-manager'),
+            'cleaning'=>__('Finishing checks','site-manager'),
+            'completed'=>__('Checks completed','site-manager'),
+            'failed'=>__('Needs attention','site-manager'),
+        ];
+    }
+
     /** @param array<string,mixed> $state */
     private function renderState(array $state): void
     {
-        $status = (string) ($state['status'] ?? 'not-started');
-        $results = is_array($state['results'] ?? null) ? $state['results'] : [];
-        echo '<p><strong>' . esc_html__('Run status:', 'site-manager') . '</strong> <code>' . esc_html($status) . '</code></p>';
-        echo '<div class="sm-acceptance-grid">';
-        foreach (AcceptanceCenterService::steps() as $step) {
-            $result = is_array($results[$step] ?? null) ? $results[$step] : [];
-            $stepStatus = (string) ($result['status'] ?? ('running' === $status && $step === ($state['next_step'] ?? '') ? 'next' : 'pending'));
-            $marker = 'passed' === $stepStatus ? '✓' : ('failed' === $stepStatus ? '✕' : ('next' === $stepStatus ? '…' : '○'));
-            $class = 'passed' === $stepStatus ? 'sm-step-passed' : ('failed' === $stepStatus ? 'sm-step-failed' : 'sm-step-pending');
-            echo '<div class="sm-acceptance-card ' . esc_attr($class) . '"><strong>' . esc_html($marker . ' ' . $step) . '</strong><span>' . esc_html($stepStatus) . '</span></div>';
+        $status=(string)($state['status']??'not-started');
+        $labels=self::statusLabels();
+        $steps=AcceptanceCenterService::steps();
+        $results=is_array($state['results']??null)?$state['results']:[];
+        $done=0;
+        foreach ($steps as $step) {
+            if (($results[$step]['status']??null)==='passed') { ++$done; }
         }
-        echo '</div>';
-        if (! empty($state['last_error'])) {
-            echo '<p><strong>' . esc_html__('Last error:', 'site-manager') . '</strong> <code>' . esc_html((string) $state['last_error']) . '</code></p>';
-        }
+        ?>
+        <section class="sm-panel">
+          <h2><?php echo esc_html__('Check status','site-manager'); ?></h2>
+          <p><strong><?php echo esc_html($labels[$status]??$labels['not-started']); ?></strong></p>
+          <progress aria-label="<?php echo esc_attr__('Completed checks','site-manager'); ?>" value="<?php echo esc_attr((string)$done); ?>" max="<?php echo esc_attr((string)max(1,count($steps))); ?>"></progress>
+          <p><?php echo esc_html((string)$done); ?> / <?php echo esc_html((string)count($steps)); ?> <?php echo esc_html__('Completed checks','site-manager'); ?></p>
+          <?php if (!empty($state['last_error'])) : ?>
+            <p><?php echo esc_html__('A check needs attention. Review the support details below.','site-manager'); ?></p>
+          <?php endif; ?>
+          <details><summary><?php echo esc_html__('Technical information for support','site-manager'); ?></summary>
+            <pre id="sm-acceptance-evidence"><?php echo esc_html((string)wp_json_encode(['run_id'=>$state['run_id']??null,'last_error'=>$state['last_error']??null,'results'=>$results],JSON_PRETTY_PRINT)); ?></pre>
+          </details>
+        </section>
+        <?php
     }
 
     /** @param list<array<string,mixed>> $history */

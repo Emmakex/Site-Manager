@@ -1,72 +1,67 @@
 === Site Manager ===
 Contributors: emmake
-Tags: site management, discovery, diagnostics, governance
+Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.12.4
-License: Proprietary
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Site Manager discovers the real structure of a WordPress installation and reports what is detected, understood, governable, authorized or blocked.
+Manage your WordPress site with an assistant while keeping control of permissions and changes.
 
 == Description ==
 
-Site Manager is a platform-neutral control plane. WordPress is its first adapter, not the product boundary.
+Copyright (C) 2026 Eduardo Yauri. Site Manager is distributed under GPL version 2 or later; the complete license accompanies the plugin in `src/LICENSE.txt`. Third-party notices remain applicable.
 
-On activation Site Manager performs a bounded local discovery of the installation, including runtime, routing, active theme, public content types, taxonomies, navigation providers, active plugins and known providers. Detection never grants write access.
+Site Manager provides local discovery, diagnostics and capability classification for WordPress. It is independent of the active theme and reports unsupported integrations rather than guessing how to write their data.
 
-The WordPress admin surface follows the configured WordPress/user locale. English is the source language and Spanish (`es_ES`) is bundled.
+Supported, authorized operations include native post and page creation and editing, published content inventory, bounded image upload, featured images and alternative text, classic and supported block navigation, and provider-aware SEO. Supported SEO fields depend on the detected provider and its verified contract. The plugin does not promise universal compatibility with every theme, builder or SEO plugin.
 
-Version 0.11.12 corrects the first-page inventory/count distinction: the first target response still returns no more than 40 public posts and 80 pages, but now also reports verified complete published post/page totals from native WordPress counts. Private, draft, pending, and trashed post details are not included. The Command Gateway projects `published_post_total`, `published_page_total` and `inventory_is_sample` explicitly so an operator never treats 40 sample records as the full blog. No write capability is added. Full selective traversal of large public catalogs is a separate paginated operation; this version does not claim to enumerate all post records.
+Changes follow preview, explicit authorization, application and native verification. Guarded rollback is available where supported; image uploads may leave public media and do not have automatic deletion rollback.
 
-Version 0.11.7 adds a strictly published-only, bounded content target inventory to Site Manager's site.read API. It lists native public WordPress posts and pages with IDs, titles, slugs, permalinks, homepage marker and last modified time, but never private drafts, excerpts, bodies or arbitrary meta. This read-only entry point supports selecting real content for independently authorized plan/verify/rollback governance through ChatGPT. No write grants or new publishing operations are introduced.
+Remote management is optional. The administrator explicitly enables a scoped connection and provisions the one-time token to a compatible external Site Manager MCP client. The plugin stores a token digest, not the plaintext token. The administrator can rotate or revoke the connection. Discovery does not grant writes. No external service subscription is required for local discovery.
 
-Version 0.11.6 adds an isolated SEO-only MCP acceptance profile with a temporary unpublished draft and provider-authoritative SEO description update, verified rollback, and verified draft deletion. The exact bounded sequence cannot touch production pages or menus, and requires site.read, content.write, and seo.write on the original bound administrator. The full Acceptance Center, content-only, and navigation-only profiles remain unchanged.
+The management transport and its deployment are separate from this WordPress ZIP. When an administrator connects a client, authenticated requests can exchange site structure, public content metadata, requested editorial content and operation evidence with the configured external client. The chosen operator or service is responsible for that external infrastructure and its data handling. Do not share bearer credentials in chat or source control. Refer to the source documentation before enabling remote management.
 
-Version 0.11.5 adds a strictly navigation-only, connection-bound MCP acceptance profile. It creates a temporary unassigned classic menu and item, runs native plan/apply/verify/rollback, and deletes the temporary menu. It requires site.read and navigation.write but not content.write, and the cleanup endpoint now authorizes the active fixture profile and run ID instead of requiring content.write for menu-only tests. No real menu, post or SEO data is selected. Existing content-only and full acceptance flows remain unchanged.
-
-Version 0.11.4 adds an isolated content-only MCP acceptance profile for authorized ChatGPT operations. It creates only a disposable draft, executes the existing governed title update and rollback, verifies both and deletes the draft. Navigation/SEO acceptance is excluded. The full legacy Acceptance Center test remains unchanged. This operation requires explicit site.read + content.write scopes and a bound write principal; no scopes are automatically added.
-
-Version 0.11.3 refreshes Site Manager > Tests once after an MCP acceptance run transitions from an active state (`queued`, `running` or `cleaning`) to `completed` or `failed`. This keeps server-rendered failure evidence and Recent runs synchronized with the persisted terminal state without creating reload loops when the page is opened on an already-terminal run.
-
-Version 0.11.2 stabilizes the temporary classic-menu acceptance fixture by assigning an explicit initial menu position. WordPress therefore no longer normalizes a zero-position fixture during the governed update/rollback cycle, while exact rollback verification and stale protection remain unchanged.
-
-Version 0.11.1 adds bounded MCP acceptance failure evidence directly to Site Manager > Tests. When an MCP acceptance run fails, the dashboard can inspect only the matching acceptance fixture plan records for the active connection/generation and show plan, verification and rollback status/fingerprints without exposing bearer material. This is a diagnostic release for the remaining live classic-menu rollback mismatch discovered by the first 0.11.0 MCP acceptance run.
-
-Version 0.11.0 completes the connection-first Acceptance Center. Site Manager now distinguishes not connected, connection prepared and MCP connected. When MCP is connected, the dashboard queues one remote acceptance job and the MCP bridge executes exactly one bounded phase at a time through the existing scoped Site Manager routes. Content, navigation and SEO therefore use one end-to-end MCP acceptance path instead of duplicating the same lifecycle locally. Idle MCP job polling is deliberately low frequency, active phases retain a two-second minimum pause, concurrency remains one, temporary fixtures are isolated and cleanup always runs. This release also makes navigation stale/rollback fingerprints depend only on Site Manager-owned navigation state so WordPress request metadata timestamp drift cannot cause a false rollback failure.
-
-Version 0.10.1 separates connection credentials from a real active MCP connection. Authenticated Site Manager bearer traffic is observed without persisting bearer material; `site-manager-mcp/<version>` clients are identified by bounded client metadata and recent presence. The Connection and Tests surfaces can therefore distinguish not connected, connection prepared and MCP connected.
-
-Version 0.10.0 adds a product-facing Acceptance Center under `Site Manager > Tests`. The default low-resource profile executes one bounded phase per request, enforces concurrency 1 with a server-side lock, waits between phases, persists progress for resume, creates isolated temporary draft/menu fixtures, exercises the existing plan/apply/verify/rollback governance paths for content, navigation and SEO, then cleans the fixtures and stores bounded history/evidence. The Acceptance Center never runs multiple write tests in parallel and does not select provider storage directly.
-
-Version 0.9.0 completes the first scoped remote-governance set with provider-aware SEO writes. `seo.write` remains explicitly opt-in. Remote SEO operations use fixed plan/apply/rollback routes and reuse Site Manager's existing provider registry, so WordPress resolves the active SEO authority and provider adapter before any plan can be created. Unsupported fields or unresolved/conflicting SEO ownership fail closed.
-
-Version 0.8.0 added native WordPress navigation writes behind `navigation.write`. Version 0.7.0 introduced the first governed remote write surface for native posts/pages using `content.write`. Version 0.6.0 introduced the neutral remote-connection contract, one revocable scoped connection, high-entropy bearer token issuance, digest-only storage, stable `smc_` connection id, generation counter, explicit scopes, rotation, revocation and last-successful-use tracking.
-
-Remote discovery and capabilities require `site.read`; diagnostics requires `site.diagnostics`. Write scopes are never inferred from detection. They may be selected only when the corresponding capability is currently governable and are consumed only by their matching fixed remote/MCP tools.
-
-The provider registry currently includes:
-
-* SEO/GEO Theme: semantic native sources; title -> `post_title`, description -> `post_excerpt`; other SEO outputs remain derived.
-* Yoast SEO: verified `WPSEO_Meta` API; title, description, canonical and indexability (`default|index|noindex`).
-* Rank Math: verified post-meta contract; title, description and canonical. Robots/indexability remains read-only until its array/default contract is separately accepted.
-* All in One SEO (AIOSEO): the plugin's own `aioseo_meta_data` REST field through local WordPress `rest_do_request()`; title, description and canonical. No direct custom-table writes are performed.
-
-All writable provider adapters retain Site Manager's guarded lifecycle: plan-only preview, explicit confirmation, stale-target protection, bounded apply, read-back verification and guarded rollback. Unsupported provider surfaces remain blocked instead of being guessed.
-
-Native WordPress content, navigation and provider-aware SEO governance use the same safety model.
+Site Manager supports reviewed, explicitly authorized changes. Automatic recurring publication is not available in this version.
 
 == Installation ==
 
-1. Upload the official `site-manager-0.12.4.zip` from Plugins > Add New > Upload Plugin.
-2. Activate Site Manager.
-3. Open the top-level Site Manager menu in WordPress admin.
-4. Review Site Manager > Dashboard and Site Manager > Diagnostics.
-5. Open Site Manager > Connection to see whether credentials are merely prepared or an MCP client is actually connected.
-6. Open Site Manager > Tests. When MCP is connected, start one MCP acceptance sequence from the WordPress dashboard. When MCP is not connected, the local low-resource self-test remains available.
-7. The MCP acceptance path requires `site.read`, `content.write`, `navigation.write` and `seo.write`, because those are the exact capabilities being tested. Site Manager does not auto-grant missing write scopes.
-8. When remote access is required, generate a scoped token and copy it immediately into the external client's secret store; Site Manager never stores the plaintext token.
+1. Upload the official Site Manager ZIP in Plugins > Add New > Upload Plugin and activate it.
+2. Open Site Manager > Dashboard.
+3. Review discovered capabilities before granting any remote access.
+4. If required, use Site Manager > Connection to configure a scoped read-only connection first, then grant only supported write permissions.
+5. Connect a compatible Site Manager MCP client using a protected credential store.
+6. Use Site Manager > Check setup to check your connection and supported operations before managing existing content.
+
+== Frequently Asked Questions ==
+
+= Does this plugin require a specific theme? =
+
+No. Discovery and supported native WordPress capabilities are independent of the theme. Provider-specific operations depend on a supported adapter.
+
+= Does it publish automatically after installation? =
+
+No. Installing the plugin grants no remote authority. Existing material writes require explicit approval. Automatic recurring publication is not available in this version.
+
+= Can I reverse changes? =
+
+Supported changes offer guarded rollback when the target is still safe to restore. Media uploads are not automatically deleted; public media may persist.
+
+= Where is the source code? =
+
+https://github.com/Emmakex/Site-Manager
+
+Build instructions: see `scripts/build-wordpress-release.sh` in the source repository.
 
 == Changelog ==
+
+= 1.0.0 =
+* Redesigned dashboard with plain-language permissions and connection status.
+* Guided setup checks and separate support information.
+* Reviewed and verified WordPress management through an optional remote connection.
+* GPL-2.0-or-later distribution, with copyright attribution to Eduardo Yauri.
 
 = 0.12.4 =
 * Reports exact stored image byte count for verified native image uploads, after WordPress re-encoding. Existing image upload safeguards remain unchanged.

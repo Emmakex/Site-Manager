@@ -1,0 +1,37 @@
+name: WordPress.org Directory Preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'wordpress-plugin/**'
+      - 'src/**'
+      - 'LICENSE'
+      - 'composer.json'
+      - 'scripts/build-wordpress-release.sh'
+      - '.github/workflows/wordpress-directory-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zip, gd
+          tools: composer:v2
+          coverage: none
+      - name: Build exact directory candidate
+        run: |
+          bash scripts/build-wordpress-release.sh
+          VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php)"
+          bash scripts/verify-wordpress-release.sh "dist/site-manager-$VERSION.zip"
+          mkdir -p directory-candidate
+          unzip -q "dist/site-manager-$VERSION.zip" -d directory-candidate
+      - name: Official Plugin Check (no ignored checks)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './directory-candidate/site-manager'

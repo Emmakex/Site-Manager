@@ -16,8 +16,8 @@ final class DiagnosticsPage
     {
         add_submenu_page(
             'site-manager',
-            __('Site Manager Diagnostics', 'site-manager'),
-            __('Diagnostics', 'site-manager'),
+            __('Help and diagnostics', 'site-manager'),
+            __('Help', 'site-manager'),
             'manage_options',
             'site-manager-diagnostics',
             [$this, 'render']
@@ -46,10 +46,17 @@ final class DiagnosticsPage
         $filterPipeline = array_slice((array) ($trace['filter_pipeline'] ?? []), 0, 100);
         $classification = is_array($trace['classification'] ?? null) ? $trace['classification'] : [];
         ?>
-        <div class="wrap" style="max-width:1200px">
+        <div class="wrap sm-workspace">
+          <?php AdminPresentation::navigation('site-manager-diagnostics'); ?>
           <h1><?php echo esc_html__('Site Manager Diagnostics', 'site-manager'); ?></h1>
-          <p><?php echo esc_html__('Diagnostics are read-only evidence used to decide which adapters can be enabled safely.', 'site-manager'); ?></p>
+          <p><?php echo esc_html__('If something is not working, check your setup or review technical information with support.', 'site-manager'); ?></p>
 
+          <section class="sm-panel">
+            <h2><?php echo esc_html__('Check your setup','site-manager'); ?></h2>
+            <p><?php echo esc_html__('Review your connection and run the guided checks before changing existing content.','site-manager'); ?></p>
+            <a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=site-manager-tests')); ?>"><?php echo esc_html__('Check setup','site-manager'); ?></a>
+          </section>
+          <details><summary><?php echo esc_html__('Technical information for support','site-manager'); ?></summary>
           <h2><?php echo esc_html__('SEO theme contract inspection', 'site-manager'); ?></h2>
           <?php if (empty($inspection['available'])) : ?>
             <p><?php echo esc_html__('No bounded theme-source inspection is available for the current snapshot.', 'site-manager'); ?></p>
@@ -118,6 +125,7 @@ final class DiagnosticsPage
           <?php endif; ?>
 
           <p class="description" style="margin-top:16px"><?php echo esc_html__('This inspection reads only bounded PHP source from the active theme/parent theme. It does not execute files, read content values, follow external symlinks, perform network requests or grant write access.', 'site-manager'); ?></p>
+        </details>
         </div>
         <?php
     }

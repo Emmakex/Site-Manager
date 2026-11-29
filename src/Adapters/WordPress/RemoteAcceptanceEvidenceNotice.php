@@ -34,10 +34,10 @@ final class RemoteAcceptanceEvidenceNotice
         ];
 
         echo '<div class="notice notice-error inline" style="padding:12px 16px">';
-        echo '<p><strong>' . esc_html__('MCP acceptance evidence', 'site-manager') . '</strong> — '
-            . esc_html__('Bounded diagnostic evidence from the failed acceptance run. No bearer token or plaintext credential is included.', 'site-manager')
+        echo '<p><strong>' . esc_html__('A check needs attention', 'site-manager') . '</strong> — '
+            . esc_html__('Technical details are available for support.', 'site-manager')
             . '</p>';
-        echo '<details><summary>' . esc_html__('View failure evidence', 'site-manager') . '</summary>';
+        echo '<details><summary>' . esc_html__('Technical information for support', 'site-manager') . '</summary>';
         echo '<pre style="max-height:360px;overflow:auto;background:#fff;padding:10px;border:1px solid #dcdcde">'
             . esc_html((string) wp_json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES))
             . '</pre></details></div>';

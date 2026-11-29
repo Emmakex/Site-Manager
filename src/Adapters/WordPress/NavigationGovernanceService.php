@@ -261,7 +261,7 @@ final class NavigationGovernanceService
         $normalized = [];
         foreach ($requested as $field => $value) {
             if (! is_string($field) || ! in_array($field, $allowed, true)) {
-                throw new InvalidArgumentException('Unsupported navigation field: ' . (string) $field);
+                throw new InvalidArgumentException('Unsupported navigation field.');
             }
             if (NativeNavigationRuntime::CLASSIC === $provider && 'url' === $field && 'custom' !== (string) ($current['type'] ?? '')) {
                 throw new InvalidArgumentException('URL can only be changed for custom classic-menu items.');

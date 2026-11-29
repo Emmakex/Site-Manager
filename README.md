@@ -1,5 +1,7 @@
 # Site Manager
 
+Copyright (C) 2026 Eduardo Yauri. Site Manager 1.0.0 project code is licensed under [GPL-2.0-or-later](LICENSE), subject to existing third-party license notices. Official ZIPs are built with `bash scripts/build-wordpress-release.sh` after installing Composer and PHP 8.1+ (with the required extensions). See the release checklist before distributing.
+
 Site Manager is a platform-neutral control plane for discovering, understanding and safely governing websites and digital platforms.
 
 The product is intentionally **not tied to one CMS, one theme, one vendor or one commercial brand**. WordPress is the first supported platform because it is our current acceptance environment, but the architecture is designed from day one to add adapters for PrestaShop and other systems without rewriting the core.

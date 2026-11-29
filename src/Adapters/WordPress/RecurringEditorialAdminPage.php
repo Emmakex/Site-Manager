@@ -35,7 +35,7 @@ final class RecurringEditorialAdminPage
         try {
             $storage=new RecurringEditorialStorage($wpdb);
             $result='';
-            if (($_SERVER['REQUEST_METHOD']??'')==='POST') {
+            if (sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']??''))==='POST') {
                 $action=self::posted('editorial_action');
                 $confirmed=self::posted('editorial_confirm')==='1';
                 $nonce=self::posted('_wpnonce');
@@ -64,7 +64,8 @@ final class RecurringEditorialAdminPage
         $status=$grant['status']==='missing'?'Not configured':
             ($enabled?'Stored grant — execution not enabled':($grant['status']==='found'?'Revoked':'Unavailable'));
         ?>
-        <div class="wrap">
+        <div class="wrap sm-workspace">
+          <?php AdminPresentation::navigation('site-manager-editorial'); ?>
           <h1><?php echo esc_html__('Editorial automation','site-manager'); ?></h1>
           <div class="notice notice-info inline"><p><?php echo esc_html__('Autonomous publication is not enabled. Prepare storage and review the local authorization state here. Existing manual approvals are unchanged.','site-manager'); ?></p></div>
           <?php if ($result!=='') { ?>
