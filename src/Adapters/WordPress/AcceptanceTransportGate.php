@@ -191,16 +191,35 @@ final class AcceptanceTransportGate
         try {
             wp_send_json_success((new RemoteAcceptanceService())->start());
         } catch (RuntimeException $e) {
-            $message = $e->getMessage();
-            $missing = [];
-            if (str_starts_with($message, 'mcp_acceptance_missing_scopes:')) {
-                $missing = array_values(array_filter(explode(',', substr($message, strlen('mcp_acceptance_missing_scopes:')))));
-                $message = 'mcp_acceptance_missing_scopes';
-            }
-            wp_send_json_error(['code'=>$message,'missing_scopes'=>$missing], 409);
+            wp_send_json_error(self::startErrorPayload($e), 409);
         } catch (Throwable) {
             wp_send_json_error(['code'=>'mcp_acceptance_start_failed'], 500);
         }
+    }
+
+    /**
+     * Return only public machine-readable codes and known acceptance scopes.
+     * Never forward arbitrary exception text (paths, credentials or other internals).
+     *
+     * @return array{code:string,missing_scopes:list<string>}
+     */
+    private static function startErrorPayload(RuntimeException $error): array
+    {
+        $message = $error->getMessage();
+        $prefix = 'mcp_acceptance_missing_scopes:';
+        if (str_starts_with($message, $prefix)) {
+            $reported = explode(',', substr($message, strlen($prefix)));
+            $scopes = array_values(array_intersect(RemoteAcceptanceService::requiredScopes(), $reported));
+            return ['code'=>'mcp_acceptance_missing_scopes', 'missing_scopes'=>$scopes];
+        }
+
+        $code = match ($message) {
+            'mcp_not_connected' => 'mcp_not_connected',
+            'mcp_acceptance_profile_already_active' => 'mcp_acceptance_profile_already_active',
+            'mcp_isolated_acceptance_already_active' => 'mcp_isolated_acceptance_already_active',
+            default => 'mcp_acceptance_start_failed',
+        };
+        return ['code'=>$code, 'missing_scopes'=>[]];
     }
 
     public function ajaxStatus(): void
