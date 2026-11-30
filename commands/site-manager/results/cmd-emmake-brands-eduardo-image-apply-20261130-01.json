@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-eduardo-image-apply-20261130-01",
+  "command_sha256": "faf9eee50e48cdce5eb25bb5020e82f07f6870bac601ec80a4c261774841030c",
+  "data": {
+    "attachment_id": 54458,
+    "height": 810,
+    "mime": "image/webp",
+    "parent_id": 54450,
+    "plan_id": "sm-plan-7d9938cde4401e136e687fef",
+    "rollback_available": false,
+    "source_sha256": "e02a251ff9d85d5d2059c3e2836224dcd9855d54e151858f0d4614147b37972c",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 75472,
+    "stored_sha256": "743a31ed5c257724c7f8fe55853ca1fe359f319197050784174e81535883403c",
+    "verified": true,
+    "width": 1440
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
