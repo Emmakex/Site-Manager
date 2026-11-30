@@ -339,6 +339,67 @@ def main():
         if hook == "local":
             replace_once(page, "        </div>\n\n        \n        <?php", "        </div>\n        <?php") if "        </div>\n\n        \n        <?php" in page.read_text(encoding="utf-8") else None
 
+    # Directory-only remote editing runs as an explicitly selected,
+    # non-administrative user. Navigation and theme writes stay local.
+    shutil.copyfile(root_manifest.parent / "scripts/directory-overlays/DirectoryEditorialPrincipal.php",
+                    adapters / "DirectoryEditorialPrincipal.php")
+    replace_once(
+        bootstrap,
+        "register_activation_hook(__FILE__, [\\SiteManager\\Adapters\\WordPress\\Plugin::class, 'activate']);",
+        "register_activation_hook(__FILE__, [\\SiteManager\\Adapters\\WordPress\\Plugin::class, 'activate']);\n"
+        "add_action('admin_init', [\\SiteManager\\Adapters\\WordPress\\DirectoryEditorialPrincipal::class, 'ensureRole']);",
+    )
+    for name, priority in (
+        ("RemoteThemeWriteAccess", 13), ("RemoteThemeBootstrapAccess", 13),
+        ("RemoteAcceptanceAccess", 15), ("AcceptanceTransportGate", 16),
+        ("RemoteAcceptanceEvidenceNotice", 17),
+    ):
+        replace_once(bootstrap, f"add_action('plugins_loaded', [\\SiteManager\\Adapters\\WordPress\\{name}::class, 'boot'], {priority});\n", "")
+    # Local setup checks remain; no remote fixture creation or cleanup route.
+    for name in ("RemoteAcceptanceAccess", "RemoteThemeWriteAccess", "RemoteThemeBootstrapAccess"):
+        (adapters / (name + ".php")).unlink()
+    write = adapters / "RemoteWriteAccess.php"
+    source = write.read_text(encoding="utf-8")
+    source, count = re.subn(r"^            \['route'=>'write/navigation/.*\n", "", source, flags=re.M)
+    if count != 3:
+        raise SystemExit("Navigation route drift")
+    write.write_text(source, encoding="utf-8")
+    replace_once(
+        write,
+        "if ($userId < 1 || ! function_exists('user_can') || ! user_can($userId, 'manage_options')) {",
+        "if (!in_array($scope, ['content.write','seo.write'], true) || !DirectoryEditorialPrincipal::eligible($userId)) {",
+    )
+    replace_once(write, "return function_exists('current_user_can') && current_user_can('manage_options');",
+                 "return get_current_user_id() === $userId && !current_user_can('manage_options');")
+    store = adapters / "RemoteConnectionStore.php"
+    replace_once(store, "if ('theme.package.write' === $scope) { continue; }",
+                 "if (!in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)) { continue; }")
+    replace_once(
+        store,
+        "if (null !== $requestedUserId && $requestedUserId > 0) {\n            return $requestedUserId;\n        }\n        return max(0, (int) ($previous['write_principal_user_id'] ?? 0));",
+        "if (null === $requestedUserId || !DirectoryEditorialPrincipal::eligible($requestedUserId)) { return 0; }\n"
+        "        return $requestedUserId;",
+    )
+    replace_once(adapters / "ScopePolicy.php", "'theme.package.write' !== $scope", "in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)") if False else None
+    replace_once(adapters / "ScopePolicy.php", "if ('' !== $scope && 'theme.package.write' !== $scope) {",
+                 "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)) {")
+    replace_once(adapters / "ScopePolicy.php", "if ('' !== $scope && 'theme.package.write' !== $scope && isset($allowed[$scope])) {",
+                 "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true) && isset($allowed[$scope])) {")
+    connection = adapters / "ConnectionPage.php"
+    replace_once(connection, "$principalUserId = (int) get_current_user_id();",
+                 "$principalUserId = absint($_POST['editorial_principal'] ?? 0);\n"
+                 "                if (array_intersect($scopes, ['content.write','seo.write']) && !DirectoryEditorialPrincipal::eligible($principalUserId)) {\n"
+                 "                    $scopes = array_values(array_diff($scopes, ['content.write','seo.write']));\n"
+                 "                    $error = __('Select a dedicated Emmake Site Editor account to grant editorial writes.', 'site-manager');\n"
+                 "                }")
+    replace_once(connection, "            <?php wp_nonce_field('site_manager_connection'); ?>",
+                 "            <?php wp_nonce_field('site_manager_connection'); ?>\n"
+                 "            <p><label for=\"sm-editorial-principal\"><?php echo esc_html__('Dedicated editorial user ID (create a user with the Emmake Site Editor role in Users first)', 'site-manager'); ?></label>\n"
+                 "            <input id=\"sm-editorial-principal\" type=\"number\" min=\"1\" name=\"editorial_principal\" value=\"<?php echo esc_attr((string) $store->writePrincipalUserId()); ?>\"></p>\n"
+                 "            <p><?php echo esc_html__('Remote writes cannot run as an administrator. Navigation and theme management are not available remotely in this edition.', 'site-manager'); ?></p>")
+    # Shared local diagnostics still show discovered capabilities, but the
+    # remote grant allowlist and route registration enforce the boundary.
+
     # Use a compact directory-specific README; preserve the full edition history.
     readme = root_manifest.parent / "scripts/wordpress-directory-readme.txt"
     (package / "readme.txt").write_text(readme.read_text(encoding="utf-8"), encoding="utf-8")
