@@ -40,13 +40,25 @@ $payload=['post_id'=>$id,'fields'=>['description'=>'Disposable reviewed SEO desc
 if (!$eligible) {
     // A provider can extend role capabilities. Never grant them implicitly.
     seoCheck($store->writePrincipalUserId()===0,'changed role cannot be bound');
-    seoCheck(seoCall('plan',$payload,$token)->get_status()===403,'SEO write refused for changed role');
+    // WordPress uses 401 for a denied permission_callback when the
+    // ambient request user is anonymous, and 403 for a logged-in user.
+    // Require the specific REST permission denial, not any failure.
+    $denied=seoCall('plan',$payload,$token);
+    $denial=$denied->get_data();
+    seoCheck(in_array($denied->get_status(),[401,403],true)
+        && ($denial['code']??'')==='rest_forbidden',
+        'SEO permission denied: HTTP '.$denied->get_status().' code '.($denial['code']??'unknown'));
     $contentToken=$store->issue(['site.read','content.write'],$editor->ID)['token'];
     $request=new WP_REST_Request('POST','/site-manager/v1/write/content/create/plan');
     $request->set_header('authorization','Bearer '.$contentToken);
     $request->set_header('content-type','application/json');
     $request->set_body(wp_json_encode(['post_type'=>'post','fields'=>['title'=>'Must not be created']]));
-    seoCheck(rest_do_request($request)->get_status()===403,'content write refused for changed role');
+    $denied=rest_do_request($request);
+    $denial=$denied->get_data();
+    seoCheck(in_array($denied->get_status(),[401,403],true)
+        && ($denial['code']??'')==='rest_forbidden',
+        'content permission denied: HTTP '.$denied->get_status().' code '.($denial['code']??'unknown'));
+    seoCheck(get_post($id)->post_title==='Disposable SEO acceptance','existing fixture unchanged');
     seoCheck(get_current_user_id()===0,'no principal escalation');
     wp_set_current_user($admin->ID);
     wp_delete_post($id,true);
