@@ -90,6 +90,22 @@ requireCheck(!$store->authorize($token, 'theme.package.write'), 'Legacy deployme
 requireCheck($store->authorize($token, 'site.read'), 'Ordinary scope no longer authorizable');
 requireCheck($scopePolicy::filter(['theme.package.write', 'site.read'], ['theme.package.write', 'site.read']) === ['site.read'], 'Deployment scope can still be granted');
 requireCheck($scopePolicy::grantable([['governable'=>true,'required_scopes'=>['theme.package.write','site.read']]]) === ['site.read'], 'Stale graph can still grant deployment');
+// Public AJAX error data must be limited to known machine codes and scopes.
+$errorPayload = new ReflectionMethod(\SiteManager\Adapters\WordPress\AcceptanceTransportGate::class, 'startErrorPayload');
+requireCheck(
+    $errorPayload->invoke(null, new RuntimeException('unexpected /private/path')) ===
+        ['code'=>'mcp_acceptance_start_failed','missing_scopes'=>[]],
+    'Internal error data escaped the AJAX boundary'
+);
+$expectedMissing = array_values(array_diff(
+    \SiteManager\Adapters\WordPress\RemoteAcceptanceService::requiredScopes(),
+    $store->grantedScopes()
+));
+requireCheck(
+    $errorPayload->invoke(null, new RuntimeException('mcp_acceptance_missing_scopes')) ===
+        ['code'=>'mcp_acceptance_missing_scopes','missing_scopes'=>$expectedMissing],
+    'Missing scope response is not derived from current trusted grants'
+);
 $options['site_manager_runtime_version'] = SITE_MANAGER_VERSION;
 \SiteManager\Adapters\WordPress\UpgradeGuard::ensure();
 requireCheck(($options['site_manager_runtime_version'] ?? '') === SITE_MANAGER_VERSION . ':directory', 'Profile switch not recognized');
