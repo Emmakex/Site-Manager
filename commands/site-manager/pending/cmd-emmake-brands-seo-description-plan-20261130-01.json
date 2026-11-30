@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-seo-description-plan-20261130-01",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 50089,
+    "fields": {
+      "description": "Conoce las marcas e iniciativas de Emmake Holding: ingeniería de software, inteligencia artificial, investigación científica, eventos y producción audiovisual."
+    },
+    "reason": "Align brand page search snippet with the approved six-initiative corporate content. Description only; preserve title, URL, content and navigation."
+  }
+}
