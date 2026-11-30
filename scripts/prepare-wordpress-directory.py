@@ -368,6 +368,37 @@ def main():
     )
     replace_once(write, "return function_exists('current_user_can') && current_user_can('manage_options');",
                  "return get_current_user_id() === $userId && !current_user_can('manage_options');")
+    # Restrict the impersonated editorial identity to this REST callback;
+    # do not leak it into subsequent requests in the same process.
+    replace_once(write, "final class RemoteWriteAccess\n{",
+                 "final class RemoteWriteAccess\n{\n    private static array $originalUsers = [];")
+    replace_once(write, "add_action('rest_api_init', [self::class, 'registerRest'], 30);",
+                 "add_action('rest_api_init', [self::class, 'registerRest'], 30);\n"
+                 "        add_filter('rest_request_after_callbacks', [self::class, 'restorePrincipal'], 1, 3);")
+    replace_once(
+        write,
+        "        if (function_exists('wp_set_current_user')) {\n            wp_set_current_user($userId);\n        }\n        return get_current_user_id() === $userId && !current_user_can('manage_options');",
+        "        $key = spl_object_id($request);\n"
+        "        self::$originalUsers[$key] ??= get_current_user_id();\n"
+        "        wp_set_current_user($userId);\n"
+        "        if (get_current_user_id() !== $userId || !DirectoryEditorialPrincipal::eligible($userId)) {\n"
+        "            self::restorePrincipal(null, null, $request);\n"
+        "            return false;\n"
+        "        }\n"
+        "        return true;",
+    )
+    replace_once(
+        write, "    public static function planContent(",
+        "    public static function restorePrincipal($response, $handler, $request) {\n"
+        "        $key = spl_object_id($request);\n"
+        "        if (isset(self::$originalUsers[$key])) {\n"
+        "            $original = self::$originalUsers[$key];\n"
+        "            unset(self::$originalUsers[$key]);\n"
+        "            wp_set_current_user($original);\n"
+        "        }\n"
+        "        return $response;\n"
+        "    }\n\n    public static function planContent(",
+    )
     store = adapters / "RemoteConnectionStore.php"
     replace_once(store, "if ('theme.package.write' === $scope) { continue; }",
                  "if (!in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)) { continue; }")
