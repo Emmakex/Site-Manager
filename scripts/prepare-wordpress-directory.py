@@ -170,6 +170,59 @@ def main():
         "    public function ajaxStatus(): void",
     )
 
+    # Admin page selection is presentation-only; rely on WordPress's resolved
+    # screen instead of reading the page query parameter.
+    for name in ("AcceptanceTransportGate.php", "RemoteAcceptanceEvidenceNotice.php"):
+        replace_once(
+            adapters / name,
+            "return 'admin.php' === (string) ($GLOBALS['pagenow'] ?? '')\n"
+            "            && 'site-manager-tests' === sanitize_key((string) ($_GET['page'] ?? ''));",
+            "$screen = get_current_screen();\n"
+            "        return $screen instanceof \\WP_Screen && $screen->id === 'site-manager_page_site-manager-tests';",
+        )
+    replace_once(
+        adapters / "ConnectionPage.php",
+        "array_map(static fn($value): string => is_string($value) ? sanitize_text_field($value) : '', wp_unslash($_POST['scopes']))",
+        "array_map(static fn($value): string => is_string($value) ? $value : '', map_deep(wp_unslash($_POST['scopes']), 'sanitize_text_field'))",
+    )
+
+    # The current connection format is an exact 64-character hexadecimal
+    # bearer. Never authenticate a transformed or malformed header.
+    replace_once(
+        adapters / "RemoteConnectionStore.php",
+        "if (1 !== preg_match('/^Bearer\\s+([^\\s]+)$/i', trim($authorization), $match)) {",
+        "if (1 !== preg_match('/\\ABearer +([a-f0-9]{64})\\z/i', $authorization, $match)) {",
+    )
+    replace_once(
+        adapters / "RemoteConnectionStore.php",
+        "$header = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');",
+        "// Validate the raw credential before any normalization; the digest must match exactly.\n"
+        "            $raw = wp_unslash($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');\n"
+        "            if (! is_string($raw) || self::bearerFromHeader($raw) === '') { return ''; }\n"
+        "            $header = sanitize_text_field($raw);\n"
+        "            if ($header !== $raw) { return ''; }",
+    )
+
+    # The unfinished recurring editorial pilot is not an advertised feature
+    # of 1.0.0. Keep it in the full engineering tree, not the directory ZIP.
+    remove_interval(
+        package / "site-manager.php",
+        "// The recurring pilot remains an acceptance-only capability",
+        "add_action('plugins_loaded', [\\SiteManager\\Adapters\\WordPress\\RecurringEditorialRemoteAcceptance::class, 'boot'], 20);",
+    )
+    replace_once(
+        package / "site-manager.php",
+        "add_action('plugins_loaded', [\\SiteManager\\Adapters\\WordPress\\RecurringEditorialRemoteAcceptance::class, 'boot'], 20);\n",
+        "",
+    )
+    for pilot in adapters.glob("RecurringEditorial*.php"):
+        pilot.unlink()
+    replace_once(
+        adapters / "AdminPresentation.php",
+        ",'site-manager-editorial'",
+        "",
+    )
+
     readme = package / "readme.txt"
     replace_once(
         readme,
@@ -204,7 +257,7 @@ def main():
         encoding="utf-8",
     )
 
-    forbidden = re.compile(r"\b(?:" + "|".join(EXCLUDED) + r")\b")
+    forbidden = re.compile(r"\b(?:" + "|".join(EXCLUDED) + r"|RecurringEditorial[A-Za-z]+)\b")
     for path in [package / "site-manager.php", *(package / "src").rglob("*.php")]:
         if forbidden.search(path.read_text(encoding="utf-8")):
             raise SystemExit(f"Reference to omitted package class remains: {path}")
