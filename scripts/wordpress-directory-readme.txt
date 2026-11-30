@@ -22,7 +22,7 @@ Local discovery and diagnostics work independently of an external assistant. An 
 * Preview and explicitly confirm changes, verify WordPress state and roll back supported operations.
 * Grant only supported connection scopes and revoke or rotate the connection at any time.
 
-Compatibility depends on the active theme, plugins, and verified provider contracts. Unknown integrations remain unavailable for writes. Media uploads may be publicly accessible even for drafts and do not have automatic deletion rollback.
+Compatibility depends on the active theme, plugins, and verified provider contracts. Unknown integrations remain unavailable for writes. If another plugin extends the dedicated editorial role's capabilities, remote editorial writes are refused rather than silently granting the added privileges. In particular, All in One SEO installations that alter this role are not supported for remote writes; local discovery remains available. Media uploads may be publicly accessible even for drafts and do not have automatic deletion rollback.
 
 This edition does not install or update executable code, manage users, change administrative settings, or expose remote navigation, theme management or remote acceptance fixture routes. The experimental recurring editorial pilot is not included. Setup checks run locally in the authenticated WordPress dashboard. Plugin updates are distributed through WordPress.org.
 
