@@ -77,6 +77,24 @@ foreach (['/discovery', '/capabilities', '/content/targets', '/media/images',
     requireCheck(isset($routes['site-manager/v1' . $route]), "Supported route missing: $route");
 }
 
+foreach (array_keys($classmap) as $class) {
+    requireCheck(!str_starts_with($class, $prefix . 'RecurringEditorial'), 'Unreleased editorial pilot autoload entry present');
+}
+requireCheck(glob($package . '/src/Adapters/WordPress/RecurringEditorial*.php') === [], 'Unreleased editorial pilot files present');
+foreach ($hooks['plugins_loaded'] ?? [] as $callbacks) {
+    foreach ($callbacks as $callback) {
+        if (is_array($callback) && is_string($callback[0])) {
+            requireCheck(!str_contains($callback[0], 'RecurringEditorial'), 'Unreleased pilot hook registered');
+        }
+    }
+}
+$validToken = str_repeat('a', 64);
+$storeClass = \SiteManager\Adapters\WordPress\RemoteConnectionStore::class;
+requireCheck($storeClass::bearerFromHeader('Bearer ' . $validToken) === $validToken, 'Valid token rejected');
+foreach (['Bearer ' . $validToken . "\n", 'Bearer <b>' . $validToken . '</b>',
+    'Bearer ' . substr($validToken, 1), 'Bearer ' . $validToken . ' ', 'Bearer ' . str_repeat('g', 64)] as $invalidHeader) {
+    requireCheck($storeClass::bearerFromHeader($invalidHeader) === '', 'Malformed token accepted');
+}
 $store = new \SiteManager\Adapters\WordPress\RemoteConnectionStore();
 $scopePolicy = \SiteManager\Adapters\WordPress\ScopePolicy::class;
 $token = str_repeat('a', 64);
