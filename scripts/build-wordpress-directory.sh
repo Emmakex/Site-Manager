@@ -12,6 +12,10 @@ VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-
 # Reuse the canonical full build for localization and release metadata.
 # Its local artifact is never uploaded as the directory candidate.
 bash scripts/build-wordpress-release.sh
+bash scripts/verify-wordpress-release.sh "$ROOT/dist/site-manager-$VERSION.zip"
+# Independent commercial identity and governed package capabilities must remain present.
+unzip -Z1 "$ROOT/dist/site-manager-$VERSION.zip" | grep -Fx 'site-manager/src/Adapters/WordPress/RemoteThemePackageAccess.php'
+unzip -Z1 "$ROOT/dist/site-manager-$VERSION.zip" | grep -Fx 'site-manager/src/Adapters/WordPress/PluginPackageInstallEngine.php'
 rm -rf "$BUILD"
 mkdir -p "$BUILD" "$DIST"
 DIRECTORY_VERSION="1.0.1"
@@ -34,6 +38,7 @@ trap 'rm -rf "$TMP"' EXIT
 unzip -q "$ZIP" -d "$TMP"
 while IFS= read -r -d '' file; do php -l "$file" >/dev/null; done < <(find "$TMP/emmake-site-manager" -type f -name '*.php' -print0)
 php scripts/verify-wordpress-directory.php "$TMP/emmake-site-manager"
+node --check "$TMP/emmake-site-manager/src/Adapters/WordPress/sm-local-checks.js"
 cmp "$ROOT/LICENSE" "$TMP/emmake-site-manager/src/LICENSE.txt"
 test ! -d "$TMP/emmake-site-manager/languages"
 (cd "$DIST" && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
