@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-fliparas-image-apply-20261130-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-fliparas-marca.webp",
+      "mime": "image/webp",
+      "sha256": "b14b72d9002e8d7080da701180aa336b445a9d341ca8e177bdd09b513bf3d27d",
+      "bytes": 188644,
+      "width": 1200,
+      "height": 675
+    },
+    "source": {
+      "provider": "google_drive"
+    },
+    "plan_id": "sm-plan-d0c19bef0ffdbf62716f686c",
+    "plan_command_id": "cmd-emmake-brands-fliparas-image-replan-20261130-02",
+    "confirmed": true
+  }
+}
