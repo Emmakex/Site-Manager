@@ -17,10 +17,11 @@ function directoryCheck(bool $ok, string $message): void
     }
 }
 directoryCheck(wp_get_environment_type() === 'staging' && (string) get_option('blog_public') === '0', 'disposable nonindexable staging required');
-directoryCheck(plugin_basename(SITE_MANAGER_PLUGIN_FILE) === 'site-manager-governance/site-manager-governance.php', 'WordPress directory plugin identity');
+directoryCheck(plugin_basename(SITE_MANAGER_PLUGIN_FILE) === 'emmake-site-manager/emmake-site-manager.php', 'WordPress directory plugin identity');
 $header = get_file_data(SITE_MANAGER_PLUGIN_FILE, ['name'=>'Plugin Name','domain'=>'Text Domain']);
-directoryCheck($header['name'] === 'Site Manager Governance' && $header['domain'] === 'site-manager-governance', 'public plugin headers match slug');
-directoryCheck(is_readable(dirname(SITE_MANAGER_PLUGIN_FILE) . '/languages/site-manager-governance-es_ES.mo'), 'renamed bundled Spanish translation exists');
+directoryCheck($header['name'] === 'Emmake Site Manager' && $header['domain'] === 'emmake-site-manager', 'public plugin headers match slug');
+directoryCheck(!is_dir(dirname(SITE_MANAGER_PLUGIN_FILE) . '/languages'), 'directory uses standard WordPress translation delivery');
+directoryCheck(SITE_MANAGER_VERSION === '1.0.1', 'directory review version');
 $admin = get_user_by('login', 'testadmin');
 directoryCheck($admin instanceof WP_User, 'disposable administrator exists');
 wp_set_current_user($admin->ID);
