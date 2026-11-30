@@ -1,0 +1,49 @@
+{
+  "action": "seo.update",
+  "command_id": "cmd-emmake-corporate-blog-seo-plan-20261130-01",
+  "command_sha256": "6c0c91b058b10c12d77442aa6ec5231e7993bccaad18d71cc3e82ec0dfd01c22",
+  "data": {
+    "plan": {
+      "capability_id": "seo.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-30T16:49:13+00:00",
+      "expires_at": "2026-11-30T17:04:13+00:00",
+      "fields": [
+        "description"
+      ],
+      "operation": "seo.update",
+      "plan_id": "sm-plan-1a0fa77dcfb6e956d383cd89",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-01T16:49:13+00:00",
+      "status": "planned",
+      "target": {
+        "post_id": 50093,
+        "post_type": "page"
+      }
+    },
+    "preview": {
+      "derived_output_count": 7,
+      "original_storage_fields": [
+        "ID",
+        "post_type",
+        "post_title",
+        "post_excerpt"
+      ],
+      "semantic_fields": [
+        "description"
+      ],
+      "storage_fields": [
+        "post_excerpt"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "seo.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
