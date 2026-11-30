@@ -8,6 +8,8 @@ use SiteManager\Adapters\WordPress\RemoteConnectionStore;
 use SiteManager\Adapters\WordPress\WordPressAdapter;
 use SiteManager\Adapters\WordPress\Plugin;
 use SiteManager\Adapters\WordPress\UpgradeGuard;
+use SiteManager\Adapters\WordPress\DirectoryEditorialPrincipal;
+use SiteManager\Adapters\WordPress\RemoteWriteAccess;
 
 function directoryCheck(bool $ok, string $message): void
 {
@@ -37,14 +39,36 @@ foreach (['RemoteThemePackageAccess', 'ThemePackageInstallEngine', 'PluginPackag
 $routes = rest_get_server()->get_routes();
 foreach (array_keys($routes) as $route) {
     if (str_starts_with($route, '/site-manager/v1/')) {
-        directoryCheck(!str_contains($route, '/theme/package') && !str_contains($route, '/plugin/package'), 'external package route absent');
+        foreach (['/theme/package','/plugin/package','/write/navigation/','/write/theme/','/acceptance/remote/'] as $blocked) {
+            directoryCheck(!str_contains($route, $blocked), 'blocked remote route absent: ' . $blocked);
+        }
     }
 }
-foreach (['/discovery', '/capabilities', '/write/content/create/plan', '/write/navigation/plan', '/write/seo/plan', '/write/theme/plan'] as $route) {
+foreach (['/discovery', '/capabilities', '/write/content/create/plan', '/write/seo/plan'] as $route) {
     directoryCheck(isset($routes['/site-manager/v1' . $route]), 'ordinary route present: ' . $route);
 }
 $store = new RemoteConnectionStore();
-$issued = $store->issue(['site.read', 'content.write'], $admin->ID);
+DirectoryEditorialPrincipal::ensureRole();
+$editor = wp_insert_user(['user_login'=>'sm-directory-editor','user_pass'=>wp_generate_password(32),'user_email'=>'directory-editor@example.invalid','role'=>DirectoryEditorialPrincipal::ROLE]);
+directoryCheck(is_int($editor) && DirectoryEditorialPrincipal::eligible($editor), 'dedicated non-admin account eligible');
+directoryCheck(!DirectoryEditorialPrincipal::eligible($admin->ID), 'administrator forbidden');
+$issued = $store->issue(['site.read','content.write'], $admin->ID);
+directoryCheck($store->writePrincipalUserId() === 0, 'administrator not bound');
+$request = new WP_REST_Request('POST','/site-manager/v1/write/content/create/plan');
+$request->set_header('authorization','Bearer '.$issued['token']);
+directoryCheck(!RemoteWriteAccess::authorizeWriteRequest($request,'content.write'), 'administrator token cannot write');
+$issued = $store->issue(['site.read','content.write','seo.write','navigation.write','theme.write'], $editor);
+$request->set_header('authorization','Bearer '.$issued['token']);
+directoryCheck($store->writePrincipalUserId() === $editor, 'editor bound');
+directoryCheck(!in_array('navigation.write',$store->grantedScopes(),true) && !in_array('theme.write',$store->grantedScopes(),true), 'administrative scopes not grantable');
+directoryCheck(RemoteWriteAccess::authorizeWriteRequest($request,'content.write'), 'dedicated editorial token can write');
+directoryCheck(get_current_user_id() === $editor && !current_user_can('manage_options') && !current_user_can('edit_theme_options') && !current_user_can('unfiltered_html'), 'effective user is not administrator');
+$editorUser = get_userdata($editor);
+$editorUser->add_cap('manage_options');
+directoryCheck(!RemoteWriteAccess::authorizeWriteRequest($request,'content.write'), 'privilege change refuses further writes');
+$editorUser->remove_cap('manage_options');
+wp_set_current_user($admin->ID);
+
 $token = $issued['token'];
 $legacy = get_option(RemoteConnectionStore::OPTION);
 $legacy['scopes'][] = 'theme.package.write';
