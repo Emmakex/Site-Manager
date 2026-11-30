@@ -8,7 +8,7 @@ $package = realpath($argv[1] ?? '');
 if ($package === false || basename($package) !== 'site-manager' || basename(dirname($package)) !== 'directory-candidate') {
     throw new RuntimeException('Expected extracted directory candidate');
 }
-$slug = 'site-manager-governance';
+$slug = 'emmake-site-manager';
 $functions = array_fill_keys([
     '__', '_e', '_x', '_ex', '_n', '_nx', '_n_noop', '_nx_noop',
     'esc_html__', 'esc_html_e', 'esc_html_x',
@@ -52,8 +52,10 @@ foreach ($paths as $path) {
     }
     if ($path === $package . '/site-manager.php') {
         foreach ([
-            ' * Plugin Name: Site Manager' => ' * Plugin Name: Site Manager Governance',
+            ' * Plugin Name: Site Manager' => ' * Plugin Name: Emmake Site Manager',
             ' * Text Domain: site-manager' => ' * Text Domain: ' . $slug,
+            ' * Version: 1.0.0' => ' * Version: 1.0.1',
+            "define('SITE_MANAGER_VERSION', '1.0.0');" => "define('SITE_MANAGER_VERSION', '1.0.1');",
         ] as $old => $new) {
             if (substr_count($out, $old) !== 1) {
                 throw new RuntimeException('Directory header drift');
@@ -75,10 +77,12 @@ $site_manager_full_active = in_array($site_manager_full_file, (array) get_option
         && isset(((array) get_site_option('active_sitewide_plugins', []))[$site_manager_full_file]));
 if ($site_manager_full_active || defined('SITE_MANAGER_PLUGIN_FILE')) {
     register_activation_hook(__FILE__, static function (): void {
-        wp_die(esc_html__('Deactivate the other Site Manager edition before activating this one.', 'site-manager-governance'));
+        wp_die(esc_html__('Deactivate the other Site Manager edition before activating this one.', 'emmake-site-manager'));
     });
     add_action('admin_notices', static function (): void {
-        echo '<div class="notice notice-error"><p>' . esc_html__('Deactivate the other Site Manager edition before using this one.', 'site-manager-governance') . '</p></div>';
+        $screen = get_current_screen();
+        if (!$screen || $screen->id !== 'plugins' || !current_user_can('activate_plugins')) { return; }
+        echo '<div class="notice notice-error"><p>' . esc_html__('Deactivate the other Site Manager edition before using this one.', 'emmake-site-manager') . '</p></div>';
     });
     return;
 }
@@ -93,11 +97,8 @@ PHP;
 if ($count < 1) {
     throw new RuntimeException('No translation domain substitutions');
 }
-foreach (glob($package . '/languages/site-manager-*') as $file) {
-    $name = basename($file);
-    if (!rename($file, dirname($file) . '/' . $slug . substr($name, strlen('site-manager')))) {
-        throw new RuntimeException('Cannot rename catalog');
-    }
+if (is_dir($package . '/languages')) {
+    throw new RuntimeException('Unexpected bundled translations in directory package');
 }
 if (!rename($package . '/site-manager.php', $package . '/' . $slug . '.php')
     || !rename($package, dirname($package) . '/' . $slug)) {
