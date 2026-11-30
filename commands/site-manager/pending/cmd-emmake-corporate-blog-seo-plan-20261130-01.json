@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-corporate-blog-seo-plan-20261130-01",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 50093,
+    "fields": {
+      "description": "Descubre las novedades de Emmake, nuestras marcas y artículos sobre estrategia empresarial, innovación y tecnología. Explora nuestro archivo editorial."
+    },
+    "reason": "Plan only: distinguish the complete corporate editorial archive from the thematic digital hub; preserve title, slug, post_content and publication status. Native excerpt may also affect visible excerpts. Explicit approval before apply."
+  }
+}
