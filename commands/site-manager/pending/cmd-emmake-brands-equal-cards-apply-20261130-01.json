@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-brands-equal-cards-apply-20261130-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-ba4bc8cbb1608b5b47db0f82",
+    "confirmed": true
+  }
+}
