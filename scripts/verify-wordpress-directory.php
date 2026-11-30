@@ -4,11 +4,11 @@ declare(strict_types=1);
 // Runs against a fresh extraction of the directory ZIP, not the source tree.
 // Minimal hook/option fixtures verify registration and legacy-scope refusal;
 // a separate disposable native WordPress acceptance is still required.
-if ($argc !== 2 || !is_file($argv[1] . '/site-manager-governance.php')) {
+if ($argc !== 2 || !is_file($argv[1] . '/emmake-site-manager.php')) {
     throw new RuntimeException('Expected extracted directory plugin');
 }
 $package = $argv[1];
-if (basename($package) !== 'site-manager-governance' || !str_contains(file_get_contents($package . '/site-manager-governance.php'), 'Text Domain: site-manager-governance')) {
+if (basename($package) !== 'emmake-site-manager' || !str_contains(file_get_contents($package . '/emmake-site-manager.php'), 'Text Domain: emmake-site-manager')) {
     throw new RuntimeException('Directory identity mismatch');
 }
 define('ABSPATH', $package . '/');
@@ -20,6 +20,8 @@ function add_action($name, $callback, $priority = 10, $args = 1): void {
     $GLOBALS['hooks'][$name][$priority][] = $callback;
 }
 function register_activation_hook($file, $callback): void {}
+function add_filter($name, $callback, $priority = 10, $args = 1): void {}
+function plugin_dir_path($file): string { return dirname($file) . '/'; }
 function register_rest_route($namespace, $route, $args, $override = false): void {
     $GLOBALS['routes'][$namespace . $route] = $args;
 }
@@ -40,14 +42,14 @@ function requireCheck(bool $condition, string $message): void {
     }
 }
 
-require $package . '/site-manager-governance.php';
+require $package . '/emmake-site-manager.php';
 $prefix = 'SiteManager\\Adapters\\WordPress\\';
 $excluded = [
     'PluginPackageArchiveGuard', 'PluginPackageInstallEngine',
     'PluginPackageRecoveryStore', 'RemoteThemePackageAccess',
     'ThemePackageArchiveGuard', 'ThemePackageBackupStore',
     'ThemePackageInstallEngine', 'ThemePackageStagingStore',
-    'ThemePackageTreeFingerprint',
+    'ThemePackageTreeFingerprint', 'RemoteThemeWriteAccess', 'RemoteThemeBootstrapAccess', 'RemoteAcceptanceAccess',
 ];
 $classmap = require $package . '/vendor/composer/autoload_classmap.php';
 foreach ($excluded as $name) {
@@ -62,7 +64,7 @@ foreach ($hooks['plugins_loaded'] ?? [] as $callbacks) {
         }
     }
 }
-foreach (['RemoteAccess', 'RemoteWriteAccess', 'RemoteThemeWriteAccess', 'RemoteThemeBootstrapAccess'] as $name) {
+foreach (['RemoteAccess', 'RemoteWriteAccess'] as $name) {
     ($prefix . $name)::boot();
 }
 foreach ($hooks['rest_api_init'] ?? [] as $callbacks) {
@@ -73,10 +75,12 @@ foreach ($hooks['rest_api_init'] ?? [] as $callbacks) {
 foreach (array_keys($routes) as $route) {
     requireCheck(!str_contains($route, '/theme/package'), "Package route present: $route");
     requireCheck(!str_contains($route, '/plugin/package'), "Package route present: $route");
+    foreach (['/write/navigation/', '/write/theme/', '/acceptance/remote/'] as $blocked) {
+        requireCheck(!str_contains($route, $blocked), "Administrative route present: $route");
+    }
 }
 foreach (['/discovery', '/capabilities', '/content/targets', '/media/images',
-    '/write/content/create/plan', '/write/navigation/plan', '/write/seo/plan',
-    '/write/theme/plan'] as $route) {
+    '/write/content/create/plan', '/write/seo/plan'] as $route) {
     requireCheck(isset($routes['site-manager/v1' . $route]), "Supported route missing: $route");
 }
 
@@ -103,11 +107,13 @@ $scopePolicy = \SiteManager\Adapters\WordPress\ScopePolicy::class;
 $token = str_repeat('a', 64);
 $options[$store::OPTION] = [
     'enabled'=>true, 'token_hash'=>hash('sha256', $token),
-    'scopes'=>['site.read','content.write','theme.package.write'],
+    'scopes'=>['site.read','content.write','theme.package.write','navigation.write','theme.write'],
     'write_principal_user_id'=>1,
 ];
 requireCheck($store->grantedScopes() === ['content.write','site.read'], 'Legacy deployment scope still advertised');
 requireCheck(!$store->authorize($token, 'theme.package.write'), 'Legacy deployment scope still authorizable');
+requireCheck(!$store->authorize($token, 'navigation.write'), 'Legacy navigation scope still authorizable');
+requireCheck(!$store->authorize($token, 'theme.write'), 'Legacy theme scope still authorizable');
 requireCheck($store->authorize($token, 'site.read'), 'Ordinary scope no longer authorizable');
 requireCheck($scopePolicy::filter(['theme.package.write', 'site.read'], ['theme.package.write', 'site.read']) === ['site.read'], 'Deployment scope can still be granted');
 requireCheck($scopePolicy::grantable([['governable'=>true,'required_scopes'=>['theme.package.write','site.read']]]) === ['site.read'], 'Stale graph can still grant deployment');
