@@ -100,6 +100,76 @@ def main():
         "        $stored = (string) get_option(self::VERSION_OPTION, '');",
     )
 
+    # WordPress runtime APIs replace portable PHP fallbacks in this profile.
+    for name in (
+        "AioseoSeoGovernanceService.php",
+        "RankMathSeoGovernanceService.php",
+        "YoastSeoGovernanceService.php",
+    ):
+        replace_once(
+            adapters / name,
+            "function_exists('sanitize_text_field') ? (string) sanitize_text_field($value) : trim(strip_tags($value))",
+            "(string) sanitize_text_field($value)",
+        )
+    replace_once(
+        adapters / "ContentTargetInventory.php",
+        "function_exists('wp_strip_all_tags') ? wp_strip_all_tags($title, true) : strip_tags($title)",
+        "wp_strip_all_tags($title, true)",
+    )
+    replace_once(adapters / "ThemeModelBootstrap.php", "strip_tags($value)", "wp_strip_all_tags($value)")
+    replace_once(adapters / "ThemeModelBootstrap.php", "parse_url($url)", "wp_parse_url($url)")
+    replace_once(adapters / "ThemeModelBootstrap.php", "parse_url($siteUrl)", "wp_parse_url($siteUrl)")
+    replace_once(
+        adapters / "ThemeTextGovernance.php",
+        "strip_tags($value) !== $value",
+        "wp_strip_all_tags(trim($value)) !== trim($value)",
+    )
+    replace_once(adapters / "DiscoveryService.php", "'suppress_filters'=>true,", "'suppress_filters'=>false,")
+    replace_once(
+        adapters / "RemoteThemeWriteAccess.php",
+        "if (! defined('ABSPATH') && PHP_SAPI !== 'cli') {",
+        "if ( ! defined( 'ABSPATH' ) ) {",
+    )
+
+    # Keep exception messages constant; scope details come from the trusted
+    # fixed scope list and the current connection rather than exception text.
+    replace_once(
+        adapters / "RemoteAcceptanceService.php",
+        "throw new RuntimeException('mcp_acceptance_missing_scopes:' . implode(',', $missing));",
+        "throw new RuntimeException('mcp_acceptance_missing_scopes');",
+    )
+    remove_interval(
+        adapters / "AcceptanceTransportGate.php",
+        "            $message = $e->getMessage();",
+        "        } catch (Throwable) {",
+    )
+    replace_once(
+        adapters / "AcceptanceTransportGate.php",
+        "        } catch (RuntimeException $e) {\n        } catch (Throwable) {",
+        "        } catch (RuntimeException $e) {\n"
+        "            wp_send_json_error(self::startErrorPayload($e), 409);\n"
+        "        } catch (Throwable) {",
+    )
+    replace_once(
+        adapters / "AcceptanceTransportGate.php",
+        "    public function ajaxStatus(): void",
+        "    private static function startErrorPayload(RuntimeException $error): array\n"
+        "    {\n"
+        "        $code = match ($error->getMessage()) {\n"
+        "            'mcp_acceptance_missing_scopes' => 'mcp_acceptance_missing_scopes',\n"
+        "            'mcp_not_connected' => 'mcp_not_connected',\n"
+        "            'mcp_acceptance_profile_already_active' => 'mcp_acceptance_profile_already_active',\n"
+        "            'mcp_isolated_acceptance_already_active' => 'mcp_isolated_acceptance_already_active',\n"
+        "            default => 'mcp_acceptance_start_failed',\n"
+        "        };\n"
+        "        $missing = $code === 'mcp_acceptance_missing_scopes'\n"
+        "            ? array_values(array_diff(RemoteAcceptanceService::requiredScopes(), (new RemoteConnectionStore())->grantedScopes()))\n"
+        "            : [];\n"
+        "        return ['code'=>$code, 'missing_scopes'=>$missing];\n"
+        "    }\n\n"
+        "    public function ajaxStatus(): void",
+    )
+
     readme = package / "readme.txt"
     replace_once(
         readme,
