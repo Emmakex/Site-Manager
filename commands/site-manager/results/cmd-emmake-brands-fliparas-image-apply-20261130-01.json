@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-fliparas-image-apply-20261130-01",
+  "command_sha256": "b029d7688c4ae449b60a9e38b9023fe153927feb7a55134d1881a012920d6432",
+  "data": {
+    "attachment_id": 54457,
+    "height": 675,
+    "mime": "image/webp",
+    "parent_id": 54450,
+    "plan_id": "sm-plan-d0c19bef0ffdbf62716f686c",
+    "rollback_available": false,
+    "source_sha256": "b14b72d9002e8d7080da701180aa336b445a9d341ca8e177bdd09b513bf3d27d",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 218958,
+    "stored_sha256": "5429890f39589053822a6f235c52c38d36bef32c7bda890437bd548ae2a125e4",
+    "verified": true,
+    "width": 1200
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
