@@ -4,10 +4,13 @@ declare(strict_types=1);
 // Runs against a fresh extraction of the directory ZIP, not the source tree.
 // Minimal hook/option fixtures verify registration and legacy-scope refusal;
 // a separate disposable native WordPress acceptance is still required.
-if ($argc !== 2 || !is_file($argv[1] . '/site-manager.php')) {
+if ($argc !== 2 || !is_file($argv[1] . '/site-manager-governance.php')) {
     throw new RuntimeException('Expected extracted directory plugin');
 }
 $package = $argv[1];
+if (basename($package) !== 'site-manager-governance' || !str_contains(file_get_contents($package . '/site-manager-governance.php'), 'Text Domain: site-manager-governance')) {
+    throw new RuntimeException('Directory identity mismatch');
+}
 define('ABSPATH', $package . '/');
 $hooks = [];
 $routes = [];
@@ -37,7 +40,7 @@ function requireCheck(bool $condition, string $message): void {
     }
 }
 
-require $package . '/site-manager.php';
+require $package . '/site-manager-governance.php';
 $prefix = 'SiteManager\\Adapters\\WordPress\\';
 $excluded = [
     'PluginPackageArchiveGuard', 'PluginPackageInstallEngine',
