@@ -20,6 +20,7 @@ function add_action($name, $callback, $priority = 10, $args = 1): void {
     $GLOBALS['hooks'][$name][$priority][] = $callback;
 }
 function register_activation_hook($file, $callback): void {}
+function plugin_dir_path($file): string { return dirname($file) . '/'; }
 function register_rest_route($namespace, $route, $args, $override = false): void {
     $GLOBALS['routes'][$namespace . $route] = $args;
 }
@@ -47,7 +48,7 @@ $excluded = [
     'PluginPackageRecoveryStore', 'RemoteThemePackageAccess',
     'ThemePackageArchiveGuard', 'ThemePackageBackupStore',
     'ThemePackageInstallEngine', 'ThemePackageStagingStore',
-    'ThemePackageTreeFingerprint',
+    'ThemePackageTreeFingerprint', 'RemoteThemeWriteAccess', 'RemoteThemeBootstrapAccess', 'RemoteAcceptanceAccess',
 ];
 $classmap = require $package . '/vendor/composer/autoload_classmap.php';
 foreach ($excluded as $name) {
@@ -62,7 +63,7 @@ foreach ($hooks['plugins_loaded'] ?? [] as $callbacks) {
         }
     }
 }
-foreach (['RemoteAccess', 'RemoteWriteAccess', 'RemoteThemeWriteAccess', 'RemoteThemeBootstrapAccess'] as $name) {
+foreach (['RemoteAccess', 'RemoteWriteAccess'] as $name) {
     ($prefix . $name)::boot();
 }
 foreach ($hooks['rest_api_init'] ?? [] as $callbacks) {
@@ -73,10 +74,12 @@ foreach ($hooks['rest_api_init'] ?? [] as $callbacks) {
 foreach (array_keys($routes) as $route) {
     requireCheck(!str_contains($route, '/theme/package'), "Package route present: $route");
     requireCheck(!str_contains($route, '/plugin/package'), "Package route present: $route");
+    foreach (['/write/navigation/', '/write/theme/', '/acceptance/remote/'] as $blocked) {
+        requireCheck(!str_contains($route, $blocked), "Administrative route present: $route");
+    }
 }
 foreach (['/discovery', '/capabilities', '/content/targets', '/media/images',
-    '/write/content/create/plan', '/write/navigation/plan', '/write/seo/plan',
-    '/write/theme/plan'] as $route) {
+    '/write/content/create/plan', '/write/seo/plan'] as $route) {
     requireCheck(isset($routes['site-manager/v1' . $route]), "Supported route missing: $route");
 }
 
@@ -103,11 +106,13 @@ $scopePolicy = \SiteManager\Adapters\WordPress\ScopePolicy::class;
 $token = str_repeat('a', 64);
 $options[$store::OPTION] = [
     'enabled'=>true, 'token_hash'=>hash('sha256', $token),
-    'scopes'=>['site.read','content.write','theme.package.write'],
+    'scopes'=>['site.read','content.write','theme.package.write','navigation.write','theme.write'],
     'write_principal_user_id'=>1,
 ];
 requireCheck($store->grantedScopes() === ['content.write','site.read'], 'Legacy deployment scope still advertised');
 requireCheck(!$store->authorize($token, 'theme.package.write'), 'Legacy deployment scope still authorizable');
+requireCheck(!$store->authorize($token, 'navigation.write'), 'Legacy navigation scope still authorizable');
+requireCheck(!$store->authorize($token, 'theme.write'), 'Legacy theme scope still authorizable');
 requireCheck($store->authorize($token, 'site.read'), 'Ordinary scope no longer authorizable');
 requireCheck($scopePolicy::filter(['theme.package.write', 'site.read'], ['theme.package.write', 'site.read']) === ['site.read'], 'Deployment scope can still be granted');
 requireCheck($scopePolicy::grantable([['governable'=>true,'required_scopes'=>['theme.package.write','site.read']]]) === ['site.read'], 'Stale graph can still grant deployment');
