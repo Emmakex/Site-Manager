@@ -223,30 +223,9 @@ def main():
         "",
     )
 
-    readme = package / "readme.txt"
-    replace_once(
-        readme,
-        "Site Manager supports reviewed, explicitly authorized changes.",
-        "This WordPress.org edition does not install or update external executable code. "
-        "Plugin updates are delivered through WordPress.org.\n\n"
-        "Site Manager supports reviewed, explicitly authorized changes.",
-    )
-    replace_once(
-        readme,
-        "1. Upload the official Site Manager ZIP in Plugins > Add New > Upload Plugin and activate it.",
-        "1. Install Site Manager from the WordPress Plugin Directory and activate it.",
-    )
-    replace_once(
-        readme,
-        "Build instructions: see \x60scripts/build-wordpress-release.sh\x60 in the source repository.",
-        "Build instructions: see \x60scripts/build-wordpress-directory.sh\x60 in the source repository.",
-    )
-    remove_interval(
-        readme,
-        "* Includes internal staging-only native self-update,",
-        "\n= 0.12.3 =",
-    )
-    remove_interval(readme, "= 0.12.0 =\n", "= 0.11.13 =\n")
+    # Use a compact directory-specific README; preserve the full edition history.
+    readme = root_manifest.parent / "scripts/wordpress-directory-readme.txt"
+    (package / "readme.txt").write_text(readme.read_text(encoding="utf-8"), encoding="utf-8")
 
     # Retain the actual production dependency and autoload manifest without
     # development scripts that refer to files outside the directory ZIP.
