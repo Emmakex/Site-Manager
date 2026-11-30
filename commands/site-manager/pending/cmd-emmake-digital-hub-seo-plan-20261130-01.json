@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-digital-hub-seo-plan-20261130-01",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 50344,
+    "fields": {
+      "description": "Explora guías de transformación digital empresarial sobre inteligencia artificial, automatización, software, marketing, SEO, GEO y gobernanza tecnológica."
+    },
+    "reason": "Plan only: distinguish the thematic digital hub from corporate blog; preserve title, slug, post_content and publication status. Native excerpt may also affect visible excerpts. Explicit approval before apply."
+  }
+}
