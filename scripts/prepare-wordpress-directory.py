@@ -272,6 +272,73 @@ def main():
         "    private static function authorizeMcp(",
     )
 
+    # Move the existing acceptance scripts to enqueued static assets, with
+    # per-screen localized configuration rather than PHP inside JavaScript.
+    for name, handle, config, hook in (
+        ("AcceptanceCenterPage.php", "sm-local-checks", "smLocalChecksConfig", "local"),
+        ("AcceptanceTransportGate.php", "sm-remote-checks", "smRemoteChecksConfig", "remote"),
+    ):
+        page = adapters / name
+        source = page.read_text(encoding="utf-8")
+        match = re.search(r"        <script>\n([\s\S]*?)        </script>\n", source)
+        if not match:
+            raise SystemExit(f"Acceptance script drift: {name}")
+        values = []
+        def substitute(m):
+            expr = m.group(1).strip()
+            key = f"v{len(values)}"
+            if expr.startswith("wp_json_encode(") and expr.endswith(")"):
+                values.append((key, expr[len("wp_json_encode("):-1]))
+                return f"config.{key}"
+            if expr.startswith("esc_js(") and expr.endswith(")"):
+                values.append((key, expr[len("esc_js("):-1]))
+                return "${escapeHtml(config." + key + ")}"
+            if expr.startswith("(int) "):
+                values.append((key, expr))
+                return f"Number(config.{key})"
+            raise SystemExit(f"Unrecognized acceptance JS config expression: {expr}")
+        script = re.sub(r"<\?php echo (.*?); \?>", substitute, match.group(1))
+        if "<?php" in script or not values:
+            raise SystemExit(f"Unprocessed acceptance JS: {name}")
+        script = script.replace("(() => {", f"(() => {{\n          const config = window.{config};\n          if (!config) return;", 1)
+        (adapters / (handle + ".js")).write_text(script, encoding="utf-8")
+        source = source[:match.start()] + source[match.end():]
+        style = re.search(r"        <style>\n([\s\S]*?)        </style>\n", source)
+        if style:
+            with (adapters / "admin.css").open("a", encoding="utf-8") as css:
+                css.write("\n" + style.group(1))
+            source = source[:style.start()] + source[style.end():]
+        enqueue = (
+            f"        wp_enqueue_script('{handle}', plugins_url('src/Adapters/WordPress/{handle}.js', SITE_MANAGER_PLUGIN_FILE), "
+            "[], SITE_MANAGER_VERSION, true);\n"
+            f"        wp_localize_script('{handle}', '{config}', [\n"
+            + "".join(f"            '{key}'=>{expr},\n" for key, expr in values)
+            + "        ]);\n"
+        )
+        page.write_text(source, encoding="utf-8")
+        if hook == "local":
+            replace_once(
+                page,
+                "        add_action('admin_menu', [$page, 'registerMenu'], 25);",
+                "        add_action('admin_menu', [$page, 'registerMenu'], 25);\n"
+                "        add_action('admin_enqueue_scripts', [$page, 'enqueueChecks']);",
+            )
+            replace_once(
+                page, "    public function render(): void",
+                "    public function enqueueChecks(string $hook): void\n"
+                "    {\n"
+                "        if ($hook !== 'site-manager_page_site-manager-tests' || !current_user_can('manage_options')) { return; }\n"
+                "        $nonce = wp_create_nonce(self::NONCE_ACTION);\n"
+                + enqueue + "    }\n\n    public function render(): void",
+            )
+            replace_once(page, "        $history = $service->history();\n        $nonce = wp_create_nonce(self::NONCE_ACTION);", "        $history = $service->history();")
+        else:
+            replace_once(page, "add_action('admin_footer', [$gate, 'renderGateScript'], 99);", "add_action('admin_enqueue_scripts', [$gate, 'renderGateScript'], 99);")
+            replace_once(page, "        $nonce = wp_create_nonce(self::NONCE_ACTION);\n        ?>\n        <?php", "        $nonce = wp_create_nonce(self::NONCE_ACTION);\n" + enqueue.rstrip())
+        # render methods keep PHP mode following the removed HTML assets.
+        if hook == "local":
+            replace_once(page, "        </div>\n\n        \n        <?php", "        </div>\n        <?php") if "        </div>\n\n        \n        <?php" in page.read_text(encoding="utf-8") else None
+
     # Use a compact directory-specific README; preserve the full edition history.
     readme = root_manifest.parent / "scripts/wordpress-directory-readme.txt"
     (package / "readme.txt").write_text(readme.read_text(encoding="utf-8"), encoding="utf-8")
