@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-home-escenora-slot-plan-20261130-01",
+  "site": "emmake-produccion",
+  "action": "theme.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "fields": {
+      "capability-2-body": "Descubre las seis iniciativas de nuestro ecosistema: Kairoseth, IA Empleado, GSLHub, Fliparas, Escenora y la investigación vinculada a Eduardo Yauri Luna."
+    }
+  }
+}
