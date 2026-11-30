@@ -1,0 +1,41 @@
+{
+  "action": "seo.update",
+  "command_id": "cmd-emmake-brands-seo-description-apply-20261130-01",
+  "command_sha256": "efec42e0b2043304a5ebf36b109b5909768e6f967a25db076a3d31ce7d3f15bf",
+  "data": {
+    "plan": {
+      "applied_at": "2026-11-30T20:11:53+00:00",
+      "capability_id": "seo.write",
+      "confirmation_required": true,
+      "created_at": "2026-11-30T20:08:00+00:00",
+      "expires_at": "2026-11-30T20:23:00+00:00",
+      "fields": [
+        "description"
+      ],
+      "operation": "seo.update",
+      "plan_id": "sm-plan-bbd7ad7139e0f158dccb178a",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-01T20:08:00+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 50089,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "seo.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
