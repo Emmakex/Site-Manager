@@ -17,7 +17,9 @@ $provider = $argv[1] ?? '';
 seoCheck(in_array($provider,['yoast-seo','rank-math','aioseo'],true),'known provider');
 $admin = get_user_by('login','testadmin');
 $editor = get_user_by('login','sm-directory-editor');
-seoCheck($admin instanceof WP_User && $editor instanceof WP_User && DirectoryEditorialPrincipal::eligible($editor->ID),'restricted fixture principal');
+seoCheck($admin instanceof WP_User && $editor instanceof WP_User,'fixture accounts exist');
+$eligible=DirectoryEditorialPrincipal::eligible($editor->ID);
+seoCheck($eligible || $provider==='aioseo','unexpected restricted principal rejection');
 wp_set_current_user($admin->ID);
 $id=wp_insert_post(['post_type'=>'post','post_status'=>'draft','post_title'=>'Disposable SEO acceptance','post_author'=>$editor->ID],true);
 seoCheck(is_int($id) && $id>0,'draft fixture created');
@@ -35,6 +37,24 @@ function seoCall(string $stage,array $params,string $token): WP_REST_Response
     return $result;
 }
 $payload=['post_id'=>$id,'fields'=>['description'=>'Disposable reviewed SEO description']];
+if (!$eligible) {
+    // A provider can extend role capabilities. Never grant them implicitly.
+    seoCheck($store->writePrincipalUserId()===0,'changed role cannot be bound');
+    seoCheck(seoCall('plan',$payload,$token)->get_status()===403,'SEO write refused for changed role');
+    $contentToken=$store->issue(['site.read','content.write'],$editor->ID)['token'];
+    $request=new WP_REST_Request('POST','/site-manager/v1/write/content/create/plan');
+    $request->set_header('authorization','Bearer '.$contentToken);
+    $request->set_header('content-type','application/json');
+    $request->set_body(wp_json_encode(['post_type'=>'post','fields'=>['title'=>'Must not be created']]));
+    seoCheck(rest_do_request($request)->get_status()===403,'content write refused for changed role');
+    seoCheck(get_current_user_id()===0,'no principal escalation');
+    wp_set_current_user($admin->ID);
+    wp_delete_post($id,true);
+    $store->revoke();
+    echo "DIRECTORY_SEO_AIOSEO_ROLE_INCOMPATIBLE_FAIL_CLOSED\n";
+    exit(0);
+}
+
 seoCheck(seoCall('plan',$payload,'')->get_status()>=400,'unauthenticated SEO request refused');
 $bad=$store->issue(['site.read','content.write'],$editor->ID)['token'];
 seoCheck(seoCall('plan',$payload,$bad)->get_status()>=400,'missing SEO grant refused');
