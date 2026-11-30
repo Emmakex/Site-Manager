@@ -368,35 +368,39 @@ def main():
     )
     replace_once(write, "return function_exists('current_user_can') && current_user_can('manage_options');",
                  "return get_current_user_id() === $userId && !current_user_can('manage_options');")
-    # Restrict the impersonated editorial identity to this REST callback;
-    # do not leak it into subsequent requests in the same process.
-    replace_once(write, "final class RemoteWriteAccess\n{",
-                 "final class RemoteWriteAccess\n{\n    private static array $originalUsers = [];")
-    replace_once(write, "add_action('rest_api_init', [self::class, 'registerRest'], 30);",
-                 "add_action('rest_api_init', [self::class, 'registerRest'], 30);\n"
-                 "        add_filter('rest_request_after_callbacks', [self::class, 'restorePrincipal'], 1, 3);")
+    # Permission checks must not change the ambient WordPress user (they
+    # can also run during route discovery/OPTIONS). Only the protected
+    # operation callback may switch identity, with unconditional restoration.
     replace_once(
         write,
         "        if (function_exists('wp_set_current_user')) {\n            wp_set_current_user($userId);\n        }\n        return get_current_user_id() === $userId && !current_user_can('manage_options');",
-        "        $key = spl_object_id($request);\n"
-        "        self::$originalUsers[$key] ??= get_current_user_id();\n"
-        "        wp_set_current_user($userId);\n"
-        "        if (get_current_user_id() !== $userId || !DirectoryEditorialPrincipal::eligible($userId)) {\n"
-        "            self::restorePrincipal(null, null, $request);\n"
-        "            return false;\n"
-        "        }\n"
         "        return true;",
     )
     replace_once(
+        write,
+        "'callback'=>[self::class, (string) $definition['callback']],",
+        "'callback'=>static fn(\\WP_REST_Request $request): \\WP_REST_Response => self::withEditorialPrincipal($request, $scope, [self::class, (string) $definition['callback']]),",
+    )
+    replace_once(
+        adapters / "RemoteImageIngressAccess.php",
+        "'callback'=>[self::class,$stage],",
+        "'callback'=>static fn(\\WP_REST_Request $request): \\WP_REST_Response => RemoteWriteAccess::withEditorialPrincipal($request, 'content.write', [self::class,$stage]),",
+    )
+    replace_once(
         write, "    public static function planContent(",
-        "    public static function restorePrincipal($response, $handler, $request) {\n"
-        "        $key = spl_object_id($request);\n"
-        "        if (isset(self::$originalUsers[$key])) {\n"
-        "            $original = self::$originalUsers[$key];\n"
-        "            unset(self::$originalUsers[$key]);\n"
+        "    public static function withEditorialPrincipal(\\WP_REST_Request $request, string $scope, callable $operation): \\WP_REST_Response\n"
+        "    {\n"
+        "        if (!self::authorizeWriteRequest($request, $scope)) { return self::error(403, 'editorial_permission_denied'); }\n"
+        "        $userId = (new RemoteConnectionStore())->writePrincipalUserId();\n"
+        "        $original = get_current_user_id();\n"
+        "        try {\n"
+        "            if (!DirectoryEditorialPrincipal::eligible($userId)) { return self::error(403, 'editorial_permission_denied'); }\n"
+        "            wp_set_current_user($userId);\n"
+        "            if (get_current_user_id() !== $userId || !DirectoryEditorialPrincipal::eligible($userId)) { return self::error(403, 'editorial_permission_denied'); }\n"
+        "            return $operation($request);\n"
+        "        } finally {\n"
         "            wp_set_current_user($original);\n"
         "        }\n"
-        "        return $response;\n"
         "    }\n\n    public static function planContent(",
     )
     store = adapters / "RemoteConnectionStore.php"
@@ -412,6 +416,25 @@ def main():
                  "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)) {")
     replace_once(adapters / "ScopePolicy.php", "if ('' !== $scope && 'theme.package.write' !== $scope && isset($allowed[$scope])) {",
                  "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true) && isset($allowed[$scope])) {")
+    # Changing the principal or scope set invalidates any pending plans.
+    # Do not let a revoked grant become valid again through an old plan.
+    replace_once(
+        store,
+        "        $state['scopes'] = $normalizedScopes;\n        $state['write_principal_user_id'] = $this->resolveWritePrincipal($normalizedScopes, $writePrincipalUserId, $state);",
+        "        $principal = $this->resolveWritePrincipal($normalizedScopes, $writePrincipalUserId, $state);\n"
+        "        if ($normalizedScopes !== $this->normalizeScopes((array) ($state['scopes'] ?? [])) || $principal !== (int) ($state['write_principal_user_id'] ?? 0)) {\n"
+        "            $state['generation'] = (int) ($state['generation'] ?? 0) + 1;\n"
+        "        }\n"
+        "        $state['scopes'] = $normalizedScopes;\n"
+        "        $state['write_principal_user_id'] = $principal;",
+    )
+    # Avoid a stale whole-option write from a concurrent request restoring
+    # old credentials after revocation. Read authorization is nonmutating.
+    replace_once(
+        store,
+        "        $state['last_used_at'] = gmdate(DATE_W3C);\n        $state['last_used_scope'] = $requiredScope;\n        update_option(self::OPTION, $state, false);\n        return true;",
+        "        return true;",
+    )
     connection = adapters / "ConnectionPage.php"
     replace_once(connection, "$principalUserId = (int) get_current_user_id();",
                  "$principalUserId = isset($_POST['editorial_principal']) && is_string($_POST['editorial_principal']) ? absint(sanitize_text_field(wp_unslash($_POST['editorial_principal']))) : 0;\n"
