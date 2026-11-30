@@ -72,7 +72,7 @@ jobs:
           for test in wordpress_draft_creation_live_acceptance wordpress_featured_image_live_acceptance wordpress_image_ingress_live_acceptance; do
             # Reuse the commercial native fixtures but issue the remote token
             # to the dedicated editorial account created by the directory test.
-            python3 -c 'import re,sys; from pathlib import Path; s=Path(sys.argv[1]).read_text(); s,n=re.subn(r"(->issue\(\[\x27site.read\x27,\x27content.write\x27\],\s*)\$admin->ID",r"\g<1>get_user_by(\x27login\x27,\x27sm-directory-editor\x27)->ID",s); assert n==1; print(s,end="")' "tests/$test.php" > "/tmp/$test.php"
+            python3 -c 'import re,sys; from pathlib import Path; s=Path(sys.argv[1]).read_text(); s,n=re.subn(r"(->issue\(\[\x27site.read\x27,\x27content.write\x27\],\s*)\$admin->ID",lambda m:m.group(1)+"get_user_by(\x27login\x27,\x27sm-directory-editor\x27)->ID",s); assert n==1; print(s,end="")' "tests/$test.php" > "/tmp/$test.php"
             docker cp "/tmp/$test.php" "$container:/tmp/$test.php"
             docker exec --user www-data "$container" php "/tmp/$test.php"
           done
