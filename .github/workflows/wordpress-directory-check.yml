@@ -12,6 +12,7 @@ on:
       - 'scripts/prepare-wordpress-directory.py'
       - 'scripts/rename-wordpress-directory.php'
       - 'scripts/wordpress-directory-readme.txt'
+      - 'scripts/directory-overlays/**'
       - 'scripts/verify-wordpress-directory.php'
       - 'tests/fixtures/theme-package-wordpress.compose.yml'
       - 'tests/wordpress_directory_live_acceptance.php'
@@ -66,8 +67,13 @@ jobs:
           set -euo pipefail
           container="$(docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml ps -q wordpress)"
           test -n "$container"
-          for test in wordpress_directory_live_acceptance wordpress_draft_creation_live_acceptance wordpress_featured_image_live_acceptance wordpress_image_ingress_live_acceptance; do
-            docker cp "tests/$test.php" "$container:/tmp/$test.php"
+          docker cp tests/wordpress_directory_live_acceptance.php "$container:/tmp/wordpress_directory_live_acceptance.php"
+          docker exec --user www-data "$container" php /tmp/wordpress_directory_live_acceptance.php
+          for test in wordpress_draft_creation_live_acceptance wordpress_featured_image_live_acceptance wordpress_image_ingress_live_acceptance; do
+            # Reuse the commercial native fixtures but issue the remote token
+            # to the dedicated editorial account created by the directory test.
+            python3 -c 'import re,sys; from pathlib import Path; s=Path(sys.argv[1]).read_text(); s,n=re.subn(r"(->issue\(\[\x27site.read\x27,\x27content.write\x27\],\s*)\$admin->ID",r"\g<1>get_user_by(\x27login\x27,\x27sm-directory-editor\x27)->ID",s); assert n==1; print(s,end="")' "tests/$test.php" > "/tmp/$test.php"
+            docker cp "/tmp/$test.php" "$container:/tmp/$test.php"
             docker exec --user www-data "$container" php "/tmp/$test.php"
           done
       - name: Capture disposable WordPress failures
