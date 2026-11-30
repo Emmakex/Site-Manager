@@ -1,10 +1,10 @@
-=== Site Manager Governance ===
-Contributors: emmake
+=== Emmake Site Manager ===
+Contributors: eduardoyauri
 Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Manage your WordPress site with an assistant while keeping control of permission
 
 == Description ==
 
-Site Manager Governance is the WordPress.org edition of Site Manager. It helps administrators discover their website's structure, understand available capabilities and manage supported content with explicit approval.
+Emmake Site Manager is the WordPress.org edition of Site Manager. It helps administrators discover their website's structure, understand available capabilities and manage supported content with explicit approval.
 
 Local discovery and diagnostics work independently of an external assistant. An optional, separately deployed compatible MCP (Model Context Protocol) client can use the plugin's authenticated REST interface for supported operations.
 
@@ -28,7 +28,7 @@ This edition does not install or update external executable code and does not in
 
 == Installation ==
 
-1. Install and activate Site Manager Governance.
+1. Install and activate Emmake Site Manager.
 2. Open Site Manager > Dashboard and review the detected capabilities.
 3. For optional remote management, open Site Manager > Connection and enable only the required scopes.
 4. Configure a compatible external MCP client with your site's HTTPS endpoint and the one-time token in its protected credential store.
@@ -79,7 +79,7 @@ Copyright (C) 2026 Eduardo Yauri. GPL-2.0-or-later. The full license is included
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.0.1 =
 * Initial WordPress.org edition with local discovery and optional scoped remote governance.
 * Reviewed content, media, navigation and SEO operations.
 * External executable-package installation and self-update implementations are excluded.
