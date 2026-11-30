@@ -63,6 +63,8 @@ directoryCheck($store->writePrincipalUserId() === $editor, 'editor bound');
 directoryCheck(!in_array('navigation.write',$store->grantedScopes(),true) && !in_array('theme.write',$store->grantedScopes(),true), 'administrative scopes not grantable');
 directoryCheck(RemoteWriteAccess::authorizeWriteRequest($request,'content.write'), 'dedicated editorial token can write');
 directoryCheck(get_current_user_id() === $editor && !current_user_can('manage_options') && !current_user_can('edit_theme_options') && !current_user_can('unfiltered_html'), 'effective user is not administrator');
+RemoteWriteAccess::restorePrincipal(null, null, $request);
+directoryCheck(get_current_user_id() === $admin->ID, 'original user restored');
 $editorUser = get_userdata($editor);
 $editorUser->add_cap('manage_options');
 directoryCheck(!RemoteWriteAccess::authorizeWriteRequest($request,'content.write'), 'privilege change refuses further writes');
