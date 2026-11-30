@@ -85,6 +85,9 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/sm-browser" --no-audit --no-fund playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/sm-browser/node_modules"
           "$RUNNER_TEMP/sm-browser/node_modules/.bin/playwright" install --with-deps chromium
+          # Prior acceptance intentionally issued a test credential. Start the
+          # browser checks from the normal disconnected dashboard.
+          docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml -f tests/fixtures/wordpress-directory-browser.compose.yml run --rm -T cli wp eval '(new \SiteManager\Adapters\WordPress\RemoteConnectionStore())->revoke();'
           node tests/site_manager_admin_browser_test.cjs
           node tests/wordpress_directory_admin_browser_test.cjs
       - name: Capture disposable WordPress failures
