@@ -223,6 +223,55 @@ def main():
         "",
     )
 
+    # Directory installations must never resolve executable dependencies
+    # outside their own plugin directory.
+    bootstrap = package / "site-manager.php"
+    remove_interval(
+        bootstrap,
+        "$site_manager_autoloaders = [",
+        "add_action('plugins_loaded', static function (): void {",
+    )
+    replace_once(
+        bootstrap,
+        "add_action('plugins_loaded', static function (): void {",
+        "$site_manager_autoload = plugin_dir_path(__FILE__) . 'vendor/autoload.php';\n"
+        "if (!is_file($site_manager_autoload)) {\n"
+        "    register_activation_hook(__FILE__, static function (): void {\n"
+        "        wp_die(esc_html__('The installation is incomplete. Reinstall Site Manager using the official download.', 'site-manager'));\n"
+        "    });\n"
+        "    add_action('admin_notices', static function (): void {\n"
+        "        $screen = get_current_screen();\n"
+        "        if (!$screen || $screen->id !== 'plugins' || !current_user_can('activate_plugins')) { return; }\n"
+        "        echo '<div class=\"notice notice-error\"><p>' . esc_html__('The installation is incomplete. Reinstall Site Manager using the official download.', 'site-manager') . '</p></div>';\n"
+        "    });\n"
+        "    return;\n"
+        "}\n"
+        "require_once $site_manager_autoload;\n\n"
+        "add_action('plugins_loaded', static function (): void {",
+    )
+    replace_once(
+        bootstrap,
+        "    load_plugin_textdomain('site-manager', false, dirname(plugin_basename(__FILE__)) . '/languages');\n",
+        "",
+    )
+    import shutil
+    shutil.rmtree(package / "languages")
+    replace_once(bootstrap, " * Domain Path: /languages\n", "")
+
+    # Remote acceptance cleanup may touch both temporary resource types.
+    # Require both grants for a full run, even after scope revocation.
+    replace_once(
+        adapters / "RemoteAcceptanceAccess.php",
+        "        return self::authorizeMcpWrite($request, 'content.write');\n    }\n\n    private static function authorizeMcp(",
+        "        if ('mcp-low-resource' === (string) ($state['profile'] ?? '')) {\n"
+        "            return self::authorizeMcpWrite($request, 'content.write')\n"
+        "                && self::authorizeMcpWrite($request, 'navigation.write');\n"
+        "        }\n"
+        "        return self::authorizeMcpWrite($request, 'content.write');\n"
+        "    }\n\n"
+        "    private static function authorizeMcp(",
+    )
+
     # Use a compact directory-specific README; preserve the full edition history.
     readme = root_manifest.parent / "scripts/wordpress-directory-readme.txt"
     (package / "readme.txt").write_text(readme.read_text(encoding="utf-8"), encoding="utf-8")
