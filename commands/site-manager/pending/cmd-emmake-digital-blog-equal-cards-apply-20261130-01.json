@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-digital-blog-equal-cards-apply-20261130-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-71a1d700bf05a58d7e2fa288",
+    "confirmed": true
+  }
+}
