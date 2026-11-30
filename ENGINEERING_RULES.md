@@ -8,6 +8,22 @@ This document is the canonical operating and architecture rule for Site Manager.
 
 Site Manager exists to let ChatGPT safely govern real websites through bounded, auditable capabilities. WordPress is the first complete product target, and the WordPress implementation must remain portable across unrelated installations.
 
+## 0. Two independent WordPress distribution editions (owner decision, 2026-11-30)
+
+Maintain one shared engineering source and two separately built, versioned, tested and distributed products:
+
+| Boundary | Kairoseth full edition | WordPress.org directory edition |
+|---|---|---|
+| Product | Site Manager | Emmake Site Manager (directory slug subject to reviewer confirmation) |
+| Package | `scripts/build-wordpress-release.sh` | `scripts/build-wordpress-directory.sh` |
+| Release channel | Independently authorized official release / Kairoseth download | WordPress.org review and updates |
+| Capabilities | All independently accepted governed capabilities, subject to environment, scopes and explicit authorization | Physically restricted distribution; only allowed remote editorial operations and read-only discovery |
+| Versioning | Independent full-edition release version | Independent directory release version |
+
+Directory compliance requirements must not remove, disable, downgrade or silently narrow capabilities in the full edition. Shared security fixes may benefit both, but edition-specific restrictions belong to the directory build profile. New full-edition capabilities remain subject to the normal bounded governance, security and acceptance rules; no arbitrary execution or bypass is authorized.
+
+The directory ZIP must physically exclude prohibited executable-package and remote administrative entry points, refuse inherited unsupported scopes, and pass native WordPress acceptance on its exact bytes. Do not ship a hidden flag or external download to restore excluded features in the directory edition. A directory release, review upload or reviewer request must never replace a Kairoseth release asset, trigger a production deployment or change an existing commercial installation. Both editions must retain their own artifact identity, checksums, release gates and truthful documentation. Running both together on one installation is unsupported; switching editions requires explicit administrator action and independent connection verification.
+
 ## 1. Canonical operator flow
 
 The normal managed flow from this ChatGPT conversation is:
