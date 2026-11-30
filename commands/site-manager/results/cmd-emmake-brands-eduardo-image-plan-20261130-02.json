@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-eduardo-image-plan-20261130-02",
+  "command_sha256": "69f419adcb1bbd8cc61144e3ee131155eb2ab234fa365a71d32d79a38f1adeec",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-30T19:28:36+00:00",
+    "manifest": {
+      "bytes": 77852,
+      "filename": "emmake-eduardo-yauri-luna-marca.webp",
+      "height": 810,
+      "mime": "image/webp",
+      "sha256": "e02a251ff9d85d5d2059c3e2836224dcd9855d54e151858f0d4614147b37972c",
+      "width": 1440
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-7d9938cde4401e136e687fef",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
