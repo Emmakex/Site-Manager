@@ -10,6 +10,8 @@ on:
       - 'scripts/build-wordpress-release.sh'
       - 'scripts/build-wordpress-directory.sh'
       - 'scripts/prepare-wordpress-directory.py'
+      - 'scripts/rename-wordpress-directory.php'
+      - 'scripts/wordpress-directory-readme.txt'
       - 'scripts/verify-wordpress-directory.php'
       - 'tests/fixtures/theme-package-wordpress.compose.yml'
       - 'tests/wordpress_directory_live_acceptance.php'
@@ -38,14 +40,14 @@ jobs:
       - name: Official Plugin Check (no ignored checks)
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: './.build/directory-candidate/site-manager'
+          build-dir: './.build/directory-candidate/site-manager-governance'
       - name: Start isolated WordPress and MariaDB
         run: docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml up -d --wait --wait-timeout 180 database wordpress
       - name: Install exact directory ZIP in disposable WordPress
         run: |
           set -euo pipefail
           VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php | tr -d '\r')"
-          (cd dist/wordpress-org && sha256sum -c "site-manager-$VERSION.zip.sha256")
+          (cd dist/wordpress-org && sha256sum -c "site-manager-governance-$VERSION.zip.sha256")
           compose() { docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml "$@"; }
           installed=0
           for attempt in $(seq 1 8); do
@@ -56,9 +58,9 @@ jobs:
             sleep 3
           done
           test "$installed" -eq 1
-          compose run --rm -T cli wp plugin install "/artifacts/wordpress-org/site-manager-$VERSION.zip" --activate
+          compose run --rm -T cli wp plugin install "/artifacts/wordpress-org/site-manager-governance-$VERSION.zip" --activate
           compose run --rm -T cli wp option update blog_public 0
-          compose run --rm -T cli wp plugin is-active site-manager
+          compose run --rm -T cli wp plugin is-active site-manager-governance
       - name: Verify native directory capabilities and protected draft and media operations
         run: |
           set -euo pipefail
