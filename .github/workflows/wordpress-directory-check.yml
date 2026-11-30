@@ -8,6 +8,14 @@ on:
       - 'LICENSE'
       - 'composer.json'
       - 'scripts/build-wordpress-release.sh'
+      - 'scripts/build-wordpress-directory.sh'
+      - 'scripts/prepare-wordpress-directory.py'
+      - 'scripts/verify-wordpress-directory.php'
+      - 'tests/fixtures/theme-package-wordpress.compose.yml'
+      - 'tests/wordpress_directory_live_acceptance.php'
+      - 'tests/wordpress_draft_creation_live_acceptance.php'
+      - 'tests/wordpress_featured_image_live_acceptance.php'
+      - 'tests/wordpress_image_ingress_live_acceptance.php'
       - '.github/workflows/wordpress-directory-check.yml'
   workflow_dispatch:
 permissions:
@@ -15,7 +23,7 @@ permissions:
 jobs:
   plugin-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -26,12 +34,49 @@ jobs:
           coverage: none
       - name: Build exact directory candidate
         run: |
-          bash scripts/build-wordpress-release.sh
-          VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php)"
-          bash scripts/verify-wordpress-release.sh "dist/site-manager-$VERSION.zip"
-          mkdir -p directory-candidate
-          unzip -q "dist/site-manager-$VERSION.zip" -d directory-candidate
+          bash scripts/build-wordpress-directory.sh
       - name: Official Plugin Check (no ignored checks)
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: './directory-candidate/site-manager'
+          build-dir: './.build/directory-candidate/site-manager'
+      - name: Start isolated WordPress and MariaDB
+        run: docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml up -d --wait --wait-timeout 180 database wordpress
+      - name: Install exact directory ZIP in disposable WordPress
+        run: |
+          set -euo pipefail
+          VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php | tr -d '\r')"
+          (cd dist/wordpress-org && sha256sum -c "site-manager-$VERSION.zip.sha256")
+          compose() { docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml "$@"; }
+          installed=0
+          for attempt in $(seq 1 8); do
+            if compose run --rm -T cli wp core install --url=http://localhost:8088 --title="Disposable Directory Acceptance" --admin_user=testadmin --admin_password=ci-fixture-admin-password --admin_email=acceptance@example.invalid --skip-email; then
+              installed=1
+              break
+            fi
+            sleep 3
+          done
+          test "$installed" -eq 1
+          compose run --rm -T cli wp plugin install "/artifacts/wordpress-org/site-manager-$VERSION.zip" --activate
+          compose run --rm -T cli wp option update blog_public 0
+          compose run --rm -T cli wp plugin is-active site-manager
+      - name: Verify native directory capabilities and protected draft and media operations
+        run: |
+          set -euo pipefail
+          container="$(docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml ps -q wordpress)"
+          test -n "$container"
+          for test in wordpress_directory_live_acceptance wordpress_draft_creation_live_acceptance wordpress_featured_image_live_acceptance wordpress_image_ingress_live_acceptance; do
+            docker cp "tests/$test.php" "$container:/tmp/$test.php"
+            docker exec --user www-data "$container" php "/tmp/$test.php"
+          done
+      - name: Capture disposable WordPress failures
+        if: failure()
+        run: docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml logs --tail=80 --no-color || true
+      - name: Destroy disposable database and filesystem
+        if: always()
+        run: docker compose -p sm-directory-check -f tests/fixtures/theme-package-wordpress.compose.yml down --volumes --remove-orphans
+      - name: Archive validated directory candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-manager-wordpress-org-candidate
+          path: dist/wordpress-org/
+          if-no-files-found: error
