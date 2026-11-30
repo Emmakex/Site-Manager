@@ -1,0 +1,143 @@
+{
+  "action": "site.public_images",
+  "command_id": "cmd-emmake-digital-hub-images-read-20261130-01",
+  "command_sha256": "f0a9936ff9a6e43adb2922d62d6f809b00ddbe4c1cd1adc1c313f99f243d79c4",
+  "data": {
+    "has_more": true,
+    "items": [
+      {
+        "alt": "Captura de Check your setup de Site Manager, con las comprobaciones de configuración del plugin WordPress.",
+        "attachment_id": 54447,
+        "height": 1000,
+        "mime": "image/webp",
+        "parent_id": 54443,
+        "title": "emmake site manager tests 54443",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-site-manager-tests-54443-1de3ce342cf6.webp",
+        "width": 1440
+      },
+      {
+        "alt": "Captura de la configuración de conexión MCP de Site Manager, con los controles de permisos del asistente.",
+        "attachment_id": 54446,
+        "height": 1000,
+        "mime": "image/webp",
+        "parent_id": 54443,
+        "title": "emmake site manager connection 54443",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-site-manager-connection-54443-bc5599b07f18.webp",
+        "width": 1440
+      },
+      {
+        "alt": "Captura del panel principal de Site Manager en WordPress, con las capacidades disponibles y el estado de conexión.",
+        "attachment_id": 54445,
+        "height": 1000,
+        "mime": "image/webp",
+        "parent_id": 54443,
+        "title": "emmake site manager dashboard 54443",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-site-manager-dashboard-54443-c85aafcd083d.webp",
+        "width": 1440
+      },
+      {
+        "alt": "Ilustración de un asistente de inteligencia artificial conectado a WordPress mediante un flujo de aprobación humana y cambios verificados.",
+        "attachment_id": 54444,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54443,
+        "title": "emmake site manager guia 54443",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-site-manager-guia-54443-a2ee47c8c6f4.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Profesional utilizando un ordenador portátil que muestra un asistente de inteligencia artificial conectado a varios procesos empresariales.",
+        "attachment_id": 54430,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54419,
+        "title": "emmake ia empleado 54419",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-ia-empleado-54419-0fb6d6cdebe7.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Dos profesionales de desarrollo de software revisan código y un diagrama de arquitectura de sistemas en sus monitores.",
+        "attachment_id": 54428,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54418,
+        "title": "emmake kairoseth 54418",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-kairoseth-54418-5d95a935d13d.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Profesional analizando gráficos de crecimiento y una red de conexiones entre sitios web desde su ordenador.",
+        "attachment_id": 54426,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54421,
+        "title": "emmake seo geo 54421",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-seo-geo-54421-fe7c857f8d8c.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Profesional revisando contenidos en un ordenador junto a una pantalla con un flujo de trabajo editorial.",
+        "attachment_id": 54424,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54420,
+        "title": "emmake site manager 54420",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-site-manager-54420-8a251a0a4270.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Equipo de profesionales reunido alrededor de una mesa con un diagrama de estrategia empresarial y conexiones entre proyectos.",
+        "attachment_id": 54422,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54417,
+        "title": "emmake holding estrategia 54417",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-holding-estrategia-54417-f3aa920dce8c.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Tres profesionales revisan gráficos y procesos de trabajo junto a un ordenador portátil.",
+        "attachment_id": 54414,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54410,
+        "title": "emmake automatizacion ia pymes optimized",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/emmake-automatizacion-ia-pymes-optimized-b4ccd1c54660.webp",
+        "width": 1536
+      },
+      {
+        "alt": "",
+        "attachment_id": 54413,
+        "height": 1024,
+        "mime": "image/webp",
+        "parent_id": 54410,
+        "title": "site manager drive test optimized",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/site-manager-drive-test-optimized-65e5c9baa6cd.webp",
+        "width": 1536
+      },
+      {
+        "alt": "Imagen sintética de prueba de transferencia multimedia de Site Manager",
+        "attachment_id": 54412,
+        "height": 200,
+        "mime": "image/png",
+        "parent_id": 54410,
+        "title": "media fixture",
+        "url": "https://emmake.com/wp-content/uploads/2026/11/media-fixture-b291be4e35a5.png",
+        "width": 320
+      }
+    ],
+    "page": 1,
+    "page_size": 30,
+    "private_values_included": false,
+    "sample_only": true,
+    "site_url": "https://emmake.com/",
+    "source": "wordpress-native-public-image-sample"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "site.read",
+  "site": "emmake-produccion",
+  "stage": "read",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
