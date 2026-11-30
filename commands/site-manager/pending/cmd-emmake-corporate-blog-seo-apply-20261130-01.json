@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-corporate-blog-seo-apply-20261130-01",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-1a0fa77dcfb6e956d383cd89",
+    "confirmed": true
+  }
+}
