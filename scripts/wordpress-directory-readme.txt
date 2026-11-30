@@ -1,0 +1,85 @@
+=== Site Manager Governance ===
+Contributors: emmake
+Tags: site management, diagnostics, automation, seo, mcp
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Manage your WordPress site with an assistant while keeping control of permissions and changes.
+
+== Description ==
+
+Site Manager Governance is the WordPress.org edition of Site Manager. It helps administrators discover their website's structure, understand available capabilities and manage supported content with explicit approval.
+
+Local discovery and diagnostics work independently of an external assistant. An optional, separately deployed compatible MCP (Model Context Protocol) client can use the plugin's authenticated REST interface for supported operations.
+
+* Discover site structure, active themes, plugins and supported integrations.
+* Create and edit posts and pages, manage supported images and alternative text.
+* Manage supported classic and block navigation and provider-aware SEO.
+* Preview and explicitly confirm changes, verify WordPress state and roll back supported operations.
+* Grant only supported connection scopes and revoke or rotate the connection at any time.
+
+Compatibility depends on the active theme, plugins, and verified provider contracts. Unknown integrations remain unavailable for writes. Media uploads may be publicly accessible even for drafts and do not have automatic deletion rollback.
+
+This edition does not install or update external executable code and does not include the experimental recurring editorial pilot. Plugin updates are distributed through WordPress.org.
+
+== Installation ==
+
+1. Install and activate Site Manager Governance.
+2. Open Site Manager > Dashboard and review the detected capabilities.
+3. For optional remote management, open Site Manager > Connection and enable only the required scopes.
+4. Configure a compatible external MCP client with your site's HTTPS endpoint and the one-time token in its protected credential store.
+5. Use Site Manager > Check setup to verify the supported operations.
+
+Do not run the separately distributed full Site Manager edition alongside this edition. Deactivate the other edition before switching.
+
+== External services ==
+
+No third-party account or subscription is required for local discovery or diagnostics. The plugin does not include an AI model or a hosted MCP service. Remote management requires an administrator-configured external MCP client; deployment and operation of that client are separate from this ZIP.
+
+The open-source Site Manager MCP implementation and setup documentation are available at https://github.com/Emmakex/Site-Manager and https://github.com/Emmakex/Site-Manager/blob/main/docs/COMMAND_GATEWAY.md.
+
+The plugin responds to authenticated requests from the authorized client. Depending on the scopes and operation, the response may contain site structure, public post and page metadata, requested editorial content, media metadata, navigation, SEO information and verification evidence. The client supplies the requested changes and, for image uploads, the image bytes. WordPress stores a digest of the connection token, permission scopes, and bounded operational state. Remote access is disabled until explicitly enabled by an administrator. Revoking the connection prevents further authorized client requests.
+
+The reference orchestration can use GitHub Actions and ChatGPT outside WordPress. These are optional components configured and operated separately; neither service is contacted directly by this plugin as a built-in AI or update service. If you choose this workflow, commands, permitted site information and sanitized operation results may be processed by those services.
+
+* GitHub: https://github.com/ — [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+* ChatGPT: https://chatgpt.com/ — [Terms and privacy policies](https://openai.com/policies/).
+
+Self-hosted clients and alternative providers are subject to the operator's own configuration, privacy notice and applicable service terms. Review the external client's handling and retention of site data before granting access. Never share credentials in chat, public repositories or support tickets.
+
+== Frequently Asked Questions ==
+
+= Can I use the plugin without an AI service? =
+
+Yes. Local discovery, diagnostics and local setup checks do not require a remote connection. Assistant-driven management requires a compatible external client.
+
+= Does it publish automatically after installation? =
+
+No. Installing the plugin grants no remote authority. Material changes require explicit confirmation. Automatic recurring publication is not included in this edition.
+
+= Does it require a specific theme or SEO plugin? =
+
+No. Local discovery is theme-independent. Supported editing and SEO capabilities depend on the verified adapters available for the installation.
+
+= Can changes be reversed? =
+
+Supported changes have guarded rollback when the target is still safe to restore. Media uploads are not automatically deleted.
+
+= Where is the source code? =
+
+https://github.com/Emmakex/Site-Manager
+
+Directory build: scripts/build-wordpress-directory.sh. The repository also contains the separately distributed full edition; its external executable-package functions are not included in this ZIP.
+
+Copyright (C) 2026 Eduardo Yauri. GPL-2.0-or-later. The full license is included in src/LICENSE.txt; third-party license notices remain applicable.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial WordPress.org edition with local discovery and optional scoped remote governance.
+* Reviewed content, media, navigation and SEO operations.
+* External executable-package installation and self-update implementations are excluded.
