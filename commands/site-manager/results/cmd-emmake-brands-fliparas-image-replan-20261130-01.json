@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-brands-fliparas-image-replan-20261130-01",
+  "command_sha256": "ba606c302811492e1c0de3b7b2b13e845deabe1103a23219647f20fb9b7790ee",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-11-30T19:06:06+00:00",
+    "manifest": {
+      "bytes": 188644,
+      "filename": "emmake-fliparas-marca.webp",
+      "height": 675,
+      "mime": "image/webp",
+      "sha256": "b14b72d9002e8d7080da701180aa336b445a9d341ca8e177bdd09b513bf3d27d",
+      "width": 1200
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-63f1134bb3e9075b38f6f9c8",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
