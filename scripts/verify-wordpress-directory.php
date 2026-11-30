@@ -20,6 +20,7 @@ function add_action($name, $callback, $priority = 10, $args = 1): void {
     $GLOBALS['hooks'][$name][$priority][] = $callback;
 }
 function register_activation_hook($file, $callback): void {}
+function add_filter($name, $callback, $priority = 10, $args = 1): void {}
 function plugin_dir_path($file): string { return dirname($file) . '/'; }
 function register_rest_route($namespace, $route, $args, $override = false): void {
     $GLOBALS['routes'][$namespace . $route] = $args;
