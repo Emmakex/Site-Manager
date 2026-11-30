@@ -335,9 +335,6 @@ def main():
         else:
             replace_once(page, "add_action('admin_footer', [$gate, 'renderGateScript'], 99);", "add_action('admin_enqueue_scripts', [$gate, 'renderGateScript'], 99);")
             replace_once(page, "        $nonce = wp_create_nonce(self::NONCE_ACTION);\n        ?>\n        <?php", "        $nonce = wp_create_nonce(self::NONCE_ACTION);\n" + enqueue.rstrip())
-        # render methods keep PHP mode following the removed HTML assets.
-        if hook == "local":
-            replace_once(page, "        </div>\n\n        \n        <?php", "        </div>\n        <?php") if "        </div>\n\n        \n        <?php" in page.read_text(encoding="utf-8") else None
 
     # Directory-only remote editing runs as an explicitly selected,
     # non-administrative user. Navigation and theme writes stay local.
@@ -380,14 +377,13 @@ def main():
         "if (null === $requestedUserId || !DirectoryEditorialPrincipal::eligible($requestedUserId)) { return 0; }\n"
         "        return $requestedUserId;",
     )
-    replace_once(adapters / "ScopePolicy.php", "'theme.package.write' !== $scope", "in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)") if False else None
     replace_once(adapters / "ScopePolicy.php", "if ('' !== $scope && 'theme.package.write' !== $scope) {",
                  "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true)) {")
     replace_once(adapters / "ScopePolicy.php", "if ('' !== $scope && 'theme.package.write' !== $scope && isset($allowed[$scope])) {",
                  "if (in_array($scope, DirectoryEditorialPrincipal::SCOPES, true) && isset($allowed[$scope])) {")
     connection = adapters / "ConnectionPage.php"
     replace_once(connection, "$principalUserId = (int) get_current_user_id();",
-                 "$principalUserId = absint($_POST['editorial_principal'] ?? 0);\n"
+                 "$principalUserId = isset($_POST['editorial_principal']) && is_string($_POST['editorial_principal']) ? absint(sanitize_text_field(wp_unslash($_POST['editorial_principal']))) : 0;\n"
                  "                if (array_intersect($scopes, ['content.write','seo.write']) && !DirectoryEditorialPrincipal::eligible($principalUserId)) {\n"
                  "                    $scopes = array_values(array_diff($scopes, ['content.write','seo.write']));\n"
                  "                    $error = __('Select a dedicated Emmake Site Editor account to grant editorial writes.', 'site-manager');\n"
