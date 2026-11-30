@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-digital-hub-apply-20261130-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-03196e0e7d5eb9a4054258d7",
+    "confirmed": true
+  }
+}
