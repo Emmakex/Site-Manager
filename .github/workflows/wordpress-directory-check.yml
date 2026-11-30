@@ -8,6 +8,9 @@ on:
       - 'LICENSE'
       - 'composer.json'
       - 'scripts/build-wordpress-release.sh'
+      - 'scripts/build-wordpress-directory.sh'
+      - 'scripts/prepare-wordpress-directory.py'
+      - 'scripts/verify-wordpress-directory.php'
       - '.github/workflows/wordpress-directory-check.yml'
   workflow_dispatch:
 permissions:
@@ -26,12 +29,14 @@ jobs:
           coverage: none
       - name: Build exact directory candidate
         run: |
-          bash scripts/build-wordpress-release.sh
-          VERSION="$(awk -F': ' '/^ \* Version: / {print $2; exit}' wordpress-plugin/site-manager/site-manager.php)"
-          bash scripts/verify-wordpress-release.sh "dist/site-manager-$VERSION.zip"
-          mkdir -p directory-candidate
-          unzip -q "dist/site-manager-$VERSION.zip" -d directory-candidate
+          bash scripts/build-wordpress-directory.sh
       - name: Official Plugin Check (no ignored checks)
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: './directory-candidate/site-manager'
+          build-dir: './.build/directory-candidate/site-manager'
+      - name: Archive validated directory candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-manager-wordpress-org-candidate
+          path: dist/wordpress-org/
+          if-no-files-found: error
