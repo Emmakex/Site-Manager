@@ -1,0 +1,14 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-ux-featured-upload-plan-20261201-01",
+  "command_sha256": "6a47d5bd1b083e6c663ed47eb605bd1cfbbdccd5cc43ec7efc00a6c407f67768",
+  "error": {
+    "code": "transport_failed",
+    "detail": "MCP inspector failed (5): {\"error\":{\"code\":\"tool_is_error\",\"message\":\"Tool 'image_upload_plan' returned isError:true.\"}}\n",
+    "message": "The production MCP transport did not complete successfully."
+  },
+  "site": "emmake-produccion",
+  "status": "failed",
+  "verified": false,
+  "version": "1"
+}
