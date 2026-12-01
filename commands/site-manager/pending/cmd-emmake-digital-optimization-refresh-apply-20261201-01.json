@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-digital-optimization-refresh-apply-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-b2433d7dfe858e4a083eb0cb",
+    "confirmed": true
+  }
+}
