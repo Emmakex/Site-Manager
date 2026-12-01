@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-si-featured-assignment-plan-20261201-02",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 52187,
+    "attachment_id": 54478,
+    "reason": "Assign approved, imported and reattached information systems editorial cover."
+  }
+}
