@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ux-cover-alt-replan-20261201-02",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54473,
+    "parent_id": 54450,
+    "alt": "Dos profesionales comparan diseños de páginas web y una matriz de evaluación UX en una pantalla.",
+    "reason": "Descriptive Spanish ALT for verified UX editorial cover, no keyword stuffing."
+  }
+}
