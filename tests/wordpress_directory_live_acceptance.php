@@ -23,7 +23,8 @@ directoryCheck(plugin_basename(SITE_MANAGER_PLUGIN_FILE) === 'emmake-site-manage
 $header = get_file_data(SITE_MANAGER_PLUGIN_FILE, ['name'=>'Plugin Name','domain'=>'Text Domain']);
 directoryCheck($header['name'] === 'Emmake Site Manager' && $header['domain'] === 'emmake-site-manager', 'public plugin headers match slug');
 directoryCheck(!is_dir(dirname(SITE_MANAGER_PLUGIN_FILE) . '/languages'), 'directory uses standard WordPress translation delivery');
-directoryCheck(SITE_MANAGER_VERSION === '1.0.1', 'directory review version');
+directoryCheck(SITE_MANAGER_VERSION === '1.0.2', 'directory review version');
+directoryCheck(defined('WP_DEBUG') && WP_DEBUG === true, 'WordPress debug enabled');
 $admin = get_user_by('login', 'testadmin');
 directoryCheck($admin instanceof WP_User, 'disposable administrator exists');
 wp_set_current_user($admin->ID);
@@ -48,6 +49,14 @@ foreach (['/discovery', '/capabilities', '/write/content/create/plan', '/write/s
     directoryCheck(isset($routes['/site-manager/v1' . $route]), 'ordinary route present: ' . $route);
 }
 $store = new RemoteConnectionStore();
+// Original full-edition credential must never become valid in the directory edition.
+$fullOption = 'site_' . 'manager_remote_connection';
+$foreignToken = str_repeat('b', 64);
+update_option($fullOption, ['enabled'=>true,'token_hash'=>hash('sha256',$foreignToken),'scopes'=>['site.read']], false);
+directoryCheck(RemoteConnectionStore::OPTION !== $fullOption, 'independent option identity');
+directoryCheck(!$store->authorize($foreignToken,'site.read'), 'full edition token not inherited');
+directoryCheck(!class_exists('Site' . 'Manager\\Adapters\\WordPress\\RemoteConnectionStore'), 'full namespace not loaded');
+delete_option($fullOption);
 DirectoryEditorialPrincipal::ensureRole();
 $editor = wp_insert_user(['user_login'=>'sm-directory-editor','user_pass'=>wp_generate_password(32),'user_email'=>'directory-editor@example.invalid','role'=>DirectoryEditorialPrincipal::ROLE]);
 directoryCheck(is_int($editor) && DirectoryEditorialPrincipal::eligible($editor), 'dedicated non-admin account eligible');
