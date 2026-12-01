@@ -1,0 +1,50 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-digital-optimization-refresh-replan-20261201-02",
+  "command_sha256": "f0321c4cb395a22126c5d1c1166c835bae9d495c35d7e45525ffd223a794c74e",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T18:54:25+00:00",
+      "expires_at": "2026-12-01T19:09:25+00:00",
+      "fields": [
+        "post_title",
+        "post_excerpt",
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-b2433d7dfe858e4a083eb0cb",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T18:54:25+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 53585,
+        "post_type": "post"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_title",
+        "post_excerpt",
+        "post_content"
+      ],
+      "changed_fields": [
+        "post_title",
+        "post_excerpt",
+        "post_content"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
