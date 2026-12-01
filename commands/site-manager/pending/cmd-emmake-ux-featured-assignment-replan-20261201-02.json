@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ux-featured-assignment-replan-20261201-02",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 51125,
+    "attachment_id": 54473,
+    "reason": "Assign verified original UX editorial cover, reattached to published article by owner."
+  }
+}
