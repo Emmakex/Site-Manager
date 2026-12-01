@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-si-infografia-upload-apply-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-sistema-informacion-infografia-52187.webp",
+      "mime": "image/webp",
+      "sha256": "aaba15de4391dc74649dbf4f8334be4be707364c09d78799655fd745122f57eb",
+      "bytes": 208638,
+      "width": 1448,
+      "height": 1086
+    },
+    "source": {
+      "provider": "google_drive"
+    },
+    "plan_id": "sm-plan-cec41ef808adc26e72984aa8",
+    "plan_command_id": "cmd-emmake-si-infografia-upload-plan-20261201-01",
+    "confirmed": true
+  }
+}
