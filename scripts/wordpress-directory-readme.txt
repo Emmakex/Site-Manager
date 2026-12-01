@@ -4,7 +4,7 @@ Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,13 +34,15 @@ This edition does not install or update executable code, manage users, change ad
 4. Configure a compatible external MCP client with your site's HTTPS endpoint and the one-time token in its protected credential store.
 5. Use Site Manager > Check setup to verify the supported operations.
 
+Version 1.0.2 uses separate directory-specific identifiers and connection storage. If you tested an earlier prerelease, create a new connection and token; prior credentials are not reused. The documented MCP REST protocol remains compatible.
+
 Do not run the separately distributed full Site Manager edition alongside this edition. Deactivate the other edition before switching.
 
 == External services ==
 
 No third-party account or subscription is required for local discovery or diagnostics. The plugin does not include an AI model or a hosted MCP service. Remote management requires an administrator-configured external MCP client; deployment and operation of that client are separate from this ZIP.
 
-The open-source Site Manager MCP implementation and setup documentation are available at https://github.com/Emmakex/Site-Manager and https://github.com/Emmakex/Site-Manager/blob/main/docs/COMMAND_GATEWAY.md.
+The open-source Site Manager MCP implementation and setup documentation are available at https://github.com/Emmakex/Site-Manager (see docs/COMMAND_GATEWAY.md in the repository).
 
 The plugin responds to authenticated requests from the authorized client. Depending on the scopes and operation, the response may contain site structure, public post and page metadata, requested editorial content, media metadata, read-only navigation information, per-content SEO information and verification evidence. The client supplies the requested changes and, for image uploads, the image bytes. WordPress stores a digest of the connection token, permission scopes, and bounded operational state. Remote access is disabled until explicitly enabled by an administrator. The remote connection cannot act as an administrator. Editorial writes require a dedicated account with the restricted Emmake Site Editor role, and are refused if its privileges change. Each supported write uses its own scope and target capability checks. Revoking the connection prevents further authorized client requests.
 
@@ -78,6 +80,10 @@ Directory build: scripts/build-wordpress-directory.sh. The repository also conta
 Copyright (C) 2026 Eduardo Yauri. GPL-2.0-or-later. The full license is included in src/LICENSE.txt; third-party license notices remain applicable.
 
 == Changelog ==
+
+= 1.0.2 =
+* Isolate PHP, WordPress storage, admin actions and assets under Emmake-specific names.
+* Use the public repository URL for documentation.
 
 = 1.0.1 =
 * Initial WordPress.org edition with local discovery and optional scoped remote governance.
