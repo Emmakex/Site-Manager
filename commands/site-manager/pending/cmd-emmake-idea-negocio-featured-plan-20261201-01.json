@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-idea-negocio-featured-plan-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54442,
+    "attachment_id": 54422,
+    "reason": "Read existing featured image ID via governed plan and propose verified strategy editorial WebP only if missing. No publication or apply."
+  }
+}
