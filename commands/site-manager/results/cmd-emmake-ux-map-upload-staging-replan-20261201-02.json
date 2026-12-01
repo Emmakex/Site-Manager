@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-ux-map-upload-staging-replan-20261201-02",
+  "command_sha256": "e25393e5e5a64a1b229d8deb27d2d825c245b8450c02ca729fd7d32f7dcbd096",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-12-01T17:09:53+00:00",
+    "manifest": {
+      "bytes": 84794,
+      "filename": "emmake-mapa-experiencia-ux-51125.webp",
+      "height": 864,
+      "mime": "image/webp",
+      "sha256": "a2cad3d502e727649c1e539d783147a4868c41745300c180dbff3f01ae9fc288",
+      "width": 1536
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-3feb37c8160307f112c4a0b1",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
