@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-ux-featured-upload-staging-replan-20261201-03",
+  "command_sha256": "881a69e23ab80d5434e4004b9720a931a8f591877d0ded0b42c056e56ccfc630",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-12-01T17:03:35+00:00",
+    "manifest": {
+      "bytes": 114300,
+      "filename": "emmake-analisis-competitivo-ux-portada-51125.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "370ddbcb6a8444f11a9da50b7bacb9ed4c36d0c92197b00ce96451b159327aa2",
+      "width": 1536
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-4712a46166c8f75c3e9556b6",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
