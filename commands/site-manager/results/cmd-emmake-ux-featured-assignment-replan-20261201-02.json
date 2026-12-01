@@ -1,0 +1,46 @@
+{
+  "action": "content.featured_image",
+  "command_id": "cmd-emmake-ux-featured-assignment-replan-20261201-02",
+  "command_sha256": "dc352e5336232c655a82f07fd8d9d3a8e1a78a682896965c53f399d16d8edd61",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T18:06:37+00:00",
+      "expires_at": "2026-12-01T18:21:37+00:00",
+      "fields": [
+        "featured_image_id"
+      ],
+      "operation": "content.featured_image",
+      "plan_id": "sm-plan-555ad68f61c6c9269f147720",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T18:06:37+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 51125,
+        "post_type": "post"
+      }
+    },
+    "planned_attachment_id": 54473,
+    "preview": {
+      "before_present": [
+        "featured_image_id"
+      ],
+      "changed_fields": [
+        "featured_image_id"
+      ],
+      "values_retained_in_github": false
+    },
+    "previous_attachment_id": 0,
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
