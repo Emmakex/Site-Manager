@@ -1,0 +1,44 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-ux-inline-map-plan-20261201-01",
+  "command_sha256": "45628b58f15e2b7870cd2ac6f6b166177c2f83648e5175fae880c8079e3604bb",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T17:49:34+00:00",
+      "expires_at": "2026-12-01T18:04:34+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-591d807dd8a7259fbec9f8b1",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T17:49:34+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 51125,
+        "post_type": "post"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_content"
+      ],
+      "changed_fields": [
+        "post_content"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
