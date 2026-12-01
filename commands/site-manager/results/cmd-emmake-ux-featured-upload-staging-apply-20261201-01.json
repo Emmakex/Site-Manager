@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-ux-featured-upload-staging-apply-20261201-01",
+  "command_sha256": "54c132c490e67526597d2e3e7520421196a6c49816bbe36e34cf5ef836ccc147",
+  "data": {
+    "attachment_id": 54473,
+    "height": 1024,
+    "mime": "image/webp",
+    "parent_id": 54450,
+    "plan_id": "sm-plan-4712a46166c8f75c3e9556b6",
+    "rollback_available": false,
+    "source_sha256": "370ddbcb6a8444f11a9da50b7bacb9ed4c36d0c92197b00ce96451b159327aa2",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 109762,
+    "stored_sha256": "e344b8ba56d419528506bbaabae77ebfd0d4c5031f9a8fa303471a9f90aad365",
+    "verified": true,
+    "width": 1536
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
