@@ -43,6 +43,13 @@ def main():
              *(package / "src").rglob("*.js"), *(package / "src").rglob("*.css")]
     for path in paths:
         text = rewrite(path.read_text(encoding="utf-8"))
+        if path.name == "Plugin.php" and path.parent.name == "WordPress":
+            # WordPress derives submenu screen-hook prefixes from the top-level
+            # menu title, not its slug. Keep that title a stable brand name.
+            anchor = "__('Site Manager', 'emmake-site-manager'),"
+            if text.count(anchor) != 1:
+                raise SystemExit("Directory menu title drift")
+            text = text.replace(anchor, "'Emmake Site Manager',")
         if path == bootstrap:
             # Explicitly recognize the commercial edition's pre-existing
             # constant as a coexistence guard; never define it here.
