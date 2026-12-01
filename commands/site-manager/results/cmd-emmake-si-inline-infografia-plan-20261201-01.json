@@ -1,0 +1,44 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-si-inline-infografia-plan-20261201-01",
+  "command_sha256": "b7dc35e8868314e7872814f474a2df4cce98176e0d90b88dc4e07d3837c90b4d",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T20:06:24+00:00",
+      "expires_at": "2026-12-01T20:21:24+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-21cc6c23cb47e5eba265c007",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T20:06:24+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_id": 52187,
+        "post_type": "post"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_content"
+      ],
+      "changed_fields": [
+        "post_content"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
