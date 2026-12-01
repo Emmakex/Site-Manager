@@ -1,0 +1,46 @@
+{
+  "action": "content.image_alt",
+  "command_id": "cmd-emmake-si-infografia-alt-apply-20261201-02",
+  "command_sha256": "7c347708a87bd1948dcb5b7f60ebeadb30a7a6e711d26d3c250848c14566a384",
+  "data": {
+    "alt_verified": true,
+    "attachment_id": 54479,
+    "parent_id": 52187,
+    "plan": {
+      "applied_at": "2026-12-01T20:19:07+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T20:17:51+00:00",
+      "expires_at": "2026-12-01T20:32:51+00:00",
+      "fields": [
+        "alt"
+      ],
+      "operation": "content.image_alt",
+      "plan_id": "sm-plan-ebd14b3c29741ff7e6a41379",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T20:17:51+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "attachment_id": 54479,
+        "parent_id": 52187,
+        "post_type": "attachment"
+      }
+    },
+    "rollback_available": true,
+    "shared_attachment_property": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
