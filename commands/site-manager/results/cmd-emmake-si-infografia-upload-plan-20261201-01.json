@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-si-infografia-upload-plan-20261201-01",
+  "command_sha256": "797351b0691abfbb18bc9886e9f336dfbc8df97b7c9a387fd08577d7cd4eccb2",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-12-01T20:10:40+00:00",
+    "manifest": {
+      "bytes": 208638,
+      "filename": "emmake-sistema-informacion-infografia-52187.webp",
+      "height": 1086,
+      "mime": "image/webp",
+      "sha256": "aaba15de4391dc74649dbf4f8334be4be707364c09d78799655fd745122f57eb",
+      "width": 1448
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-cec41ef808adc26e72984aa8",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
