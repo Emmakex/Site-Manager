@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-services-six-images-apply-20261201-01",
+  "command_sha256": "c8615335aa7816dd17036d4eb3b87f6fc30a03c86ff92a339abd0ad159ce35ee",
+  "data": {
+    "plan": {
+      "applied_at": "2026-12-01T10:31:55+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T10:17:53+00:00",
+      "expires_at": "2026-12-01T10:32:53+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-a84f1c450ad59225703e9202",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T10:17:53+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 54267,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
