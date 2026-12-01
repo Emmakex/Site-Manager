@@ -1,0 +1,43 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-digital-optimization-refresh-apply-20261201-01",
+  "command_sha256": "8a0fbbe95d410978d17361a4f0e9c359894cc89a5bdf15475e8d831c51769c73",
+  "data": {
+    "plan": {
+      "applied_at": "2026-12-01T18:55:22+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T18:54:25+00:00",
+      "expires_at": "2026-12-01T19:09:25+00:00",
+      "fields": [
+        "post_title",
+        "post_excerpt",
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-b2433d7dfe858e4a083eb0cb",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T18:54:25+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 53585,
+        "post_type": "post"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
