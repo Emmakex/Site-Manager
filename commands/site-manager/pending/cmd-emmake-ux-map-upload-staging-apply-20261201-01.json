@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ux-map-upload-staging-apply-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-mapa-experiencia-ux-51125.webp",
+      "mime": "image/webp",
+      "sha256": "a2cad3d502e727649c1e539d783147a4868c41745300c180dbff3f01ae9fc288",
+      "bytes": 84794,
+      "width": 1536,
+      "height": 864
+    },
+    "source": {
+      "provider": "google_drive"
+    },
+    "plan_id": "sm-plan-3feb37c8160307f112c4a0b1",
+    "plan_command_id": "cmd-emmake-ux-map-upload-staging-replan-20261201-02",
+    "confirmed": true
+  }
+}
