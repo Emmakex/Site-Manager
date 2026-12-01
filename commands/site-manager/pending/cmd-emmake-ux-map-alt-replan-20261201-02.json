@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ux-map-alt-replan-20261201-02",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54474,
+    "parent_id": 54450,
+    "alt": "Mapa del recorrido UX B2B en cuatro etapas: descubrimiento, evaluación, decisión y contacto, con expectativas, fricciones y mejoras a validar.",
+    "reason": "Descriptive Spanish ALT for verified UX journey infographic; equivalent details remain in article table."
+  }
+}
