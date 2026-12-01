@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-si-cover-upload-apply-20261201-01",
+  "command_sha256": "729546810f05f9c1d873125243b9ab351faaed4520361b4c1fb8c9c6cfc5f883",
+  "data": {
+    "attachment_id": 54478,
+    "height": 1024,
+    "mime": "image/webp",
+    "parent_id": 54450,
+    "plan_id": "sm-plan-02b1ddd35349a7c8409ee58f",
+    "rollback_available": false,
+    "source_sha256": "442afdf2a807f7433353d55f919e1626fc8a2b6112d0113e96c3b2479775197e",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 137828,
+    "stored_sha256": "508932a65c95e48625edd29db670e7a9d08e41f29be74825bc1c18fd14e585b0",
+    "verified": true,
+    "width": 1536
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
