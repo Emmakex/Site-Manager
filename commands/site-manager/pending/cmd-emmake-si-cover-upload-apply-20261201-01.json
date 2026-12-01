@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-si-cover-upload-apply-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-sistema-informacion-portada-52187.webp",
+      "mime": "image/webp",
+      "sha256": "442afdf2a807f7433353d55f919e1626fc8a2b6112d0113e96c3b2479775197e",
+      "bytes": 135072,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    },
+    "plan_id": "sm-plan-02b1ddd35349a7c8409ee58f",
+    "plan_command_id": "cmd-emmake-si-cover-upload-plan-20261201-01",
+    "confirmed": true
+  }
+}
