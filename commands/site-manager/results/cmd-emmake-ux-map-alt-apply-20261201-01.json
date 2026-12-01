@@ -1,0 +1,46 @@
+{
+  "action": "content.image_alt",
+  "command_id": "cmd-emmake-ux-map-alt-apply-20261201-01",
+  "command_sha256": "53ed2186e41b52aa6e692ee86b11283edee39fbd477a33c85769ebabcae8d90e",
+  "data": {
+    "alt_verified": true,
+    "attachment_id": 54474,
+    "parent_id": 54450,
+    "plan": {
+      "applied_at": "2026-12-01T17:39:04+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T17:38:08+00:00",
+      "expires_at": "2026-12-01T17:53:08+00:00",
+      "fields": [
+        "alt"
+      ],
+      "operation": "content.image_alt",
+      "plan_id": "sm-plan-ceb01444abb94af916b9ebde",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T17:38:08+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "attachment_id": 54474,
+        "parent_id": 54450,
+        "post_type": "attachment"
+      }
+    },
+    "rollback_available": true,
+    "shared_attachment_property": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
