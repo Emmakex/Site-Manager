@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ux-featured-upload-staging-replan-20261201-03",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54450,
+    "manifest": {
+      "filename": "emmake-analisis-competitivo-ux-portada-51125.webp",
+      "mime": "image/webp",
+      "sha256": "370ddbcb6a8444f11a9da50b7bacb9ed4c36d0c92197b00ce96451b159327aa2",
+      "bytes": 114300,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
