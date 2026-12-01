@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-si-cover-upload-plan-20261201-01",
+  "command_sha256": "116e43d366ab36b6b64d6030316af7e5272d60e5fb67d67f6f0421074a6e888e",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-12-01T20:09:42+00:00",
+    "manifest": {
+      "bytes": 135072,
+      "filename": "emmake-sistema-informacion-portada-52187.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "442afdf2a807f7433353d55f919e1626fc8a2b6112d0113e96c3b2479775197e",
+      "width": 1536
+    },
+    "parent_id": 54450,
+    "plan_id": "sm-plan-02b1ddd35349a7c8409ee58f",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
