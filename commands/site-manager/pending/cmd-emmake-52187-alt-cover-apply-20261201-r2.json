@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-52187-alt-cover-apply-20261201-r2",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-df28345bc8c8dbc03ecaead2",
+    "confirmed": true
+  }
+}
