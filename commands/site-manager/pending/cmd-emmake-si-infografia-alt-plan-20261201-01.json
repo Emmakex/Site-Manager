@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-si-infografia-alt-plan-20261201-01",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54479,
+    "parent_id": 52187,
+    "alt": "Infografía de un sistema de información empresarial: cinco recursos, entrada, procesamiento, salida, arquitectura por capas e integración ERP, CRM y BI.",
+    "reason": "Configure descriptive Spanish alternative text for approved educational infographic; article provides equivalent information."
+  }
+}
