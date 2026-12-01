@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-careers-corporate-apply-20261201-01",
+  "command_sha256": "8e18ce2033bbe73997606bc24eeed4d192ad96ea02209b1d40211b632d79d5af",
+  "data": {
+    "plan": {
+      "applied_at": "2026-12-01T11:53:00+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-01T11:52:00+00:00",
+      "expires_at": "2026-12-01T12:07:00+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-1c7229abb734c585a1a1517e",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-02T11:52:00+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 50476,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
