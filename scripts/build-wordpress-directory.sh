@@ -18,13 +18,14 @@ unzip -Z1 "$ROOT/dist/site-manager-$VERSION.zip" | grep -Fx 'site-manager/src/Ad
 unzip -Z1 "$ROOT/dist/site-manager-$VERSION.zip" | grep -Fx 'site-manager/src/Adapters/WordPress/PluginPackageInstallEngine.php'
 rm -rf "$BUILD"
 mkdir -p "$BUILD" "$DIST"
-DIRECTORY_VERSION="1.0.1"
+DIRECTORY_VERSION="1.0.2"
 ZIP="$DIST/emmake-site-manager-$DIRECTORY_VERSION.zip"
 rm -f "$ZIP" "$ZIP.sha256"
 unzip -q "$ROOT/dist/site-manager-$VERSION.zip" -d "$BUILD"
 python3 scripts/prepare-wordpress-directory.py "$PACKAGE" "$ROOT/composer.json"
 php scripts/rename-wordpress-directory.php "$PACKAGE"
 PACKAGE="$BUILD/emmake-site-manager"
+python3 scripts/prefix-wordpress-directory.py "$PACKAGE"
 # Regenerate the authoritative autoloader only after deleting the excluded code.
 rm -rf "$PACKAGE/vendor"
 composer --working-dir="$PACKAGE" install --no-dev --no-interaction --prefer-dist --classmap-authoritative
@@ -37,8 +38,9 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 unzip -q "$ZIP" -d "$TMP"
 while IFS= read -r -d '' file; do php -l "$file" >/dev/null; done < <(find "$TMP/emmake-site-manager" -type f -name '*.php' -print0)
-php scripts/verify-wordpress-directory.php "$TMP/emmake-site-manager"
-node --check "$TMP/emmake-site-manager/src/Adapters/WordPress/sm-local-checks.js"
+python3 scripts/prefix-wordpress-directory.py --fixture scripts/verify-wordpress-directory.php "$TMP/verify-directory.php"
+php "$TMP/verify-directory.php" "$TMP/emmake-site-manager"
+node --check "$TMP/emmake-site-manager/src/Adapters/WordPress/emmake-sm-local-checks.js"
 cmp "$ROOT/LICENSE" "$TMP/emmake-site-manager/src/LICENSE.txt"
 test ! -d "$TMP/emmake-site-manager/languages"
 (cd "$DIST" && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")

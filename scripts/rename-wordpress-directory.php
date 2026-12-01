@@ -54,8 +54,8 @@ foreach ($paths as $path) {
         foreach ([
             ' * Plugin Name: Site Manager' => ' * Plugin Name: Emmake Site Manager',
             ' * Text Domain: site-manager' => ' * Text Domain: ' . $slug,
-            ' * Version: 1.0.0' => ' * Version: 1.0.1',
-            "define('SITE_MANAGER_VERSION', '1.0.0');" => "define('SITE_MANAGER_VERSION', '1.0.1');",
+            ' * Version: 1.0.0' => ' * Version: 1.0.2',
+            "define('SITE_MANAGER_VERSION', '1.0.0');" => "define('SITE_MANAGER_VERSION', '1.0.2');",
         ] as $old => $new) {
             if (substr_count($out, $old) !== 1) {
                 throw new RuntimeException('Directory header drift');

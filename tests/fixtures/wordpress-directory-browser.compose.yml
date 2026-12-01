@@ -2,3 +2,14 @@ services:
   wordpress:
     ports:
       - "127.0.0.1:8088:80"
+    environment:
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'staging');
+        define('FS_METHOD', 'direct');
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+  cli:
+    environment:
+      WORDPRESS_DEBUG: "1"
