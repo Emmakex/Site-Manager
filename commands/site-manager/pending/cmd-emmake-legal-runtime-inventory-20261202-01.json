@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-legal-runtime-inventory-20261202-01",
+  "site": "emmake-produccion",
+  "action": "site.read",
+  "requested_by": "chatgpt",
+  "payload": {}
+}
