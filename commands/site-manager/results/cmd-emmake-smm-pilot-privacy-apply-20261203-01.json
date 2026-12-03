@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-smm-pilot-privacy-apply-20261203-01",
+  "command_sha256": "64a462c9630eca27f43c71fdb1e361c0ba369c158db46ba53471ec6ee9812884",
+  "data": {
+    "plan": {
+      "applied_at": "2026-12-03T19:06:36+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-03T19:03:38+00:00",
+      "expires_at": "2026-12-03T19:18:38+00:00",
+      "fields": [
+        "post_content"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-f12d3adf689812c800d206c5",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-04T19:03:38+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 50324,
+        "post_type": "page"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
