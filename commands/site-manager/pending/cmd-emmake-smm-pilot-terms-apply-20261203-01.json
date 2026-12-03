@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-smm-pilot-terms-apply-20261203-01",
+  "site": "emmake-produccion",
+  "action": "content.create",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-1607fa2a99f1ac4411617d26",
+    "confirmed": true
+  }
+}
