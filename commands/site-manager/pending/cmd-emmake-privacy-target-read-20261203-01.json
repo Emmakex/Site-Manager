@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-privacy-target-read-20261203-01",
+  "site": "emmake-produccion",
+  "action": "site.content_targets",
+  "requested_by": "chatgpt",
+  "payload": {}
+}
