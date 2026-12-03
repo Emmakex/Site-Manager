@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-smm-pilot-terms-publish-plan-20261203-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54483,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Publish the verified legal terms draft as explicitly authorized; change status only, preserve reviewed content, slug and design. No LinkedIn publication."
+  }
+}
