@@ -1,0 +1,68 @@
+{
+  "site": "emmake-produccion",
+  "date": "2026-12-03",
+  "status": "editorial_proposal_only",
+  "language": "es",
+  "title": "Vigilancia competitiva: cómo detectar oportunidades de negocio con información pública",
+  "slug": "vigilancia-competitiva-oportunidades-negocio",
+  "excerpt": "Un método para convertir señales del mercado en decisiones empresariales, con fuentes públicas españolas, una matriz de evaluación y una rutina semanal.",
+  "meta_description": "Aprende a organizar la vigilancia competitiva, contrastar señales del mercado y detectar oportunidades de negocio con fuentes públicas y criterios medibles.",
+  "canonical_proposed": "https://emmake.com/blog/vigilancia-competitiva-oportunidades-negocio/",
+  "category_proposed": "Estrategia empresarial",
+  "seo": {
+    "source": "Semrush ES phrase_these 2026-12-03",
+    "primary": "vigilancia competitiva",
+    "columns": [
+      "keyword",
+      "volume",
+      "KD"
+    ],
+    "keywords": [
+      [
+        "vigilancia competitiva",
+        70,
+        17
+      ],
+      [
+        "inteligencia competitiva",
+        110,
+        32
+      ],
+      [
+        "análisis de la competencia",
+        880,
+        38
+      ],
+      [
+        "vigilancia estratégica",
+        20,
+        0
+      ],
+      [
+        "vigilancia tecnológica",
+        40,
+        0
+      ]
+    ],
+    "note": "Estimaciones no acumulables; KD cero no garantiza facilidad."
+  },
+  "content": "<p>La vigilancia competitiva es un proceso periódico de recogida, contraste y análisis de información sobre mercados, competidores y cambios del entorno para orientar decisiones empresariales. No consiste en copiar a otras empresas ni en acumular noticias. Su resultado debe ser una decisión concreta: investigar una oportunidad, ajustar una oferta o descartar una hipótesis.</p>\n<h2>Empieza por una decisión, no por una herramienta</h2><p>Una empresa que quiere entrar en un nuevo mercado necesita saber quién compra, qué alternativas utiliza y qué barreras existen. Otra que ya opera en ese mercado puede necesitar detectar cambios de precios, nuevos canales o segmentos desatendidos. Escribe una pregunta que pueda resolverse en cuatro semanas y asigna un responsable. Por ejemplo: ¿hay suficientes empresas de un sector concreto con una necesidad que nuestra oferta puede resolver?</p>\n<h2>Fuentes públicas para analizar el mercado español</h2><table><caption>Fuentes y usos recomendados</caption><thead><tr><th scope=\"col\">Fuente</th><th scope=\"col\">Qué observar</th><th scope=\"col\">Limitación</th></tr></thead><tbody><tr><td><a href=\"https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736160707&amp;idp=1254735576550&amp;menu=resultados\">DIRCE del INE</a></td><td>Empresas por actividad y territorio</td><td>Datos agregados; no equivalen a compradores</td></tr><tr><td><a href=\"https://ipyme.org/es-es/estadisticas/Paginas/default.aspx\">Estadísticas de empresas de IPYME</a></td><td>Evolución y tamaño empresarial</td><td>Comprobar definición y periodo de cada serie</td></tr><tr><td>Webs y catálogos públicos de competidores</td><td>Oferta, precios publicados y condiciones</td><td>No revelan ventas ni rentabilidad</td></tr><tr><td>Entrevistas voluntarias con compradores</td><td>Problemas, alternativas y criterios de compra</td><td>Muestra limitada y posibles sesgos</td></tr></tbody></table>\n<p>El DIRCE ofrece resultados nacionales y territoriales. El INE advierte de una ruptura de comparabilidad a partir de los datos de enero de 2023 por cambios metodológicos. No mezcles series sin revisar sus definiciones. La <a href=\"https://www.ine.es/dynt3/metadatos/RespuestaDatos.html?oper=166\">demografía armonizada de empresas</a> permite estudiar nacimientos, desapariciones y supervivencia empresarial, pero no demuestra por sí sola demanda para un producto.</p>\n<h2>Cómo construir un mapa de competidores</h2><p>Selecciona entre cinco y diez alternativas que resuelvan el mismo problema, incluyendo soluciones manuales o internas. Registra fecha, segmento, propuesta de valor, precio si es público, canal, condiciones y enlace de evidencia. Distingue lo que has observado de lo que infieres. Una tarifa no publicada debe quedar como desconocida, no como cero. Una reseña aislada no demuestra un problema generalizado.</p>\n<h2>De la señal a una oportunidad verificable</h2><p>Utiliza una escala orientativa de uno a cinco para valorar evidencia de necesidad (35 %), acceso al comprador (25 %), capacidad propia (25 %) y facilidad de prueba (15 %). Una puntuación alta solo sirve para priorizar investigación. Exige al menos dos fuentes independientes y una comprobación directa antes de comprometer recursos.</p><p>Ejemplo hipotético: una empresa observa que varios proveedores no ofrecen una modalidad de servicio determinada. Tras diez entrevistas voluntarias, cuatro compradores indican que la modalidad les sería útil y dos aceptan evaluar una oferta piloto. Esto permite diseñar una prueba, no afirmar que el 40 % del mercado comprará. Define precio, plazo, costes y criterios de abandono con nuestra <a href=\"https://emmake.com/blog/como-validar-idea-negocio-antes-invertir/\">guía de validación de ideas de negocio</a>.</p>\n<h2>Una rutina semanal de vigilancia competitiva</h2><ol><li>Lunes: revisar fuentes seleccionadas y registrar cambios con fecha.</li><li>Martes: contrastar señales relevantes con otra fuente.</li><li>Miércoles: formular una hipótesis y una prueba económica.</li><li>Jueves: recoger evidencia directa mediante conversaciones o experimentos autorizados.</li><li>Viernes: decidir si continuar, modificar o archivar la hipótesis.</li></ol><p>Una ficha de seguimiento puede contener señal, fuente, fecha, confianza, hipótesis, responsable, siguiente prueba y fecha de revisión. Mide el número de hipótesis resueltas y decisiones tomadas, no solamente el número de noticias recopiladas.</p>\n<h2>Qué evitar al investigar competidores</h2><p>Limita la recogida a información legítimamente accesible, respeta las condiciones de uso y evita obtener secretos empresariales, eludir controles de acceso o recopilar datos personales innecesarios. No confundas una correlación con una causa ni presentes previsiones como hechos. Si una señal contradice tu hipótesis, consérvala en el registro.</p>\n<h2>Integrar la vigilancia en la estrategia empresarial</h2><p>En Emmake, el enfoque estratégico conecta conocimiento, oportunidades e innovación. La vigilancia debe alimentar decisiones de negocio y no convertirse en un informe sin destinatario. Cuando una oportunidad requiera ingeniería o integración tecnológica, consulta <a href=\"https://kairoseth.com/\">Kairoseth</a>; si requiere agentes de inteligencia artificial para procesos empresariales, consulta <a href=\"https://iaempleado.com/\">IA Empleado</a>. Conoce las demás áreas especializadas en <a href=\"https://emmake.com/nuestras-marcas/\">Nuestras Marcas</a>.</p>",
+  "references": [
+    "https://ipyme.org/es-es/estadisticas/Paginas/default.aspx",
+    "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736160707&idp=1254735576550&menu=resultados",
+    "https://www.ine.es/dynt3/metadatos/RespuestaDatos.html?oper=166"
+  ],
+  "image": {
+    "status": "concept_only",
+    "brief": "Fotografía editorial original de una mesa con mapa de mercado, fichas de señales y cuaderno de decisiones, sin logotipos ni datos reales.",
+    "alt": "Mesa de análisis con fichas de señales del mercado y un cuaderno de decisiones empresariales.",
+    "format": "WebP",
+    "max_edge": 1536,
+    "max_bytes": 200000
+  },
+  "verification": {
+    "inventory": "Recibo autenticado 2026-12-01, muestra de 40 posts; ocho recientes en publish. Propuestas de 29/11, 30/11 y 02/12 revisadas por inventario de rutas; no hay propuesta del 03/12. Duplicidad histórica no descartada exhaustivamente.",
+    "public": "Blog y artículo de validación inaccesibles mediante lector web; HTTP, robots, canonical, H1, meta, imagen y schema no comprobados.",
+    "authorization": "ADR aprobado solo para desarrollo. Sin evidencia de grant activo; sin plan ni apply."
+  }
+}
