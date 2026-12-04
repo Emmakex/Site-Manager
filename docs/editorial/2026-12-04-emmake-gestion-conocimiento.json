@@ -1,0 +1,91 @@
+{
+  "site": "emmake-produccion",
+  "date": "2026-12-04",
+  "status": "editorial_proposal_only",
+  "language": "es",
+  "title": "Gestión del conocimiento empresarial: cómo conservar y reutilizar lo que aprende tu equipo",
+  "slug": "gestion-conocimiento-empresarial",
+  "excerpt": "Un método de 30 días para identificar conocimiento crítico, documentar decisiones y medir su reutilización sin crear burocracia.",
+  "meta_description": "Organiza la gestión del conocimiento empresarial con un plan de 30 días, fichas reutilizables, responsables e indicadores de aprendizaje.",
+  "canonical_proposed": "https://emmake.com/blog/gestion-conocimiento-empresarial/",
+  "category_proposed": "Estrategia empresarial",
+  "seo": {
+    "source": "Semrush ES phrase_these 2026-12-04",
+    "primary": "gestión del conocimiento",
+    "columns": [
+      "keyword",
+      "volume",
+      "KD"
+    ],
+    "keywords": [
+      [
+        "gestión del conocimiento",
+        320,
+        34
+      ],
+      [
+        "transferencia de conocimiento",
+        140,
+        16
+      ],
+      [
+        "gestión del conocimiento empresarial",
+        20,
+        0
+      ],
+      [
+        "conocimiento organizacional",
+        20,
+        0
+      ],
+      [
+        "gestión del conocimiento en las empresas",
+        10,
+        0
+      ]
+    ],
+    "note": "Estimaciones no acumulables; KD cero no garantiza facilidad."
+  },
+  "content": "<p>La gestión del conocimiento empresarial consiste en identificar, conservar, compartir y reutilizar lo que una organización aprende para mejorar sus decisiones y su trabajo. Su objetivo no es llenar una biblioteca digital, sino conseguir que una persona pueda resolver una tarea con información fiable sin depender siempre de quien la realizó anteriormente.</p>\n<h2>Qué conocimiento merece conservar una empresa</h2><p>Empieza por las tareas cuya interrupción tendría consecuencias importantes: preparar una oferta, resolver una incidencia, incorporar a un colaborador o evaluar una inversión. Distingue los documentos de referencia de la experiencia práctica que explica cuándo y por qué utilizarlos. Una plantilla sin contexto puede producir errores si cambian las condiciones.</p><p>La <a href=\"https://www.iso.org/standard/68683.html\">ISO 30401:2018</a> describe requisitos y orientaciones para establecer y mejorar sistemas de gestión del conocimiento. A fecha de 4 de diciembre de 2026, ISO mantiene publicada esa edición con enmiendas y tiene una revisión en desarrollo. Esta guía propone un método propio de trabajo, no una auditoría de conformidad ni una certificación.</p>\n<h2>Identifica el conocimiento crítico antes de elegir herramientas</h2><table><caption>Inventario inicial de conocimiento</caption><thead><tr><th scope=\"col\">Elemento</th><th scope=\"col\">Riesgo si se pierde</th><th scope=\"col\">Formato recomendado</th></tr></thead><tbody><tr><td>Decisiones de negocio</td><td>Repetir análisis o errores</td><td>Registro de decisión y alternativas</td></tr><tr><td>Procedimientos frecuentes</td><td>Retrasos y resultados inconsistentes</td><td>Lista de pasos con excepciones</td></tr><tr><td>Experimentos e investigación</td><td>Repetir pruebas sin aprender</td><td>Hipótesis, método, evidencia y conclusión</td></tr><tr><td>Experiencia de especialistas</td><td>Dependencia de una persona</td><td>Demostración y práctica supervisada</td></tr></tbody></table><p>Prioriza tres procesos según frecuencia, impacto y dependencia de personas concretas. Asigna un responsable a cada uno y comprueba qué materiales existen antes de crear otros.</p>\n<h2>Una ficha reutilizable para documentar decisiones</h2><p>Utiliza un formato breve con título, problema, contexto, alternativas, decisión, evidencia, responsable, fecha y próxima revisión. Añade las condiciones en las que la decisión deja de ser válida. Por ejemplo, una política de precios aprobada para un segmento no debe convertirse automáticamente en una regla universal.</p><p>Cuando el conocimiento procede de una prueba de mercado, registra también qué hipótesis no se confirmaron. Nuestra <a href=\"https://emmake.com/blog/como-validar-idea-negocio-antes-invertir/\">guía de validación de ideas de negocio</a> ofrece un marco para organizar esas pruebas antes de invertir.</p>\n<h2>Plan de implantación en 30 días</h2><ol><li><strong>Semana 1:</strong> selecciona tres procesos críticos, identifica fuentes existentes y mide el tiempo habitual para localizar información.</li><li><strong>Semana 2:</strong> documenta un procedimiento y una decisión por proceso. Define propietario, permisos y fecha de revisión.</li><li><strong>Semana 3:</strong> pide a otra persona que ejecute una tarea con la documentación. Registra preguntas, errores y pasos que faltan; corrige la ficha.</li><li><strong>Semana 4:</strong> compara los tiempos y la calidad con la situación inicial, archiva duplicados y decide qué procesos incorporar después.</li></ol><p>El <a href=\"https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-11.html\">Manual de Oslo de la OCDE y Eurostat</a> distingue prácticas de captura, codificación e intercambio de conocimiento en el contexto de la innovación empresarial. Por ello, conviene combinar documentación con aprendizaje entre personas: una reunión breve de revisión puede revelar excepciones que una plantilla no recoge.</p>\n<h2>Cómo medir el valor sin confundir ahorro con beneficio</h2><p>Ejemplo hipotético: ocho personas realizan seis consultas semanales cada una. Si el tiempo medio de búsqueda baja de diez a cuatro minutos, la capacidad liberada sería de 288 minutos semanales, o 4,8 horas. Con un coste interno ilustrativo de 25 euros por hora, equivale a 120 euros semanales de capacidad de trabajo, antes de descontar el mantenimiento. No representa ingresos adicionales ni ahorro de caja garantizado.</p><p>Complementa esta medida con el porcentaje de tareas resueltas correctamente sin ayuda, la frecuencia de reutilización y la proporción de documentos críticos revisados a tiempo. Compara tareas equivalentes y conserva una muestra de errores: reducir tiempo a costa de calidad no es una mejora.</p>\n<h2>Qué papel tienen la tecnología y la inteligencia artificial</h2><p>Una herramienta de búsqueda o un asistente puede facilitar la consulta, pero no sustituye al responsable del conocimiento. Establece permisos por función, identifica la fuente y su fecha, y permite que el usuario señale respuestas incorrectas. No incorpores datos confidenciales a sistemas sin autorización. Si necesitas una integración técnica, consulta <a href=\"https://kairoseth.com/\">Kairoseth</a>; para evaluar agentes empresariales con responsabilidades delimitadas, consulta <a href=\"https://iaempleado.com/\">IA Empleado</a>. Para métodos y herramientas de investigación, <a href=\"https://gslhub.com/\">GSLHub</a> ofrece un ámbito especializado.</p>\n<h2>Preguntas frecuentes</h2><h3>¿Hace falta un software específico?</h3><p>No necesariamente. Un repositorio con control de acceso, búsqueda, responsables y versiones puede ser suficiente para el piloto. La elección depende del volumen, la sensibilidad y las necesidades de integración.</p><h3>¿Quién debe mantener la documentación?</h3><p>Cada proceso debe tener un propietario que revise la vigencia de su contenido; las personas que lo utilizan deben poder comunicar errores y proponer mejoras.</p><h3>¿Cómo evitar que el repositorio quede obsoleto?</h3><p>Define revisiones periódicas y revisiones disparadas por cambios de proceso. Marca documentos sustituidos, conserva el historial necesario y evita que versiones antiguas aparezcan como instrucciones vigentes.</p>\n<h2>Convertir el aprendizaje en capacidad empresarial</h2><p>Desde Emmake, la gestión del conocimiento se plantea como una decisión estratégica: conectar experiencia, investigación y oportunidades con procesos que puedan mantenerse. Empieza por una tarea crítica y demuestra que otra persona puede ejecutarla correctamente. Después amplía el método según la evidencia. Conoce <a href=\"https://emmake.com/blog/emmake-vision-grupo-estrategia-tecnologia-inteligencia-artificial/\">nuestra visión estratégica</a> o <a href=\"https://emmake.com/contacto/\">contacta con Emmake</a> para valorar las prioridades de tu organización.</p>",
+  "references": [
+    {
+      "url": "https://www.iso.org/standard/68683.html",
+      "checked": "2026-12-04",
+      "note": "Resumen público y estado de edición; no se consultó texto completo de pago."
+    },
+    {
+      "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-11.html",
+      "checked": "2026-12-04",
+      "note": "Sección 5.46, prácticas de gestión del conocimiento."
+    }
+  ],
+  "image": {
+    "status": "proposal_only",
+    "concept": "Fotografía editorial original, equipo revisando una ficha de procedimiento y un cuaderno de decisiones junto a una pantalla con documentos organizados, sin texto legible ni marcas.",
+    "alt": "Equipo revisando una ficha de procedimiento y un cuaderno de decisiones junto a un repositorio de documentos.",
+    "format": "WebP",
+    "max_long_edge": 1536,
+    "max_bytes": 200000,
+    "aspect_ratio": "3:2",
+    "note": "No generada ni transferida; no se ha verificado carpeta privada autorizada."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "inventory": "commands/site-manager/results/cmd-emmake-privacy-target-read-20261203-01.json",
+    "public_blog": "https://emmake.com/blog/",
+    "public_article_readable_ids": [
+      54443,
+      54419,
+      54418,
+      54421,
+      54420,
+      54417,
+      54410
+    ],
+    "public_listing_only_ids": [
+      54442
+    ],
+    "note": "Lecturas web con fechas de rastreo variables; H1 visible en siete artículos, ALT visible en seis extractos; HTTP exacto, canonical, robots, metadatos y schema no comprobados. Inventario parcial, no certifica ausencia de duplicados históricos ni borradores privados.",
+    "publication": "No grant evidenced; no plan or apply."
+  }
+}
