@@ -1,5 +1,14 @@
 # Site Manager
 
+<!-- emmakex-portfolio-overview:v1 -->
+> **EN:** Platform-neutral control plane for governed website changes, with WordPress as the first adapter.
+>
+> **ES:** Plano de control multiplataforma para cambios web gobernados, con WordPress como primer adaptador.
+
+[Public portfolio](https://github.com/Emmakex/Emmakex/blob/main/docs/PORTFOLIO.md) · [Documentation standard](https://github.com/Emmakex/Emmakex/blob/main/docs/DOCUMENTATION_STANDARD.md)
+<!-- /emmakex-portfolio-overview -->
+
+
 Copyright (C) 2026 Eduardo Yauri. Site Manager 1.0.0 project code is licensed under [GPL-2.0-or-later](LICENSE), subject to existing third-party license notices. Official ZIPs are built with `bash scripts/build-wordpress-release.sh` after installing Composer and PHP 8.1+ (with the required extensions). See the release checklist before distributing.
 
 Site Manager is a platform-neutral control plane for discovering, understanding and safely governing websites and digital platforms.
