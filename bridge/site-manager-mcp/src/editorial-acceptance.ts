@@ -81,7 +81,7 @@ export function validateEditorialAcceptance(input: unknown): input is EditorialA
 export function editorialReceipt(data: unknown, site: string, connection: string, generation: number): Record<string,unknown> | null {
   if (!record(data) || data.acceptance_only!==true || data.site_url!==site
       || data.connection_id!==connection || data.generation!==generation || data.native_published!==true
-      || data.public_verified!==false || data.status!=='published_public_verification_incomplete'
+      || data.public_verified!==false || (data.status!=='published_public_verification_incomplete' && data.status!=='readback_only')
       || !integer(data.reservation_id,Number.MAX_SAFE_INTEGER) || !integer(data.post_id,Number.MAX_SAFE_INTEGER)
       || !integer(data.attachment_id,Number.MAX_SAFE_INTEGER) || data.post_id===data.attachment_id
       || JSON.stringify(data.completed_phases)!==JSON.stringify(['create_draft','upload_image','apply_alt','assign_featured','publish'])
