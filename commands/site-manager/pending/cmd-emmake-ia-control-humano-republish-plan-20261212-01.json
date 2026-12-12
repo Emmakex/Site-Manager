@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-republish-plan-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54485,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Restore original published status following verified owner-approved cover assignment; preserve all other fields."
+  }
+}
