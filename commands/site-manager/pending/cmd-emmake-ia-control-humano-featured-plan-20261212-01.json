@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-featured-plan-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54485,
+    "attachment_id": 54487,
+    "reason": "Assign the owner-approved original cover, uploaded and verified as attachment 54487, to post 54485 only."
+  }
+}
