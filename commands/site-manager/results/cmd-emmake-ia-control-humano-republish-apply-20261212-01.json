@@ -1,0 +1,41 @@
+{
+  "action": "content.update",
+  "command_id": "cmd-emmake-ia-control-humano-republish-apply-20261212-01",
+  "command_sha256": "f0306d2cfe98b14c11fb130676755e8027036240eb2854b0496dc1d6d319956b",
+  "data": {
+    "plan": {
+      "applied_at": "2026-12-12T20:38:49+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-12T20:38:06+00:00",
+      "expires_at": "2026-12-12T20:53:06+00:00",
+      "fields": [
+        "post_status"
+      ],
+      "operation": "content.update",
+      "plan_id": "sm-plan-2c70cb3fa019750577a9aadc",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-13T20:38:06+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 54485,
+        "post_type": "post"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
