@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-seo-plan-20261212-01",
+  "site": "emmake-produccion",
+  "action": "seo.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54485,
+    "fields": {
+      "title": "Inteligencia artificial con control humano | Emmake",
+      "description": "Descubre cómo integrar IA, CRM y redes privadas para automatizar procesos empresariales con aprobación humana, seguridad y trazabilidad."
+    },
+    "reason": "Prepare search metadata for the verified editorial draft only; preserve draft status and all other entries."
+  }
+}
