@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-publish-plan-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54485,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Prepare status-only publication plan for verified editorial draft 54485; preserve approved title, slug, excerpt and content. Require separate owner confirmation before applying."
+  }
+}
