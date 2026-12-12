@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-image-apply-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "parent_id": 54485,
+    "manifest": {
+      "bytes": 133056,
+      "filename": "emmake-ia-control-humano-54485.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "a77f8f930a79676cacfba1d5345445a277be0751e8b4146d34bab35d4f71cde1",
+      "width": 1536
+    },
+    "source": {
+      "provider": "google_drive"
+    },
+    "plan_id": "sm-plan-d705ca38b7734b4566ba419b",
+    "plan_command_id": "cmd-emmake-ia-control-humano-image-plan-20261212-02",
+    "confirmed": true
+  }
+}
