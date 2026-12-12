@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-cover-draft-apply-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-6317c386e432b0faa3c4ed10",
+    "confirmed": true
+  }
+}
