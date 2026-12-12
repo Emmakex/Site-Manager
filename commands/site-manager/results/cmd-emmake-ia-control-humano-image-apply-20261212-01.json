@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-ia-control-humano-image-apply-20261212-01",
+  "command_sha256": "71629c632ce63042be35aa7945384d04801e6a385f8feff7695930dbe4c852c7",
+  "data": {
+    "attachment_id": 54487,
+    "height": 1024,
+    "mime": "image/webp",
+    "parent_id": 54485,
+    "plan_id": "sm-plan-d705ca38b7734b4566ba419b",
+    "rollback_available": false,
+    "source_sha256": "a77f8f930a79676cacfba1d5345445a277be0751e8b4146d34bab35d4f71cde1",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 128600,
+    "stored_sha256": "07628fb869d052783d4c6880531cf7ea8546fc4b167b09085dba5de5eda711ca",
+    "verified": true,
+    "width": 1536
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
