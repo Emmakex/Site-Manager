@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-ia-control-humano-cover-draft-plan-20261212-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54485,
+    "fields": {
+      "status": "draft"
+    },
+    "reason": "Owner-approved temporary draft status solely for approved featured image upload; preserve title, slug, content and excerpt, then republish promptly."
+  }
+}
