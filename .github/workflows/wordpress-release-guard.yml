@@ -1,0 +1,99 @@
+name: WordPress.org Release Guard
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/wordpress-release-guard.yml'
+      - 'scripts/wordpress-release-guard.py'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable directory version (X.Y.Z)
+        required: true
+        default: 1.0.2
+      sha256:
+        description: Independently accepted inner ZIP SHA-256
+        required: true
+        default: d6c71e06a614a7f5f1b63a1c08a005b5e242db4efc12e9efc7d7904d7fb69fa2
+      mode:
+        type: choice
+        options: [audit, plan]
+        default: audit
+        required: true
+        description: Audit published version or plan a newer one (read only)
+      run_id:
+        description: Successful Directory Preflight run ID
+        required: true
+        default: '46625151345'
+      source_sha:
+        description: Exact certified source commit SHA
+        required: true
+        default: '42f3cda8eee6e7786bb2b2ea94740099ae963f89'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wordpress-release-guard-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ inputs.version || '1.0.2' }}
+      EXPECTED_SHA: ${{ inputs.sha256 || 'd6c71e06a614a7f5f1b63a1c08a005b5e242db4efc12e9efc7d7904d7fb69fa2' }}
+      MODE: ${{ inputs.mode || 'audit' }}
+      SLUG: emmake-site-manager
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test release gate and validate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/wordpress-release-guard.py --self-test
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$MODE" == audit || "$MODE" == plan ]]
+          mkdir -p approved evidence
+      - name: Install SVN client
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends subversion
+      - name: Resolve certified directory artifact and validate provenance
+        env:
+          RUN_ID: ${{ inputs.run_id || '46625151345' }}
+          SOURCE_SHA: ${{ inputs.source_sha || '42f3cda8eee6e7786bb2b2ea94740099ae963f89' }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/run.json"
+          jq -e --arg sha "$SOURCE_SHA" --arg repo "$GITHUB_REPOSITORY" '.head_sha==$sha and .conclusion=="success" and .name=="WordPress.org Directory Preflight" and .path==".github/workflows/wordpress-directory-check.yml" and .head_repository.full_name==$repo' "$RUNNER_TEMP/run.json" >/dev/null
+          # The historical approved release predates main merge; only its exact identity is allowed.
+          if [[ "$VERSION" == 1.0.2 && "$RUN_ID" == 46625151345 && "$SOURCE_SHA" == 42f3cda8eee6e7786bb2b2ea94740099ae963f89 && "$EXPECTED_SHA" == d6c71e06a614a7f5f1b63a1c08a005b5e242db4efc12e9efc7d7904d7fb69fa2 ]]; then
+            test "$MODE" = audit
+          else
+            jq -e '.head_branch=="main" and .event=="workflow_dispatch"' "$RUNNER_TEMP/run.json" >/dev/null
+          fi
+      - name: Download exact certified directory artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site-manager-wordpress-org-candidate
+          run-id: ${{ inputs.run_id || '46625151345' }}
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Check inner ZIP companion checksum
+        run: |
+          set -euo pipefail
+          test "$(awk 'NR==1 {print $1}' "approved/$SLUG-$VERSION.zip.sha256")" = "$EXPECTED_SHA"
+      - name: Verify source package and compare directory distribution
+        run: |
+          set -euo pipefail
+          python3 scripts/wordpress-release-guard.py --slug "$SLUG" --version "$VERSION" --zip "approved/$SLUG-$VERSION.zip" --sha256 "$EXPECTED_SHA" --mode "$MODE" --report evidence/release-guard.json
+      - name: Preserve verified plan or parity evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-release-guard
+          path: evidence/release-guard.json
+          if-no-files-found: error
