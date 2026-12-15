@@ -8,6 +8,13 @@ $package = realpath($argv[1] ?? '');
 if ($package === false || basename($package) !== 'site-manager' || basename(dirname($package)) !== 'directory-candidate') {
     throw new RuntimeException('Expected extracted directory candidate');
 }
+$commercialVersion = $argv[2] ?? '';
+$directoryVersion = $argv[3] ?? '';
+foreach ([$commercialVersion, $directoryVersion] as $version) {
+    if (!preg_match('/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/D', $version)) {
+        throw new RuntimeException('Invalid release version');
+    }
+}
 $slug = 'emmake-site-manager';
 $functions = array_fill_keys([
     '__', '_e', '_x', '_ex', '_n', '_nx', '_n_noop', '_nx_noop',
@@ -54,8 +61,8 @@ foreach ($paths as $path) {
         foreach ([
             ' * Plugin Name: Site Manager' => ' * Plugin Name: Emmake Site Manager',
             ' * Text Domain: site-manager' => ' * Text Domain: ' . $slug,
-            ' * Version: 1.0.0' => ' * Version: 1.0.2',
-            "define('SITE_MANAGER_VERSION', '1.0.0');" => "define('SITE_MANAGER_VERSION', '1.0.2');",
+            ' * Version: ' . $commercialVersion => ' * Version: ' . $directoryVersion,
+            "define('SITE_MANAGER_VERSION', '$commercialVersion');" => "define('SITE_MANAGER_VERSION', '$directoryVersion');",
         ] as $old => $new) {
             if (substr_count($out, $old) !== 1) {
                 throw new RuntimeException('Directory header drift');
