@@ -1,0 +1,56 @@
+{
+  "action": "content.create",
+  "command_id": "cmd-emmake-plan-digital-2027-create-plan-20261223-01",
+  "command_sha256": "f6fb35eac969af630d371ed7e9c71a2e71806049196cf1c797964e9c724c8df6",
+  "data": {
+    "plan": {
+      "applied_at": "",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-23T17:51:26+00:00",
+      "expires_at": "2026-12-23T18:06:26+00:00",
+      "fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "operation": "content.create",
+      "plan_id": "sm-plan-f5b9e6e87ef68e5173a336d6",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-24T17:51:26+00:00",
+      "rolled_back_at": "",
+      "status": "planned",
+      "target": {
+        "post_type": "post",
+        "slug": "plan-transformacion-digital-2027-prioridades-empresa"
+      }
+    },
+    "preview": {
+      "before_present": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "changed_fields": [
+        "post_title",
+        "post_name",
+        "post_content",
+        "post_excerpt",
+        "post_status"
+      ],
+      "values_retained_in_github": false
+    },
+    "stage": "plan"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
