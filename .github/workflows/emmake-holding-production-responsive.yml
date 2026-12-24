@@ -1,0 +1,37 @@
+name: Emmake Holding Production Responsive QA
+on:
+  pull_request:
+    paths:
+      - 'scripts/site_manager_emmake_holding_responsive_audit.cjs'
+      - '.github/workflows/emmake-holding-production-responsive.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate read-only fixed production scope
+        run: |
+          node --check scripts/site_manager_emmake_holding_responsive_audit.cjs
+          node scripts/site_manager_emmake_holding_responsive_audit.cjs --self-test
+      - name: Install disposable pinned Chromium
+        run: |
+          npm install --prefix .qa-deps --ignore-scripts --no-save --no-audit --no-fund playwright@1.65.0
+          .qa-deps/node_modules/.bin/playwright install chromium
+      - name: Measure real production mobile and desktop rendering
+        env:
+          NODE_PATH: ${{ github.workspace }}/.qa-deps/node_modules
+        run: node scripts/site_manager_emmake_holding_responsive_audit.cjs --run
+      - name: Preserve bounded results and public screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmake-holding-production-responsive
+          path: artifacts/emmake-holding-responsive/
+          retention-days: 2
+          if-no-files-found: warn
