@@ -1,0 +1,33 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-plan-digital-2027-image-plan-20261224-01",
+  "command_sha256": "bade4b31c614835ae47ad4625b3bb15c86ffccc3fb1e71c357f75f3c7e01323f",
+  "data": {
+    "byte_validation_pending": true,
+    "expires_at": "2026-12-24T16:21:36+00:00",
+    "manifest": {
+      "bytes": 131968,
+      "filename": "emmake-plan-transformacion-digital-2027-54488.webp",
+      "height": 1024,
+      "mime": "image/webp",
+      "sha256": "dd4b4e4f2dcb61fd49ad9ce12139626c3518018eea9ed19ea20d74ff979d635f",
+      "width": 1536
+    },
+    "parent_id": 54488,
+    "plan_id": "sm-plan-7f5097d8d65d5750e2663e50",
+    "public_url_possible": true,
+    "rollback_available": false,
+    "source": {
+      "provider": "google_drive"
+    },
+    "stage": "plan",
+    "status": "planned"
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "plan",
+  "status": "success",
+  "verified": false,
+  "version": "1"
+}
