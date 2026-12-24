@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-plan-digital-2027-publish-plan-20261224-01",
+  "site": "emmake-produccion",
+  "action": "content.update",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54488,
+    "fields": {
+      "status": "publish"
+    },
+    "reason": "Prepare status-only publication plan for verified editorial draft 54488 with approved and verified featured image 54489 and Spanish ALT. Preserve title, slug, excerpt, body, featured image, and all other entries. Require separate owner confirmation before applying."
+  }
+}
