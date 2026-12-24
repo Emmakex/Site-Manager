@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-plan-digital-2027-featured-apply-20261224-01",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "apply",
+    "plan_id": "sm-plan-6d5c86cb696ba2db1365eeeb",
+    "confirmed": true
+  }
+}
