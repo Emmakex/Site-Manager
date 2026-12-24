@@ -1,0 +1,46 @@
+{
+  "action": "content.image_alt",
+  "command_id": "cmd-emmake-plan-digital-2027-alt-apply-20261224-01",
+  "command_sha256": "e425222eedbb1529cdbdaa24dcaf6969263ded11dcf1fc1057409161933deed5",
+  "data": {
+    "alt_verified": true,
+    "attachment_id": 54489,
+    "parent_id": 54488,
+    "plan": {
+      "applied_at": "2026-12-24T16:12:32+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-24T16:09:57+00:00",
+      "expires_at": "2026-12-24T16:24:57+00:00",
+      "fields": [
+        "alt"
+      ],
+      "operation": "content.image_alt",
+      "plan_id": "sm-plan-36c2d11c0d30260c4b15e454",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-25T16:09:57+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "attachment_id": 54489,
+        "parent_id": 54488,
+        "post_type": "attachment"
+      }
+    },
+    "rollback_available": true,
+    "shared_attachment_property": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
