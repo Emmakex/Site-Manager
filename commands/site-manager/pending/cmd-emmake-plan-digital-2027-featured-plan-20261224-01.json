@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-plan-digital-2027-featured-plan-20261224-01",
+  "site": "emmake-produccion",
+  "action": "content.featured_image",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "post_id": 54488,
+    "attachment_id": 54489,
+    "reason": "Assign the owner-approved original cover, uploaded and verified as attachment 54489, to editorial draft 54488 only."
+  }
+}
