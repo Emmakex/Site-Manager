@@ -1,0 +1,42 @@
+{
+  "action": "content.featured_image",
+  "command_id": "cmd-emmake-plan-digital-2027-featured-apply-20261224-01",
+  "command_sha256": "40b4d70a4d21fc17c066c5c74f61b4ceef34de987905eef03f1a4f9a0f0ff263",
+  "data": {
+    "featured_image_id": 54489,
+    "plan": {
+      "applied_at": "2026-12-24T16:11:43+00:00",
+      "capability_id": "content.write",
+      "confirmation_required": true,
+      "created_at": "2026-12-24T16:09:03+00:00",
+      "expires_at": "2026-12-24T16:24:03+00:00",
+      "fields": [
+        "featured_image_id"
+      ],
+      "operation": "content.featured_image",
+      "plan_id": "sm-plan-6d5c86cb696ba2db1365eeeb",
+      "reversible": true,
+      "rollback_retained_until": "2026-12-25T16:09:03+00:00",
+      "rolled_back_at": "",
+      "status": "applied",
+      "target": {
+        "post_id": 54488,
+        "post_type": "post"
+      }
+    },
+    "rollback_available": true,
+    "stage": "apply",
+    "status": "verified",
+    "verification": {
+      "status": "verified",
+      "verified": true
+    }
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
