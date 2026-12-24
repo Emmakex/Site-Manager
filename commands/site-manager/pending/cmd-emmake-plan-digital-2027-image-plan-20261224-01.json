@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-plan-digital-2027-image-plan-20261224-01",
+  "site": "emmake-produccion",
+  "action": "content.image_upload",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "parent_id": 54488,
+    "manifest": {
+      "filename": "emmake-plan-transformacion-digital-2027-54488.webp",
+      "mime": "image/webp",
+      "sha256": "dd4b4e4f2dcb61fd49ad9ce12139626c3518018eea9ed19ea20d74ff979d635f",
+      "bytes": 131968,
+      "width": 1536,
+      "height": 1024
+    },
+    "source": {
+      "provider": "google_drive"
+    }
+  }
+}
