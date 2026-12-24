@@ -89,9 +89,26 @@ final class RecurringEditorialRemoteAcceptance
             if (!$storage->ready()) { return self::error(503,'editorial_storage_not_ready'); }
             wp_set_current_user($identity['principal_id']);
             if (self::identity($request)!==$identity) { return self::error(403,'editorial_scope_denied'); }
-            $runtime=new RecurringEditorialNativeRuntime(new RecurringEditorialNativePreflight($storage->grants()),
-                $storage->reservations(),$storage->journal(),$params['image_base64']);
-            $result=(new RecurringEditorialCoordinator($runtime))->run($params['manifest']);
+            $validator=new RecurringEditorialNativePreflight($storage->grants());
+            $reservations=$storage->reservations();
+            $runtime=new RecurringEditorialNativeRuntime($validator,
+                $reservations,$storage->journal(),$params['image_base64']);
+            $run=$params['manifest']['run_id']??null;
+            if (!is_string($run)||!preg_match('/^[a-z0-9][a-z0-9_-]{7,79}$/D',$run)) {
+                return self::error(400,'invalid_editorial_envelope');
+            }
+            $existing=$reservations->lookup(RecurringEditorialGrantManager::siteKey(),hash('sha256',$run));
+            if ($existing['status']==='unavailable') { return self::error(503,'editorial_receipt_unavailable'); }
+            if ($existing['status']==='found') {
+                $prepared=$validator->prepare($params['manifest'],$params['image_base64'],true);
+                $result=$prepared===null?null:$runtime->readPublishedReceipt($prepared,$existing['record']);
+                if ($result===null) { return self::error(409,'editorial_receipt_conflict_or_uncertain'); }
+                if (self::identity($request)!==$identity||!$validator->stillAuthorized($prepared)) {
+                    return self::error(403,'editorial_scope_denied');
+                }
+            } else {
+                $result=(new RecurringEditorialCoordinator($runtime))->run($params['manifest']);
+            }
             $code=$result['native_published']===true?200:409;
             // Do not return input body, credentials, grant contents or image bytes.
             return new \WP_REST_Response(['data'=>$result+[
