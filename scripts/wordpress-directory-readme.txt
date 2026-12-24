@@ -2,7 +2,7 @@
 Contributors: eduardoyauri
 Tags: site management, diagnostics, automation, seo, mcp
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.0.2
 License: GPL-2.0-or-later
@@ -78,6 +78,13 @@ https://github.com/Emmakex/Site-Manager
 Directory build: scripts/build-wordpress-directory.sh. The repository also contains the separately distributed full edition; its external executable-package functions are not included in this ZIP.
 
 Copyright (C) 2026 Eduardo Yauri. GPL-2.0-or-later. The full license is included in src/LICENSE.txt; third-party license notices remain applicable.
+
+== Screenshots ==
+
+1. Dashboard showing connection status and supported website management capabilities.
+2. Connection setup with explicit permissions and a restricted editorial user for remote writes.
+3. Local diagnostics and technical support information.
+4. Guided local setup checks using temporary test content.
 
 == Changelog ==
 
