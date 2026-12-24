@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "command_id": "cmd-emmake-plan-digital-2027-alt-plan-20261224-01",
+  "site": "emmake-produccion",
+  "action": "content.image_alt",
+  "requested_by": "chatgpt",
+  "payload": {
+    "stage": "plan",
+    "attachment_id": 54489,
+    "parent_id": 54488,
+    "alt": "Equipo de profesionales revisa una hoja de ruta de transformación digital y sus indicadores de progreso en una reunión.",
+    "reason": "Configure descriptive Spanish alternative text for original cover of draft 54488 only."
+  }
+}
