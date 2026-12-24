@@ -1,0 +1,27 @@
+{
+  "action": "content.image_upload",
+  "command_id": "cmd-emmake-plan-digital-2027-image-apply-20261224-01",
+  "command_sha256": "fdaf1046828add321e0a8835df2373501014a92d34ba864b9d16f3122f9defa1",
+  "data": {
+    "attachment_id": 54489,
+    "height": 1024,
+    "mime": "image/webp",
+    "parent_id": 54488,
+    "plan_id": "sm-plan-7f5097d8d65d5750e2663e50",
+    "rollback_available": false,
+    "source_sha256": "dd4b4e4f2dcb61fd49ad9ce12139626c3518018eea9ed19ea20d74ff979d635f",
+    "stage": "apply",
+    "status": "verified",
+    "stored_bytes": 129450,
+    "stored_sha256": "4ebded2bda658e435e3460b40cdfa2fb5ae817fd7e040ae47de3e194203032b4",
+    "verified": true,
+    "width": 1536
+  },
+  "gateway_generation": "sm-4f-v1-20261022",
+  "required_scope": "content.write",
+  "site": "emmake-produccion",
+  "stage": "apply",
+  "status": "success",
+  "verified": true,
+  "version": "1"
+}
